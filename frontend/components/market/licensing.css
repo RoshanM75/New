@@ -1,0 +1,419 @@
+.market-shell {
+  max-width: 1260px;
+  width: calc(100% - clamp(34px, 9vw, 146px));
+  margin: 0 auto;
+  padding-bottom: 4rem;
+}
+.market-desk-title {
+  margin: 1.5rem 0 1rem;
+  font: 400 3.25rem/1 var(--serif);
+}
+.market-hero {
+  display: grid;
+  grid-template-columns: 1.55fr 1fr;
+  gap: 7%;
+  align-items: center;
+  padding: clamp(2rem, 4vw, 4rem) 0;
+}
+.market-hero h1,
+.buyer-proof h1 {
+  font: 400 clamp(3.6rem, 6.5vw, 6rem)/0.95 var(--serif);
+  letter-spacing: -0.035em;
+  margin: 0.65rem 0 1rem;
+}
+.market-hero h1 em {
+  color: var(--soga);
+}
+.market-hero p {
+  max-width: 48ch;
+  color: var(--muted);
+}
+.market-hero-plate {
+  margin: 0;
+  padding: 7px;
+  background: var(--paper);
+  border: 1px solid var(--strongline);
+}
+.market-hero-plate img {
+  width: 100%;
+  height: clamp(145px, 14vw, 210px);
+  object-fit: cover;
+}
+.market-hero-plate figcaption,
+.market-keyline,
+.market-section-head,
+.market-nav,
+.market-row,
+.market-selection {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+.market-hero-plate figcaption {
+  font: 0.67rem var(--mono);
+  padding: 9px 3px 3px;
+  color: var(--muted);
+}
+.market-nav {
+  border-block: 1px solid var(--line);
+  padding: 0.55rem 0;
+}
+.market-tabs {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+.market-tabs button {
+  padding: 0.55rem 0.8rem;
+  border: 1px solid transparent;
+  font-size: 0.86rem;
+}
+.market-tabs button[aria-pressed="true"],
+.market-card button[aria-pressed="true"] {
+  background: var(--indigo);
+  color: var(--paper);
+  border-color: var(--indigo);
+}
+.market-section {
+  padding-top: 1.8rem;
+}
+.market-section-head {
+  align-items: flex-end;
+  margin-bottom: 1.1rem;
+  flex-wrap: wrap;
+}
+.market-section-head .mono {
+  font-size: 0.77rem;
+  color: var(--muted);
+}
+.market-shell h2,
+.market-modal h2 {
+  font: 400 2.5rem/1.05 var(--serif);
+}
+.market-shell h3,
+.market-modal h3 {
+  font: 400 1.62rem/1.12 var(--serif);
+}
+.market-search {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-bottom: 1px solid var(--strongline);
+  padding: 0.5rem 0;
+}
+.market-search input {
+  background: transparent;
+  width: min(16rem, 72vw);
+  font-size: 0.84rem;
+}
+.market-grid,
+.buyer-plates {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(245px, 100%), 1fr));
+  gap: 1rem;
+}
+.market-card,
+.market-record,
+.buyer-plate {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  min-width: 0;
+}
+.market-card {
+  max-width: 440px;
+}
+.market-card > div,
+.market-record {
+  padding: 1rem;
+}
+.market-swatch {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+.market-card h3,
+.market-record h3 {
+  margin: 0.25rem 0;
+}
+.market-card small,
+.market-selection small,
+.market-record small {
+  display: block;
+  color: var(--muted);
+  font-size: 0.76rem;
+}
+.market-card small:first-of-type {
+  margin-top: 0.6rem;
+}
+.market-card .market-keyline {
+  border-top: 1px solid var(--line);
+  margin-top: 0.7rem;
+  padding-top: 0.6rem;
+}
+.market-empty {
+  display: grid;
+  justify-items: start;
+  gap: 0.65rem;
+  background: var(--parchment);
+  border: 1px dashed var(--strongline);
+  padding: 1.6rem;
+  color: var(--muted);
+}
+.market-empty h3 {
+  color: var(--ink);
+}
+.market-selection {
+  position: sticky;
+  bottom: 0.5rem;
+  padding: 0.85rem;
+  background: var(--paper);
+  border: 1px solid var(--ink);
+  margin-top: 1rem;
+  z-index: 2;
+}
+.market-modal,
+.market-form fieldset,
+.market-form,
+.market-record,
+.market-share,
+.approval-bottom section {
+  display: grid;
+  gap: 0.8rem;
+}
+.market-modal {
+  padding: 1.15rem;
+}
+.market-form fieldset {
+  border: 0;
+  min-width: 0;
+  padding: 0;
+  margin: 0;
+  align-content: start;
+}
+.market-form label,
+.market-share {
+  display: grid;
+  font-size: 0.82rem;
+  gap: 0.25rem;
+}
+.market-form small,
+.approval-bottom small {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+.market-form .button {
+  justify-self: start;
+}
+.market-form.compact .button {
+  min-height: 34px;
+  padding: 0.45rem 0.7rem;
+  font-size: 0.78rem;
+}
+.market-form input:not([type="checkbox"]),
+.market-form select,
+.market-share input {
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--strongline);
+  background: var(--paper);
+  padding: 0.48rem;
+  border-radius: 2px;
+}
+.market-form input[type="file"] {
+  font-size: 0.75rem;
+}
+.market-pair,
+.market-collab {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+}
+.market-collab {
+  grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) auto;
+  align-items: end;
+}
+.market-checks {
+  display: grid;
+  gap: 0.35rem;
+  padding-block: 0.6rem;
+  border-block: 1px solid var(--line);
+}
+.market-form .market-checks label,
+.market-form .market-confirm,
+.market-choice {
+  display: flex;
+  align-items: baseline;
+  gap: 0.45rem;
+}
+.market-form input[type="checkbox"],
+.market-choice input {
+  accent-color: var(--indigo);
+}
+.market-records {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(320px, 100%), 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+.market-record + .market-record {
+  margin-top: 0.5rem;
+}
+.market-records .market-record {
+  margin: 0;
+}
+.market-record-head,
+.market-sample {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+.market-record-head img,
+.market-sample img {
+  width: 62px;
+  height: 62px;
+  object-fit: cover;
+  border: 1px solid var(--line);
+}
+.market-record p,
+.market-card p,
+.market-modal p {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+.market-record details {
+  border-top: 1px solid var(--line);
+  padding-top: 0.55rem;
+  font-size: 0.8rem;
+}
+.market-record details summary {
+  cursor: pointer;
+  color: var(--indigo);
+}
+.market-record details[open] > :not(summary) {
+  margin-top: 0.55rem;
+}
+.market-record code {
+  overflow-wrap: anywhere;
+}
+.market-row {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.market-record .market-note {
+  border-left: 2px solid var(--soga);
+  padding-left: 0.6rem;
+}
+.buyer-proof {
+  padding-block: 2.5rem;
+}
+.buyer-proof h1 {
+  font-size: clamp(3rem, 5vw, 5rem);
+}
+.proof-facts {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-block: 1px solid var(--strongline);
+  margin: 1.2rem 0;
+}
+.proof-facts > div {
+  padding: 0.65rem;
+  font: 0.83rem var(--mono);
+}
+.proof-facts small {
+  display: block;
+  font: 0.72rem var(--sans);
+  color: var(--muted);
+}
+.buyer-plate.selected {
+  border-color: var(--indigo);
+}
+.shirt-plate {
+  background: var(--parchment);
+  height: clamp(185px, 20vw, 300px);
+  padding: 8px;
+}
+.buyer-plate-caption {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.7rem;
+}
+.buyer-plate-caption img {
+  width: 54px;
+  height: 48px;
+  object-fit: contain;
+  background: var(--parchment);
+}
+.dye-chips {
+  display: flex;
+  gap: 3px;
+  margin-top: 5px;
+}
+.dye-chips i {
+  width: 17px;
+  height: 10px;
+  border: 1px solid #17171422;
+}
+.colour-codes {
+  font-size: 0.64rem;
+  padding: 0 0.7rem 0.7rem;
+}
+.market-choice {
+  padding: 0.65rem;
+  background: var(--parchment);
+  font-size: 0.8rem;
+}
+.approval-bottom {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  margin-top: 1.5rem;
+}
+.approval-bottom section {
+  align-content: start;
+}
+.approval-bottom h2 {
+  font-size: 1.9rem;
+}
+@media (max-width: 700px) {
+  .market-hero {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .market-hero-plate img {
+    height: 105px;
+  }
+  .market-records,
+  .approval-bottom {
+    grid-template-columns: 1fr;
+  }
+  .proof-facts {
+    grid-template-columns: 1fr 1fr;
+  }
+  .market-selection {
+    flex-wrap: wrap;
+  }
+  .market-section-head {
+    align-items: start;
+  }
+}
+@media print {
+  .buyer-proof .print-hide,
+  body:has(.buyer-proof) .masthead,
+  .buyer-proof form,
+  .buyer-proof .market-choice input {
+    display: none;
+  }
+  .buyer-proof {
+    width: 100%;
+    padding: 0;
+  }
+  .buyer-plates {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .buyer-plate {
+    break-inside: avoid;
+    print-color-adjust: exact;
+  }
+}

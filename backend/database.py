@@ -49,6 +49,7 @@ def initialize() -> None:
                 artisan TEXT, basis_points INTEGER NOT NULL,
                 PRIMARY KEY(generation_id, source_id, artisan));
         """)
+        db.executescript((BASE / "licensing.sql").read_text())
         for item in json.loads((ARCHIVE / "catalog.json").read_text()):
             key = item["id"]
             payload = (ARCHIVE / f"{key}.png").read_bytes()

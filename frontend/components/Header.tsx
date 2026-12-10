@@ -27,7 +27,7 @@ export default function Header({
   section = "archive",
   action,
 }: {
-  section?: "archive" | "studio";
+  section?: "archive" | "studio" | "licensing";
   action?: ReactNode;
 }) {
   return (
@@ -52,6 +52,8 @@ export default function Header({
           >
             Textile studio
           </Link>
+          <Link className={section === "licensing" ? "current" : ""} href="/licensing"
+            aria-current={section === "licensing" ? "page" : undefined}>Artist collections</Link>
           <Link href="/#method">Method</Link>
         </nav>
         <div className="mast-action">

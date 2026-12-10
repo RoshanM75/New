@@ -7,30 +7,54 @@ import sys
 import tempfile
 from fastapi.testclient import TestClient
 from backend.main import app
+from backend import database
+from backend.market_accounts import password_key
 
 if __name__ == "__main__":
     with tempfile.TemporaryDirectory() as folder:
         os.environ["BATIK_DATA_DIR"] = folder
         with TestClient(app) as client:
+            if password := os.environ.get("BATIK_TEST_OPERATOR_PASSWORD"):
+                salt = os.urandom(16)
+                with database.connection() as db:
+                    db.execute(
+                        "INSERT INTO members VALUES (?,?,?,?,?)",
+                        (
+                            "qa-operator",
+                            "Test operator",
+                            "operator",
+                            salt,
+                            password_key(password, salt),
+                        ),
+                    )
             for line in sys.stdin:
                 data = json.loads(line)
                 try:
                     kwargs = {}
-                    if "multipart" in data:
-                        f = data["multipart"]
+                    if "form" in data:
+                        form = data["form"]
                         kwargs = {
-                            "data": {"metadata": f["metadata"]},
-                            "files": {
-                                "file": (
-                                    f["name"],
-                                    base64.b64decode(f["file"]),
-                                    f["type"],
+                            "data": form["fields"],
+                            "files": [
+                                (
+                                    f["key"],
+                                    (
+                                        f["name"],
+                                        base64.b64decode(f["content"]),
+                                        f["type"],
+                                    ),
                                 )
-                            },
+                                for f in form["files"]
+                            ],
                         }
                     elif "body" in data:
                         kwargs = {"json": data["body"]}
-                    res = client.request(data["method"], data["path"], **kwargs)
+                    res = client.request(
+                        data["method"],
+                        data["path"],
+                        headers=data.get("headers"),
+                        **kwargs,
+                    )
                     body = (
                         res.json()
                         if res.headers.get("content-type", "").startswith(

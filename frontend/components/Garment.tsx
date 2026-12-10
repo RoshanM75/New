@@ -3,7 +3,7 @@
 import { useId } from "react";
 
 type Kind = "kemeja" | "kebaya" | "tunic";
-type GarmentProps = { kind: Kind; texture: string; scaleMm: number };
+type GarmentProps = { kind: Kind; texture: string; scaleMm: number; heightRatio?: number };
 
 interface Draft {
   name: string;
@@ -219,13 +219,14 @@ function TunicDetails({ fabric }: { fabric: string }) {
   );
 }
 
-export default function Garment({ kind, texture, scaleMm }: GarmentProps) {
+export default function Garment({ kind, texture, scaleMm, heightRatio = 1 }: GarmentProps) {
   const id = `garment-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
   const draft = drafts[kind];
   const millimeters = Number.isFinite(scaleMm)
     ? Math.min(150, Math.max(20, scaleMm))
     : 80;
   const repeat = millimeters * draft.unitsPerMm;
+  const repeatHeight = repeat * heightRatio;
   const ref = (part: string) => `url(#${id}-${part})`;
   const grains = [
     { key: "body", transform: "translate(218 53)" },
@@ -258,15 +259,15 @@ export default function Garment({ kind, texture, scaleMm }: GarmentProps) {
             patternUnits="userSpaceOnUse"
             patternContentUnits="userSpaceOnUse"
             width={repeat}
-            height={repeat}
+            height={repeatHeight}
             patternTransform={grain.transform}
           >
-            <rect width={repeat} height={repeat} fill="#beae91" />
+            <rect width={repeat} height={repeatHeight} fill="#beae91" />
             {texture && (
               <image
                 href={texture}
                 width={repeat}
-                height={repeat}
+                height={repeatHeight}
                 preserveAspectRatio="none"
               />
             )}
