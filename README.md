@@ -1,6 +1,6 @@
 # BatikFoundation
 
-BatikFoundation is a local-first motif archive and textile design studio. Choose one to three reference swatches, set a manufacturing route, and generate a repeat with discrete dye channels, measured diagnostics, and a contributor ledger. The default engine uses the actual swatch pixels and runs on a CPU. No external model account or API key is required.
+BatikFoundation is a local-first motif archive, textile studio, and artist licensing desk. Artists can offer original prints or remixable motifs. Buyers can approve a colourway for a particular production run, and workshops can record the physical sample. The default design engine runs on a CPU using the source swatch pixels.
 
 ## Run the studio
 
@@ -26,7 +26,29 @@ npm --prefix frontend run build
 npm --prefix frontend start
 ```
 
-The combined launcher accepts `PORT`, `BATIK_API_PORT`, and `BATIK_PYTHON` overrides. For the separate production services, set `BATIK_API_ORIGIN` when building Next.js if the backend origin differs. Use the loopback defaults for this single-workspace MVP. The data store is shared among people who can reach an instance.
+The combined launcher accepts `PORT`, `BATIK_API_PORT`, and `BATIK_PYTHON` overrides. For the separate production services, set `BATIK_API_ORIGIN` when building Next.js if the backend origin differs. The original archive and experimental studio share a workspace. For licensed originals, use the account-based artist desk.
+
+## Run the artist licensing pilot
+
+Open **Artist collections** in the top navigation or go directly to [the licensing desk](http://localhost:3000/licensing). In GitHub Codespaces, run the startup commands above, open **Ports → 3000 → Open in Browser**, then choose **Artist collections**. The app needs the running FastAPI service and a persistent SQLite store. GitHub Pages can display this README.
+
+Create an operator in a second terminal from the repository root. It prompts twice for a password and uses the same `BATIK_DATA_DIR` as the running API.
+
+```sh
+.venv/bin/python -m backend.market_accounts pilot-operator "Pilot operator"
+```
+
+1. **Artist or cooperative.** Choose **Sign in → Create account → Artist or cooperative**. Under **My desk**, upload up to 12 PNG or self-contained SVG originals per collection. Each draft keeps the original bytes and its SHA-256 digest. Set the fee in Malaysian ringgit, maximum run, colour and remix permissions, any cultural restrictions, and optional exclusivity for the particular finished artwork. Training consent is a separate opt-in. The licensing engine renders locally and keeps the masters outside the shared studio archive.
+2. **Contributors and operator.** Add collaborators by their registered artist handles. Each signs in and accepts the displayed split and terms before submission. Editing a draft clears collaborator consent. The operator reviews the rights declaration, then publishes or returns the work. Restricted and exclusive artwork requires a written clearance reference. Only reviewed submissions populate the licence catalogue.
+3. **Buyer and client.** A buyer selects one finished design or up to three remix-permitted sources. Enter the intended use, territory, number of units, production method, repeat width and optional registered workshop. Share the buyer sheet with the client. It shows garment previews, dye colours, maker credits and the price. The person holding the approval link can sign one colourway. Signing creates an invoice and reserves any exclusive print. An unpaid sheet can be cancelled to release that reservation.
+4. **Payment and production.** Arrange payment externally. Once it clears, the operator enters the exact amount and payment reference. A restricted job also needs a clearance reference for that specific use. The buyer and assigned workshop can then download the approved repeat, PNG masks, SVG spot plates, manufacturing measurements and licence record. An unchanged finished print also includes the exact source file. The workshop can attach a JPEG or PNG strike-off, record acceptance, or request a revision.
+5. **Artist earnings.** Settling an invoice credits each artist once. **My desk** shows the artwork, client project, licensed use, run, amount due and recorded transfers. After making a transfer outside the app, the operator enters the amount and reference. Reopening a sheet or downloading files again leaves the earnings intact.
+
+The default platform commission is **15%**. Set `BATIK_COMMISSION_BPS` before starting the API to choose the rate for new uploads. Each work retains the percentage the artist saw when uploading. Price and splits are frozen into every buyer sheet. For example, a RM 1,000 licence at 15% leaves RM 850 for contributors. Multi-source licences add the artist-set fees, and each source's contributors divide its own proceeds.
+
+PNG artwork retains its uploaded dimensions up to 4096 pixels per side. An SVG master remains vector in an original-print licence and is rasterised at up to 2048 pixels for print variants. Remixes use the studio's 512-pixel repeat engine. Public previews are watermarked and bounded to 240 pixels. The manufacturing record gives the raster and SVG plate resolutions for the workshop to check. The six archive studies remain available for design experiments. The commercial catalogue starts empty.
+
+The private masters, signed sheets, samples and financial records live in `ledger.sqlite3` under `BATIK_DATA_DIR`. Use a persistent volume and back up the data directory. When serving the pilot over HTTPS, set `BATIK_COOKIE_SECURE=1`. Serve the frontend and `/api` on the same origin. State-changing market API calls require the `X-Batik-Action: 1` header. The browser interface supplies it automatically.
 
 ## Make a proof
 
@@ -49,7 +71,7 @@ The archive includes six newly drawn procedural studies. Each specimen card link
 | BF.005 | Peranakan Buketan | Pekalongan, Java, Indonesia |
 | BF.006 | Mega Mendung | Cirebon, West Java, Indonesia |
 
-The seeded records explicitly credit the procedural drawings. Their royalty allocations illustrate how the ledger works. An uploader declares their contributors, usage basis, and optional restrictions. Each selected source receives an equal share of the contributor pool. Within a source, the recorded split applies. Largest-remainder rounding preserves exactly 10,000 basis points. Actual licences, custodian consent, and payment settlement require separate agreements.
+The experimental studio credits the procedural drawings and illustrates contributor allocation. Each selected reference receives an equal share of the illustrative pool. Within a source, the uploader's declared split applies. The commercial licensing desk records the artist-approved shares, scoped licences and manual payments described above.
 
 The guardrail checks accession restrictions, named royal variants, and visual similarity of uploaded imagery to the Parang family. It returns a flag and an explanation. A candidate royal resemblance changes the manufacturing decision to **review** and travels with the export. Cultural identification remains a custodian decision. The Yogyakarta Palace documents the tradition and its context. [Palace reference](https://www.kratonjogja.id/en/kagungan-dalem/12-motif-batik-larangan-keraton-yogyakarta/)
 

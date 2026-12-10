@@ -34,7 +34,7 @@ SVG_TAGS = {
 REFERENCE = re.compile(r"url\(\s*['\"]?#([\w.:-]+)['\"]?\s*\)", re.I)
 
 
-def safe_svg(body: bytes) -> bytes:
+def safe_svg(body: bytes, long_edge: int | None = None) -> bytes:
     try:
         root = ElementTree.fromstring(body, forbid_dtd=True)
     except (DefusedXmlException, ParseError, ValueError) as exc:
@@ -90,9 +90,32 @@ def safe_svg(body: bytes) -> bytes:
         return total
 
     cost(root, set())
+    width = height = 512
+    if long_edge is not None:
+        # Fit the declared canvas, including rectangular repeats, to a bounded raster.
+        units = {
+            "": 1,
+            "px": 1,
+            "mm": 96 / 25.4,
+            "cm": 96 / 2.54,
+            "in": 96,
+            "pt": 96 / 72,
+        }
+
+        def length(value):
+            match = re.fullmatch(r"([0-9]*\.?[0-9]+)(px|mm|cm|in|pt)?", value.strip())
+            return float(match[1]) * units[match[2] or ""] if match else 0
+
+        w, h = (length(root.get(k, "")) for k in ("width", "height"))
+        if not (w and h):
+            parts = re.split(r"[\s,]+", root.get("viewBox", "").strip())
+            w, h = map(float, parts[2:]) if len(parts) == 4 else (1, 1)
+        if not (0 < w < 1e12 and 0 < h < 1e12 and 1 / 100 <= w / h <= 100):
+            raise ValueError("Choose an SVG with a valid canvas size.")
+        width, height = [max(1, round(v * long_edge / max(w, h))) for v in (w, h)]
     try:
         return cairosvg.svg2png(
-            bytestring=tostring(root), output_width=512, output_height=512
+            bytestring=tostring(root), output_width=width, output_height=height
         )
     except (
         ValueError,

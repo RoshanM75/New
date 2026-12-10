@@ -10,8 +10,8 @@ import tempfile
 import uuid
 import zipfile
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, UploadFile
-from fastapi.responses import FileResponse
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
 import httpx
 import numpy as np
 from PIL import Image
@@ -19,6 +19,7 @@ from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from . import database as db
+from . import market_accounts, market_orders, market_portfolio
 from .adapters import RendererError, configured_adapter
 from .classifier import classify
 from .schemas import (
@@ -35,6 +36,7 @@ from .vision_pipeline import SIZE, write_assets
 
 @asynccontextmanager
 async def lifespan(app):
+    market_portfolio.commission_rate()
     db.initialize()
     yield
 
@@ -47,6 +49,20 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     redoc_url=None,
 )
+for market_router in (market_accounts.router, market_portfolio.router, market_orders.router):
+    app.include_router(market_router)
+
+
+@app.middleware("http")
+async def market_requests(request: Request, call_next):
+    if not request.url.path.startswith("/api/market/"):
+        return await call_next(request)
+    if request.method not in {"GET", "HEAD", "OPTIONS"} and request.headers.get("X-Batik-Action") != "1":
+        return JSONResponse({"detail": "Submit this action from the licensing desk."}, status_code=403)
+    response = await call_next(request)
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["Referrer-Policy"] = "no-referrer"
+    return response
 
 
 @app.get("/api/health")

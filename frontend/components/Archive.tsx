@@ -94,6 +94,7 @@ export default function Archive() {
                 <Grid2X2 size={15} />
                 Browse archive
               </a>
+              <Link href="/licensing" className="textlink">Artist collections</Link>
             </div>
           </div>
           <button
@@ -287,6 +288,7 @@ export default function Archive() {
           <Mark size={23} />
           BatikFoundation
         </span>
+        <Link href="/licensing" className="textlink">Artist collections &amp; licensing</Link>
         <span className="mono">Textile archive &amp; design studio</span>
       </footer>
       {picked && (
