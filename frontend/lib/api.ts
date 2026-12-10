@@ -1,3 +1,4 @@
+import { pagesEdition } from "./site";
 import catalog from "../../backend/assets/swatches/catalog.json";
 
 export type Method = "batik_cap" | "batik_tulis" | "mill_digital";
@@ -136,7 +137,9 @@ export const initialPlan: Plan = {
   seed: 17,
 };
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(path, { ...options, cache: "no-store" });
+  const res = pagesEdition
+    ? await (await import("../pages-site/client")).localRequest(path, options)
+    : await fetch(path, { ...options, cache: "no-store" });
   if (!res.ok) {
     let message =
       "The studio service is unavailable. Check the FastAPI server and retry.";

@@ -8,3 +8,4 @@ backend/data/
 .env*
 !.env.example
 frontend/public/specimens/
+frontend/.pages-build-*/

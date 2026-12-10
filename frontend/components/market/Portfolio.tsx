@@ -1,4 +1,5 @@
 "use client";
+import { AssetImage } from "@/components/Asset";
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { field, market, money, type Member, type Work } from "@/lib/market";
@@ -301,7 +302,7 @@ export function WorkRecord({
   return (
     <article className="market-record">
       <div className="market-record-head">
-        <img src={work.image} alt={work.title} />
+        <AssetImage src={work.image} alt={work.title} />
         <div>
           <span className="eyebrow">
             {work.collection} · {work.status}

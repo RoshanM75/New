@@ -1,4 +1,5 @@
 "use client";
+import { AssetImage } from "@/components/Asset";
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import {
@@ -359,7 +360,7 @@ export default function Studio() {
                     onClick={() => toggle(s.id)}
                   >
                     <span className="tray-image">
-                      <img src={imageOf(s)} alt="" />
+                      <AssetImage src={imageOf(s)} alt="" />
                       <i>
                         {plan.swatch_ids.includes(s.id) ? (
                           <Check size={11} />
@@ -458,7 +459,7 @@ export default function Studio() {
             )}
             {history.map((h) => (
               <button key={h.id} onClick={() => void restore(h.id)}>
-                <img src={h.repeat_url} alt="" />
+                <AssetImage src={h.repeat_url} alt="" />
                 <span>
                   <b>{h.source_names.join(" × ")}</b>
                   <small>

@@ -1,5 +1,11 @@
 # BatikFoundation
 
+[Open BatikFoundation on GitHub Pages](https://roshanm75.github.io/New/) · [Textile studio](https://roshanm75.github.io/New/studio/) · [Artist collections](https://roshanm75.github.io/New/licensing/)
+
+The Pages edition opens directly in a browser. The archive and first repeat load immediately. The first custom generation or account action downloads the local WebAssembly engine from the same site. New repeats, uploaded originals and licensing records are saved in that browser's IndexedDB. Clearing site data clears the workspace.
+
+In **Artist collections**, create an artist account, upload artwork, and submit it. Create the **Operator for this browser** account to review submissions and record example settlements. A buyer can open a proof and choose **Download shareable sheet** to send a watermarked HTML file to a client. The client can open that file on another device and return an approval receipt for the buyer to import. The public Pages pilot uses a device-local ledger. Teams handling real orders together can run the shared FastAPI service below.
+
 BatikFoundation is a local-first motif archive, textile studio, and artist licensing desk. Artists can offer original prints or remixable motifs. Buyers can approve a colourway for a particular production run, and workshops can record the physical sample. The default design engine runs on a CPU using the source swatch pixels.
 
 ## Run the studio
@@ -30,7 +36,7 @@ The combined launcher accepts `PORT`, `BATIK_API_PORT`, and `BATIK_PYTHON` overr
 
 ## Run the artist licensing pilot
 
-Open **Artist collections** in the top navigation or go directly to [the licensing desk](http://localhost:3000/licensing). In GitHub Codespaces, run the startup commands above, open **Ports → 3000 → Open in Browser**, then choose **Artist collections**. The app needs the running FastAPI service and a persistent SQLite store. GitHub Pages can display this README.
+Open **Artist collections** in the top navigation or go directly to [the browser licensing desk](https://roshanm75.github.io/New/licensing/). For a shared installation, run the startup commands above and use the [local server licensing desk](http://localhost:3000/licensing).
 
 Create an operator in a second terminal from the repository root. It prompts twice for a password and uses the same `BATIK_DATA_DIR` as the running API.
 
@@ -141,6 +147,14 @@ curl http://localhost:8000/api/generations \
 To connect an IP-Adapter or ControlNet implementation you operate, set `BATIK_GPU_ENDPOINT` and a stable `BATIK_GPU_REVISION` before starting the backend. The adapter sends a JSON POST containing `context_png_base64`, `constraints`, and `size_px` to that endpoint and expects a square 512 px PNG response. Enabling this option transmits the selected images to that endpoint. Classification, quantization, measurement, and packaging still run locally.
 
 ## Check the build
+
+### Maintain the GitHub Pages release
+
+GitHub Pages publishes from `main` and `/ (root)`. Each entry point has its own HTML file, so bookmarks and page refreshes work under the repository path. The release uses the same React components and Python API as the server installation. A dedicated Web Worker runs Pyodide, OpenCV and SQLite. The six-family classifier loads the coefficients fitted during the build. Browser k-means uses OpenCV and browser SVG rasterisation uses resvg. The network carries application files and public archive studies. User uploads and generated designs stay on the device.
+
+After installing the development dependencies, `npm run build:pages` builds the HTML, JavaScript, fonts, reference proof and checksum-verified runtime. The **Build GitHub Pages site** workflow can run the same build from GitHub. It also builds source changes on `main` and `pages-build/**` branches. The checked-in release is ready for branch-based Pages hosting.
+
+### Check the shared app
 
 From the repository root, after installing both environments:
 

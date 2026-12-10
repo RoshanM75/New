@@ -1,4 +1,5 @@
 "use client";
+import { AssetImage, useAsset } from "@/components/Asset";
 import { useEffect, useRef, useState } from "react";
 import {
   Square,
@@ -56,7 +57,7 @@ export default function Viewport({
       null,
     ),
     stage = useRef<HTMLDivElement>(null);
-  const texture = run?.repeat_url || (source ? imageOf(source) : "");
+  const texture = useAsset(run?.repeat_url || (source ? imageOf(source) : ""));
   const reset = () => {
     setZoom(1);
     setOffset({ x: 0, y: 0 });
@@ -188,7 +189,7 @@ export default function Viewport({
                   run.layers
                     .filter((l) => !hidden.includes(l.index))
                     .map((l) => (
-                      <img
+                      <AssetImage
                         className="separation"
                         key={l.index}
                         src={l.overlay_url}

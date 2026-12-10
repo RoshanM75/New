@@ -1,15 +1,14 @@
 """Small catalogue-family classifier calibrated on disjoint synthetic views."""
 
 from functools import lru_cache
+import json
+import os
+from pathlib import Path
 import re
 import unicodedata
 
 import cv2
 import numpy as np
-from scipy.optimize import minimize_scalar
-from scipy.special import softmax
-from sklearn.linear_model import LogisticRegression
-from sklearn.preprocessing import StandardScaler
 
 from . import database
 from .schemas import Calibration, Classification, Guardrail
@@ -65,6 +64,11 @@ def augmented(rgb: np.ndarray, rng: np.random.Generator) -> np.ndarray:
 
 @lru_cache(maxsize=1)
 def calibrated_model():
+    from scipy.optimize import minimize_scalar
+    from scipy.special import softmax
+    from sklearn.linear_model import LogisticRegression
+    from sklearn.preprocessing import StandardScaler
+
     rows = [s for s in database.swatches() if s.kind == "study"]
     images = [
         cv2.cvtColor(cv2.imread(str(database.image_path(s))), cv2.COLOR_BGR2RGB)
@@ -118,11 +122,24 @@ def calibrated_model():
 
 
 def classify(sources, images) -> tuple[list[Classification], Calibration, Guardrail]:
-    rows, scaler, model, temp, report = calibrated_model()
-    scores = model.decision_function(
-        scaler.transform([descriptor(im) for im in images])
-    )
-    probs = softmax(scores / temp, axis=1)
+    features = np.array([descriptor(im) for im in images])
+    if model_path := os.environ.get("BATIK_FROZEN_MODEL"):
+        # The static release contains the fitted coefficients and their original calibration report.
+        fitted = json.loads(Path(model_path).read_text())
+        references = {s.id: s for s in database.swatches() if s.kind == "study"}
+        rows = [references[key] for key in fitted["classes"]]
+        scaled = (features - fitted["mean"]) / fitted["scale"]
+        scores = scaled @ np.array(fitted["coef"]).T + fitted["intercept"]
+        temp, report = (
+            fitted["temperature"],
+            Calibration.model_validate(fitted["report"]),
+        )
+    else:
+        rows, scaler, model, temp, report = calibrated_model()
+        scores = model.decision_function(scaler.transform(features))
+    logits = scores / temp
+    weights = np.exp(logits - logits.max(axis=1, keepdims=True))
+    probs = weights / weights.sum(axis=1, keepdims=True)
     entries = []
     flagged, reasons = [], []
     for source, p in zip(sources, probs):

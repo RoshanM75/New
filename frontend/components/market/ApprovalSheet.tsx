@@ -1,4 +1,7 @@
 "use client";
+import { pagesEdition } from "@/lib/site";
+import { PortableSheet } from "@/pages-site/Portable";
+import { AssetImage } from "@/components/Asset";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { Printer } from "lucide-react";
@@ -44,7 +47,7 @@ export default function ApprovalSheet({ code }: { code: string }) {
             role={error ? "alert" : "status"}
             className={error ? "error" : "market-empty"}
           >
-            {error || "Opening buyer sheet…"}
+            {error ? error + (pagesEdition ? " For a sheet from another device, open the HTML copy supplied by the buyer." : "") : "Opening buyer sheet…"}
           </p>
         ) : (
           <>
@@ -61,6 +64,7 @@ export default function ApprovalSheet({ code }: { code: string }) {
               >
                 <Printer size={15} /> Print sheet
               </button>
+              {pagesEdition && <PortableSheet sheet={sheet} code={code}/>}
             </div>
             <p>
               {sheet.brief.use} · {sheet.brief.units} units ·{" "}
@@ -105,7 +109,7 @@ export default function ApprovalSheet({ code }: { code: string }) {
                       />
                     </div>
                     <div className="buyer-plate-caption">
-                      <img alt={option.name + " repeat detail"} src={image} />
+                      <AssetImage alt={option.name + " repeat detail"} src={image} />
                       <div>
                         <h3>{option.name}</h3>
                         <span className="dye-chips">

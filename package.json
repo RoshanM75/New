@@ -2,5 +2,5 @@
   "name": "batikfoundation",
   "version": "0.1.0",
   "private": true,
-  "scripts": { "dev": "node scripts/dev.mjs" }
+  "scripts": { "dev": "node scripts/dev.mjs", "build:pages": "node frontend/scripts/build-pages.mjs" }
 }

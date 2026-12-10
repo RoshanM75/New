@@ -1,4 +1,7 @@
 "use client";
+import { pagesEdition } from "@/lib/site";
+import { ImportApproval } from "@/pages-site/Portable";
+import { AssetImage, AssetLink } from "@/components/Asset";
 import { useState } from "react";
 import Link from "next/link";
 import { Download, ExternalLink } from "lucide-react";
@@ -199,25 +202,26 @@ export function OrderRecord({
             <Link className="textlink" href={href}>
               Open buyer sheet <ExternalLink size={13} />
             </Link>
-            <button
+            {!pagesEdition && <button
               className="textlink"
               onClick={() => setLinkVisible(!linkVisible)}
             >
               {linkVisible ? "Hide share link" : "Share approval link"}
-            </button>
+            </button>}
           </>
         )}
         {sheet.state === "paid" && (
-          <a
+          <AssetLink
             className="button dark"
             href={"/api/market/sheets/" + sheet.id + "/bundle"}
             download
           >
             <Download size={15} />
             Download production bundle
-          </a>
+          </AssetLink>
         )}
       </div>
+      {pagesEdition && sheet.state === "draft" && <ImportApproval sheet={sheet} refresh={refresh}/>}
       {linkVisible && (
         <label className="market-share">
           Anyone with this link can review the sheet and sign an open approval.
@@ -275,12 +279,12 @@ export function OrderRecord({
           <summary>Fabric samples ({sheet.samples?.length || 0})</summary>
           {sheet.samples?.map((s) => (
             <div className="market-sample" key={s.id}>
-              <a href={"/api/market/sheets/" + sheet.id + "/samples/" + s.id}>
-                <img
+              <AssetLink href={"/api/market/sheets/" + sheet.id + "/samples/" + s.id}>
+                <AssetImage
                   alt="Physical fabric sample"
                   src={"/api/market/sheets/" + sheet.id + "/samples/" + s.id}
                 />
-              </a>
+              </AssetLink>
               <p>
                 <b>
                   {s.verdict === "accepted" ? "Accepted" : "Revise"} · @

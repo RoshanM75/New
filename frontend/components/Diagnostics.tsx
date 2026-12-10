@@ -1,4 +1,5 @@
 "use client";
+import { AssetLink } from "@/components/Asset";
 import { useState } from "react";
 import {
   Activity,
@@ -87,7 +88,7 @@ export default function Diagnostics({
                   Typed response · v{run.schema_version}
                 </div>
                 <pre tabIndex={0}>{JSON.stringify(run, null, 2)}</pre>
-                <a
+                <AssetLink
                   href={run.repeat_url.replace(
                     "repeat.png",
                     "manufacturing.json",
@@ -97,7 +98,7 @@ export default function Diagnostics({
                 >
                   <Download size={14} />
                   Download JSON
-                </a>
+                </AssetLink>
               </div>
             ) : (
               <>
@@ -161,14 +162,14 @@ export default function Diagnostics({
                         : "Digital mill route"
                     }
                   />
-                  <a
+                  <AssetLink
                     className="textlink small"
                     href={run.wax_mask_url}
                     download="wax-mask.png"
                   >
                     <Download size={13} />
                     Wax reserve mask
-                  </a>
+                  </AssetLink>
                 </section>
                 <section className="pane-block">
                   <h3>
@@ -216,12 +217,12 @@ export default function Diagnostics({
                     <div className="dye-download" key={l.index}>
                       <i style={{ background: l.hex }} />
                       <code>{l.hex}</code>
-                      <a href={l.svg_url} download>
+                      <AssetLink href={l.svg_url} download>
                         SVG
-                      </a>
-                      <a href={l.mask_url} download>
+                      </AssetLink>
+                      <AssetLink href={l.mask_url} download>
                         PNG
-                      </a>
+                      </AssetLink>
                     </div>
                   ))}
                 </section>
@@ -229,10 +230,10 @@ export default function Diagnostics({
             )}
           </div>
           <div className="export-box">
-            <a className="button dark" href={run.bundle_url} download>
+            <AssetLink className="button dark" href={run.bundle_url} download>
               <Download size={16} />
               Export bundle
-            </a>
+            </AssetLink>
             <small>
               {changed
                 ? "Exports the displayed proof."

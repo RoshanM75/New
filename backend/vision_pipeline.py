@@ -1,18 +1,17 @@
 """Deterministic image-conditioned CPU engine. Arrays are RGB or uint8 mask pixels."""
 
 from pathlib import Path
+import sys
 from typing import Protocol
 
 import cv2
 import numpy as np
 from PIL import Image
-from sklearn.cluster import KMeans
-from threadpoolctl import threadpool_limits
 
 from .schemas import Generate, Layer, Rewards
 
 SIZE = 512
-ENGINE = "cpu-contour-weave/1.2"
+ENGINE = "cpu-contour-weave/1.2" + ("-wasm" if sys.platform == "emscripten" else "")
 THRESHOLDS = {"batik_cap": 1.2, "batik_tulis": 0.8}
 cv2.setNumThreads(1)
 
@@ -202,22 +201,31 @@ def quantize(rgb: np.ndarray, count: int, seed: int):
         raise ValueError(
             "The artwork has insufficient contrast to separate two dye baths."
         )
-    with threadpool_limits(limits=1):
-        km = KMeans(n_clusters=n, n_init=3, random_state=seed, algorithm="lloyd").fit(
-            samples
-        )
-        labels = km.predict(flat).reshape(lab.shape[:2])
+    if sys.platform == "emscripten":
+        # Use the OpenCV already loaded for contour tracing. A second ML runtime is unnecessary.
+        cv2.setRNGSeed(seed)
+        criteria = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_MAX_ITER, 100, 0.01)
+        _, _, centers = cv2.kmeans(samples, n, None, criteria, 3, cv2.KMEANS_PP_CENTERS)
+        distances = np.stack([np.sum((flat - c) ** 2, axis=1) for c in centers])
+        labels = distances.argmin(axis=0).reshape(lab.shape[:2])
+    else:
+        from sklearn.cluster import KMeans
+        from threadpoolctl import threadpool_limits
+
+        with threadpool_limits(limits=1):
+            km = KMeans(
+                n_clusters=n, n_init=3, random_state=seed, algorithm="lloyd"
+            ).fit(samples)
+            centers = km.cluster_centers_
+            labels = km.predict(flat).reshape(lab.shape[:2])
     palette = (
         np.rint(
-            255
-            * cv2.cvtColor(
-                km.cluster_centers_[None].astype("float32"), cv2.COLOR_LAB2RGB
-            )[0]
+            255 * cv2.cvtColor(centers[None].astype("float32"), cv2.COLOR_LAB2RGB)[0]
         )
         .clip(0, 255)
         .astype(np.uint8)
     )
-    order = np.argsort(km.cluster_centers_[:, 0])
+    order = np.argsort(centers[:, 0])
     # Merge centers that round to identical device RGB values.
     colors, translation = [], np.empty(n, np.uint8)
     for old in order:

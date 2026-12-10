@@ -1,4 +1,5 @@
 "use client";
+import { AssetImage } from "@/components/Asset";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -103,7 +104,7 @@ export default function Archive() {
             aria-label="Inspect featured Kawung Beton specimen"
           >
             <div className="plate-image">
-              <img
+              <AssetImage
                 src="/plate-kawung.webp"
                 alt="Indigo and ochre Kawung Beton repeat across folded cotton, shown as a simulated textile."
                 fetchPriority="high"
@@ -207,7 +208,7 @@ export default function Archive() {
                 onClick={() => select(s)}
               >
                 <div className="swatch-frame">
-                  <img
+                  <AssetImage
                     src={imageOf(s)}
                     alt={s.name + " motif study"}
                     loading="lazy"
@@ -295,7 +296,7 @@ export default function Archive() {
         <Dialog title={picked.name} onClose={() => select(null)} wide>
           <div className="spec-detail">
             <div className="detail-photo">
-              <img src={imageOf(picked)} alt={picked.name + " flat repeat"} />
+              <AssetImage src={imageOf(picked)} alt={picked.name + " flat repeat"} />
             </div>
             <div className="detail-data">
               <div className="eyebrow">

@@ -1,4 +1,6 @@
 "use client";
+import { pagesEdition } from "@/lib/site";
+import { AssetImage } from "@/components/Asset";
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -98,6 +100,7 @@ export default function Licensing() {
         }
       />
       <main className="market-shell">
+        {pagesEdition && <p className="pages-local-note">This licensing pilot saves accounts, artwork and example settlements in this browser. Export a buyer sheet for someone on another device.</p>}
         {tab === "catalogue" ? (
           <section className="market-hero">
             <div>
@@ -113,7 +116,7 @@ export default function Licensing() {
               </p>
             </div>
             <figure className="market-hero-plate">
-              <img
+              <AssetImage
                 src="/specimens/kawung-beton.png"
                 alt="Indigo and ochre Kawung archive study"
               />
@@ -196,7 +199,7 @@ export default function Licensing() {
                       selected.some((x) => !x.terms.remix));
                   return (
                     <article className="market-card" key={w.id}>
-                      <img
+                      <AssetImage
                         className="market-swatch"
                         src={w.image}
                         alt={w.title}

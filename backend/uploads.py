@@ -3,7 +3,7 @@
 import io
 import re
 from xml.etree.ElementTree import ParseError, tostring
-import cairosvg
+import sys
 from defusedxml import ElementTree
 from defusedxml.common import DefusedXmlException
 from PIL import Image, ImageOps, UnidentifiedImageError
@@ -114,6 +114,21 @@ def safe_svg(body: bytes, long_edge: int | None = None) -> bytes:
             raise ValueError("Choose an SVG with a valid canvas size.")
         width, height = [max(1, round(v * long_edge / max(w, h))) for v in (w, h)]
     try:
+        if sys.platform == "emscripten":
+            from js import batikRasterize
+
+            # Both renderers receive the same validated, self-contained SVG tree.
+            if not root.get("viewBox") and root.get("width") and root.get("height"):
+                ow = re.match(r"[0-9.]+", root.get("width"))
+                oh = re.match(r"[0-9.]+", root.get("height"))
+                if ow and oh:
+                    root.set("viewBox", f"0 0 {ow[0]} {oh[0]}")
+            root.set("width", str(width))
+            root.set("height", str(height))
+            png = batikRasterize(tostring(root, encoding="unicode"))
+            return bytes(png.to_py())
+        import cairosvg
+
         return cairosvg.svg2png(
             bytestring=tostring(root), output_width=width, output_height=height
         )

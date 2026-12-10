@@ -1,5 +1,6 @@
 "use client";
 
+import { useAsset } from "@/components/Asset";
 import { useId } from "react";
 
 type Kind = "kemeja" | "kebaya" | "tunic";
@@ -221,6 +222,7 @@ function TunicDetails({ fabric }: { fabric: string }) {
 
 export default function Garment({ kind, texture, scaleMm, heightRatio = 1 }: GarmentProps) {
   const id = `garment-${useId().replace(/[^a-zA-Z0-9_-]/g, "")}`;
+  const resolvedTexture = useAsset(texture);
   const draft = drafts[kind];
   const millimeters = Number.isFinite(scaleMm)
     ? Math.min(150, Math.max(20, scaleMm))
@@ -263,9 +265,9 @@ export default function Garment({ kind, texture, scaleMm, heightRatio = 1 }: Gar
             patternTransform={grain.transform}
           >
             <rect width={repeat} height={repeatHeight} fill="#beae91" />
-            {texture && (
+            {resolvedTexture && (
               <image
-                href={texture}
+                href={resolvedTexture}
                 width={repeat}
                 height={repeatHeight}
                 preserveAspectRatio="none"
