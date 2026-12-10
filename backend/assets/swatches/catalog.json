@@ -19,7 +19,16 @@
     "credit": "BatikFoundation study collection · original procedural drawing",
     "restricted": false,
     "cultural_note": "Kauman maintains a Surakarta court tradition that includes Parang Kusumo. Usage depends on the precise variant, locality and occasion. This study does not identify the royal Parang Rusak Barong design. A custodian should review claimed ceremonial use.",
-    "sha256": "d4cfa60c3dc5069491f18fa2f704333415f438e1c47b0562f9dab9eb66684826"
+    "sha256": "d4cfa60c3dc5069491f18fa2f704333415f438e1c47b0562f9dab9eb66684826",
+    "profile_types": [
+      "Batik motif"
+    ],
+    "crafts": [
+      "Batik"
+    ],
+    "aliases": [
+      "Parang Kusuma"
+    ]
   },
   {
     "id": "kawung-beton",
@@ -41,7 +50,14 @@
     "credit": "BatikFoundation study collection · original procedural drawing",
     "restricted": false,
     "cultural_note": "Beton is a named Kawung variant. Kawung also has court associations. Particular court uses and combinations call for local review.",
-    "sha256": "179bdb004d39d48c484527547c7f057f2d2d5893847f431ca7baef814b90af31"
+    "sha256": "179bdb004d39d48c484527547c7f057f2d2d5893847f431ca7baef814b90af31",
+    "profile_types": [
+      "Batik motif"
+    ],
+    "crafts": [
+      "Batik"
+    ],
+    "aliases": []
   },
   {
     "id": "pucuk-rebung",
@@ -63,7 +79,18 @@
     "credit": "BatikFoundation study collection · original procedural drawing",
     "restricted": false,
     "cultural_note": "Pucuk rebung is a shared Malay textile vocabulary. Its triangular bamboo-shoot forms often articulate the head panel of a sarong. Kelantan names this study’s regional context.",
-    "sha256": "e840160b563430ca1b72918f783a0f40638594ecc594572738f7c5fb30dc9f9e"
+    "sha256": "e840160b563430ca1b72918f783a0f40638594ecc594572738f7c5fb30dc9f9e",
+    "profile_types": [
+      "Shared motif"
+    ],
+    "crafts": [
+      "Batik",
+      "Songket weaving",
+      "Woodcarving"
+    ],
+    "aliases": [
+      "Bamboo shoots"
+    ]
   },
   {
     "id": "bunga-cengkih",
@@ -85,7 +112,24 @@
     "credit": "BatikFoundation study collection · original procedural drawing",
     "restricted": false,
     "cultural_note": "Clove is documented as both a main and a filler motif in Malaysian batik. The Terengganu study explores this East Coast vocabulary, which is also shared with other regions and textile practices.",
-    "sha256": "243e8081ae6227aff7956cd1402fb03add1009328de66fee619a8fafac0e8841"
+    "sha256": "243e8081ae6227aff7956cd1402fb03add1009328de66fee619a8fafac0e8841",
+    "profile_types": [
+      "Shared motif"
+    ],
+    "crafts": [
+      "Batik",
+      "Songket weaving"
+    ],
+    "aliases": [
+      "Clove flower",
+      "Bunga cengkeh"
+    ],
+    "related_sources": [
+      {
+        "title": "Alam Cipta · Plant motifs in Malay songket",
+        "url": "https://frsb.upm.edu.my/upload/dokumen/20241230155938Chapter_8-_Dec_24.pdf#page=4"
+      }
+    ]
   },
   {
     "id": "peranakan-buketan",
@@ -108,7 +152,18 @@
     "credit": "BatikFoundation study collection · original procedural drawing",
     "restricted": false,
     "cultural_note": "Buketan refers to bouquet compositions. Pekalongan’s Peranakan batik reflects generations of makers and exchanges on Java’s north coast. No historical workshop or artist is attributed to this drawing.",
-    "sha256": "1be288ec6b37e3f0a88baf583315c3328332bad73f5d05847ca618d549481c09"
+    "sha256": "1be288ec6b37e3f0a88baf583315c3328332bad73f5d05847ca618d549481c09",
+    "profile_types": [
+      "Batik motif"
+    ],
+    "crafts": [
+      "Batik"
+    ],
+    "aliases": [
+      "Buketan",
+      "Batik buketan",
+      "Bouquet"
+    ]
   },
   {
     "id": "mega-mendung",
@@ -131,6 +186,221 @@
     "credit": "BatikFoundation study collection · original procedural drawing",
     "restricted": false,
     "cultural_note": "The rain-cloud motif is associated with Cirebon. The museum reference describes a historical textile and its blue tones. This vector study draws a new arrangement of cloud contours.",
-    "sha256": "2d40530d363eb21ab2c9641bc6e0de916f607ece3c28f91ccf8433590968af0a"
+    "sha256": "2d40530d363eb21ab2c9641bc6e0de916f607ece3c28f91ccf8433590968af0a",
+    "profile_types": [
+      "Batik motif"
+    ],
+    "crafts": [
+      "Batik"
+    ],
+    "aliases": [
+      "Megamendung",
+      "Rain clouds"
+    ]
+  },
+  {
+    "id": "lasem-batik",
+    "accession": "BF.007",
+    "name": "Lasem batik",
+    "family": "Latohan sprig",
+    "region": "Lasem, Rembang, Central Java",
+    "country": "Indonesia",
+    "description": "Small round lobes branch from sweeping stems on a deep red ground. This drawing takes latohan, a seaweed design, as one example of the Lasem repertoire.",
+    "source_url": "https://jatengprov.go.id/beritaopd/batik-lasem-akulturasi-budaya-tiongkok-jawa/",
+    "source_title": "Central Java Provincial Government · Batik Lasem",
+    "palette": [
+      "#8C3935",
+      "#EAD5AA",
+      "#352B31",
+      "#CC7F65",
+      "#5B6C6D"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Lasem is a coastal batik-making centre on Java’s north coast. Javanese and Chinese design traditions meet in its workshops. Latohan is one of many designs made there.",
+    "profile_types": [
+      "Regional tradition"
+    ],
+    "crafts": [
+      "Batik"
+    ],
+    "aliases": [
+      "Batik Lasem",
+      "Batik tulis Lasem",
+      "Latohan"
+    ],
+    "sha256": "6eda6d97e5e6bc8255832b567461d0614a2b3c19f358469c55511862fad49f2d"
+  },
+  {
+    "id": "batik-tulis-nitik",
+    "accession": "BF.008",
+    "name": "Batik Tulis Nitik",
+    "family": "Square-dot rosette",
+    "region": "Bantul, Yogyakarta",
+    "country": "Indonesia",
+    "description": "Tiny square marks build eight-pointed flowers and stepped diamonds. Open spaces between the marks keep the grid legible.",
+    "source_url": "https://www.dgip.go.id/index.php/unduhan/download/media-hki-vol-ii-2024-17-2024#page=19",
+    "source_title": "Indonesia’s Directorate General of Intellectual Property · Batik Tulis Nitik",
+    "palette": [
+      "#343039",
+      "#EBD9B5",
+      "#B28560",
+      "#D8AA7F",
+      "#73534C"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Nitik makers in Bantul draw wax with a specially split canting tip. The resulting square marks can form many motifs. Here a digital grid illustrates the visual effect of their tool.",
+    "profile_types": [
+      "Making technique",
+      "Regional tradition"
+    ],
+    "crafts": [
+      "Hand-drawn batik"
+    ],
+    "aliases": [
+      "Batik nitik",
+      "Nitik Yogyakarta"
+    ],
+    "sha256": "6b2f9bcd694ce168ed271b272da63c612edca9f8712f4426dfc9ad9c7ea842d3"
+  },
+  {
+    "id": "madura-gentongan",
+    "accession": "BF.009",
+    "name": "Madura gentongan",
+    "family": "Veined leaf spray",
+    "region": "Tanjung Bumi, Bangkalan, Madura",
+    "country": "Indonesia",
+    "description": "Scarlet and ochre leaves sweep across an indigo field. Fine veins and small wax-coloured marks break up the broader shapes in this Madura-inspired study.",
+    "source_url": "https://bapperida.bangkalankab.go.id/news/cmocdhkl3000ezy47hy4isubi",
+    "source_title": "Bangkalan Regency · Tanjung Bumi ghentongan batik",
+    "palette": [
+      "#203A50",
+      "#C85C48",
+      "#E9CAA1",
+      "#CA9756",
+      "#608B82"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Gentongan takes its name from the gentong, the earthenware vessel used to soak cloth during dyeing in Tanjung Bumi. The colours in this drawing are illustrative. Documenting the dye process requires a workshop record.",
+    "profile_types": [
+      "Regional tradition",
+      "Making technique"
+    ],
+    "crafts": [
+      "Hand-drawn batik",
+      "Vat dyeing"
+    ],
+    "aliases": [
+      "Batik gentongan",
+      "Batik ghentongan",
+      "Tanjung Bumi batik"
+    ],
+    "sha256": "3802f095b7f3071a078069c09cdabad1f3ea9000fd9c22c2e07a158be6de1ae2"
+  },
+  {
+    "id": "malaysian-block-batik",
+    "accession": "BF.010",
+    "name": "Malaysian block batik",
+    "family": "Floral block repeat",
+    "region": "Kelantan and Terengganu",
+    "country": "Malaysia",
+    "description": "A four-petal flower, paired leaves and small corner diamonds interlock across a square repeat. A pale outline marks the wax reserve of this block-design study.",
+    "source_url": "https://kraftangan.gov.my/en/services/download/pdf/jenis-tekstil/152-malaysian-batik/file#page=1",
+    "source_title": "Kraftangan Malaysia · Malaysian Batik",
+    "palette": [
+      "#D6B27B",
+      "#273F4B",
+      "#A3513C",
+      "#F4E1BB",
+      "#647C71"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "East Coast batik makers use a patterned block to stamp wax onto cloth before dyeing. The method, also called batik blok or batik terap, can carry many different designs.",
+    "profile_types": [
+      "Making technique"
+    ],
+    "crafts": [
+      "Block-printed batik"
+    ],
+    "aliases": [
+      "Batik blok",
+      "Batik terap",
+      "Batik cap"
+    ],
+    "sha256": "64041c1b733a2257861e4a825edc1fb7ee95c39380161b157758f5275541271a"
+  },
+  {
+    "id": "awan-larat",
+    "accession": "BF.011",
+    "name": "Awan Larat",
+    "family": "Awan Larat",
+    "region": "Malay Peninsula",
+    "country": "Malaysia",
+    "description": "A single stem sweeps across the repeat, curls back on itself and branches into folded leaves. Alternating bands trace a continuous scroll.",
+    "source_url": "https://www.heritage.gov.my/en/download/11-pencalonan-unesco/12-inventory/13-inventory-songket.html?download=70%3Aan-extract-of-the-inventory-in-english-as-well-as-in-bahasa-malaysia-the-original-1-songket#page=2",
+    "source_title": "Malaysia’s Department of National Heritage · Songket inventory",
+    "palette": [
+      "#24483F",
+      "#C8A86A",
+      "#ECDBAB",
+      "#64836B",
+      "#917254"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Awan larat describes a flowing ornamental arrangement. Woodcarvers develop its branching plant forms, and Malay songket weavers use it along cloth borders. This study follows the rhythm of a border.",
+    "profile_types": [
+      "Shared motif"
+    ],
+    "crafts": [
+      "Songket weaving",
+      "Woodcarving"
+    ],
+    "aliases": [
+      "Trailing clouds",
+      "Meandering scroll"
+    ],
+    "related_sources": [
+      {
+        "title": "Universiti Teknologi MARA · Awan larat in Malay woodcarving",
+        "url": "https://ir.uitm.edu.my/id/eprint/50910/1/50910.pdf#page=7"
+      }
+    ],
+    "sha256": "24acf8172583b0d3880a0db96e8c1959bdc9f4229495f67f98aa4a04022fcab9"
+  },
+  {
+    "id": "sidomukti",
+    "accession": "BF.012",
+    "name": "Sidomukti",
+    "family": "Sidomukti",
+    "region": "Surakarta, Central Java",
+    "country": "Indonesia",
+    "description": "Butterflies and branching trees alternate inside a diamond grid. Small curls fill the ground between the ochre and cream ornaments.",
+    "source_url": "https://etd.repository.ugm.ac.id/penelitian/detail/38428",
+    "source_title": "Universitas Gadjah Mada · Sidomukti in Surakarta",
+    "palette": [
+      "#46383A",
+      "#B3784E",
+      "#E9D3A2",
+      "#81533B",
+      "#D1A76A"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Surakarta Sidomukti includes wedding cloths with variants featuring trees of life, wings, temples and butterflies. This study picks two elements. A maker familiar with the ceremony can advise on the choice of cloth.",
+    "profile_types": [
+      "Batik motif"
+    ],
+    "crafts": [
+      "Batik"
+    ],
+    "aliases": [
+      "Sido Mukti",
+      "Surakarta wedding batik"
+    ],
+    "sha256": "6c77b8a7beeac483799b89849bce0840a8e7b17f45cc76690c0a3b0341ed1326"
   }
 ]

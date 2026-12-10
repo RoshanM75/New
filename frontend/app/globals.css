@@ -423,6 +423,26 @@ pre {
 .search-tools {
   gap: 9px;
 }
+.archive-tools .search-tools {
+  flex-wrap: wrap;
+}
+.profile-filter select {
+  height: 34px;
+  padding: 0 7px;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  font: inherit;
+  font-size: .79rem;
+}
+.card-profile-type {
+  color: var(--indigo);
+  font-size: .74rem;
+  font-weight: 500;
+  line-height: 1.5;
+  margin: 0 0 5px;
+}
 .search-field {
   border: 1px solid var(--line);
   border-radius: 3px;
@@ -1769,7 +1789,8 @@ pre {
     width: 100%;
   }
   .search-field {
-    flex: 1;
+    flex: 1 1 125px;
+    min-width: 0;
   }
   .search-field input {
     width: 100%;

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="0 0 512 512" stroke-linecap="round" stroke-linejoin="round">
+<title>Malaysian block batik · BF.010</title>
+<desc>A four-petal flower, paired leaves and small corner diamonds interlock across a square repeat. A pale outline marks the wax reserve of this block-design study. BatikFoundation study collection · original procedural drawing.</desc>
+<defs><g id="petal"><path d="M0 -6 C-6 -13 -20 -16 -21 -29 Q-22 -39 -14 -47 Q-8 -51 0 -58 Q8 -51 14 -47 Q22 -39 21 -29 C20 -16 6 -13 0 -6Z" fill="#A3513C" stroke="#F4E1BB" stroke-width="2.6"/><path d="M0 -8 Q-15 -24 -12 -32 Q-10 -40 0 -49 Q10 -39 12 -31 Q15 -23 0 -8Z" fill="#273F4B" stroke="#F4E1BB" stroke-width="1.8"/><path d="M0 -16 V-40 M0 -25 l-5 -7 M0 -22 l6 -9" fill="none" stroke="#F4E1BB" stroke-width="1.4"/></g><g id="flower"><use xlink:href="#petal" transform="rotate(0)"/><g transform="rotate(0)"><path d="M9 -11 Q21 -35 44 -44 Q35 -20 9 -11Z" fill="#647C71" stroke="#F4E1BB" stroke-width="2"/><path d="M12 -13 Q26 -26 37 -37" fill="none" stroke="#273F4B" stroke-width="1.5"/></g><use xlink:href="#petal" transform="rotate(90)"/><g transform="rotate(90)"><path d="M9 -11 Q21 -35 44 -44 Q35 -20 9 -11Z" fill="#647C71" stroke="#F4E1BB" stroke-width="2"/><path d="M12 -13 Q26 -26 37 -37" fill="none" stroke="#273F4B" stroke-width="1.5"/></g><use xlink:href="#petal" transform="rotate(180)"/><g transform="rotate(180)"><path d="M9 -11 Q21 -35 44 -44 Q35 -20 9 -11Z" fill="#647C71" stroke="#F4E1BB" stroke-width="2"/><path d="M12 -13 Q26 -26 37 -37" fill="none" stroke="#273F4B" stroke-width="1.5"/></g><use xlink:href="#petal" transform="rotate(270)"/><g transform="rotate(270)"><path d="M9 -11 Q21 -35 44 -44 Q35 -20 9 -11Z" fill="#647C71" stroke="#F4E1BB" stroke-width="2"/><path d="M12 -13 Q26 -26 37 -37" fill="none" stroke="#273F4B" stroke-width="1.5"/></g><circle cx="0.00" cy="0.00" r="8.00" fill="#273F4B" stroke="#F4E1BB" stroke-width="2.3"/><g transform="rotate(0.00)"><path d="M0 -1 Q-2.86 -3.43 -0.68 -5.20 Q1.25 -5.82 1.77 -3.69 Q1.87 -2.24 0 -1Z" fill="#D6B27B" stroke="#273F4B" stroke-width="1"/></g><g transform="rotate(90.00)"><path d="M0 -1 Q-2.86 -3.43 -0.68 -5.20 Q1.25 -5.82 1.77 -3.69 Q1.87 -2.24 0 -1Z" fill="#D6B27B" stroke="#273F4B" stroke-width="1"/></g><g transform="rotate(180.00)"><path d="M0 -1 Q-2.86 -3.43 -0.68 -5.20 Q1.25 -5.82 1.77 -3.69 Q1.87 -2.24 0 -1Z" fill="#D6B27B" stroke="#273F4B" stroke-width="1"/></g><g transform="rotate(270.00)"><path d="M0 -1 Q-2.86 -3.43 -0.68 -5.20 Q1.25 -5.82 1.77 -3.69 Q1.87 -2.24 0 -1Z" fill="#D6B27B" stroke="#273F4B" stroke-width="1"/></g><circle cx="0.00" cy="0.00" r="1.25" fill="#A3513C" stroke="#273F4B" stroke-width="1"/><circle cx="0.00" cy="0.00" r="0.36" fill="#273F4B" stroke="none" stroke-width="1"/></g><g id="corner"><path d="M0 -17 Q4 -6 17 0 Q5 4 0 17 Q-5 5 -17 0 Q-5 -5 0 -17Z" fill="#647C71" stroke="#F4E1BB" stroke-width="2"/><path d="M0 -8 l8 8 -8 8 -8 -8Z" fill="#273F4B" stroke="none" stroke-width="1"/><circle cx="0.00" cy="0.00" r="2.00" fill="#F4E1BB" stroke="none" stroke-width="1"/></g></defs>
+<rect width="512" height="512" fill="#D6B27B"/>
+<use xlink:href="#flower" transform="translate(32 32)"/>
+<use xlink:href="#flower" transform="translate(160 32)"/>
+<use xlink:href="#flower" transform="translate(288 32)"/>
+<use xlink:href="#flower" transform="translate(416 32)"/>
+<use xlink:href="#flower" transform="translate(544 32)"/>
+<use xlink:href="#flower" transform="translate(32 160)"/>
+<use xlink:href="#flower" transform="translate(160 160)"/>
+<use xlink:href="#flower" transform="translate(288 160)"/>
+<use xlink:href="#flower" transform="translate(416 160)"/>
+<use xlink:href="#flower" transform="translate(544 160)"/>
+<use xlink:href="#flower" transform="translate(32 288)"/>
+<use xlink:href="#flower" transform="translate(160 288)"/>
+<use xlink:href="#flower" transform="translate(288 288)"/>
+<use xlink:href="#flower" transform="translate(416 288)"/>
+<use xlink:href="#flower" transform="translate(544 288)"/>
+<use xlink:href="#flower" transform="translate(32 416)"/>
+<use xlink:href="#flower" transform="translate(160 416)"/>
+<use xlink:href="#flower" transform="translate(288 416)"/>
+<use xlink:href="#flower" transform="translate(416 416)"/>
+<use xlink:href="#flower" transform="translate(544 416)"/>
+<use xlink:href="#flower" transform="translate(32 544)"/>
+<use xlink:href="#flower" transform="translate(160 544)"/>
+<use xlink:href="#flower" transform="translate(288 544)"/>
+<use xlink:href="#flower" transform="translate(416 544)"/>
+<use xlink:href="#flower" transform="translate(544 544)"/>
+<use xlink:href="#corner" transform="translate(96 96)"/>
+<use xlink:href="#corner" transform="translate(224 96)"/>
+<use xlink:href="#corner" transform="translate(352 96)"/>
+<use xlink:href="#corner" transform="translate(480 96)"/>
+<use xlink:href="#corner" transform="translate(96 224)"/>
+<use xlink:href="#corner" transform="translate(224 224)"/>
+<use xlink:href="#corner" transform="translate(352 224)"/>
+<use xlink:href="#corner" transform="translate(480 224)"/>
+<use xlink:href="#corner" transform="translate(96 352)"/>
+<use xlink:href="#corner" transform="translate(224 352)"/>
+<use xlink:href="#corner" transform="translate(352 352)"/>
+<use xlink:href="#corner" transform="translate(480 352)"/>
+<use xlink:href="#corner" transform="translate(96 480)"/>
+<use xlink:href="#corner" transform="translate(224 480)"/>
+<use xlink:href="#corner" transform="translate(352 480)"/>
+<use xlink:href="#corner" transform="translate(480 480)"/>
+</svg>

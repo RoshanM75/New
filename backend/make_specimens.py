@@ -1,4 +1,4 @@
-"""Redraw the six original archive studies and their 768 px raster companions.
+"""Redraw the original archive studies and their 768 px raster companions.
 
 The measured repeat is 512 design units. Motif instances outside the frame are
 deliberate: clipping a periodic field produces the same drawing across joins.
@@ -574,6 +574,349 @@ def mega(colors):
     return defs, body
 
 
+def lasem(colors):
+    red, wax, ink, rose, slate = colors
+    beads = [path("M0 2 Q-1 -14 2 -39", "none", wax, 1.9)]
+    for i in range(6):
+        level = -3 - i * 5.6
+        reach = 10.8 - i * 1.25
+        for side in (-1, 1):
+            y = level - (2 if side == -1 else 0)
+            x = side * reach
+            beads += [
+                path(f"M0 {y + 2} Q{x / 2} {y + 2} {x} {y - 4}", "none", wax, 1.3),
+                circle(x, y - 4, 3.3 - i * 0.22, rose if i % 2 else wax, ink, 0.9),
+                circle(x - 0.6, y - 4.9, 0.8, wax),
+            ]
+    beads.append(circle(2, -40, 2.3, wax, ink, 1))
+    spray = [
+        path(
+            "M-24 61 C-5 44 -15 13 4 -7 S29 -42 24 -61 M-9 28 Q-31 22 -35 1 M3 -6 Q-10 -16 -13 -38 M13 -18 Q39 -21 43 -37",
+            "none",
+            ink,
+            4.6,
+        ),
+        path(
+            "M-24 61 C-5 44 -15 13 4 -7 S29 -42 24 -61 M-9 28 Q-31 22 -35 1 M3 -6 Q-10 -16 -13 -38 M13 -18 Q39 -21 43 -37",
+            "none",
+            wax,
+            2,
+        ),
+    ]
+    for x, y, a, scale in [
+        (24, -59, -8, 0.92),
+        (-13, -36, -27, 0.72),
+        (43, -36, 37, 0.70),
+        (-35, 1, -48, 0.78),
+        (-9, 24, 46, 0.74),
+        (-17, 47, -62, 0.59),
+        (9, -12, 9, 0.52),
+    ]:
+        spray.append(use("beads", f"translate({x} {y}) rotate({a}) scale({scale})"))
+    for x, y, a in [(-16, 41, 66), (5, -8, -62), (16, -28, 56)]:
+        spray.append(
+            group(
+                [petal(27, 6.5, slate, red, wax, ink)],
+                f"translate({x} {y}) rotate({a})",
+            )
+        )
+    ripple = [
+        path("M-9 1 Q-3 -5 2 -2 T9 -3", "none", rose, 1.3),
+        circle(-7, 5, 0.95, wax),
+        circle(-3, 3, 0.7, wax),
+    ]
+    defs = [motif("beads", beads), motif("spray", spray), motif("ripple", ripple)]
+    return defs, (
+        lattice("ripple", 32, 32, stagger=16, extent=11)
+        + lattice("spray", 128, 128, offset=(49, 71), stagger=64, extent=108)
+    )
+
+
+def nitik(colors):
+    ground, wax, umber, gold, bark = colors
+
+    # Assemble each figure on a square grid, preserving space between canting marks.
+    def dot(x, y, width, ink):
+        return path(
+            f"M{x - width / 2:.2f} {y - width / 2:.2f}h{width:.2f}v{width:.2f}h{-width:.2f}Z",
+            ink,
+        )
+
+    flower = []
+    for row in range(-7, 8):
+        for col in range(-7, 8):
+            major, minor = sorted((abs(row), abs(col)), reverse=True)
+            ink = None
+            if major == 0 or (major == 2 and minor < 2):
+                ink = gold
+            elif (2 < major <= 6 and minor == 0) or (
+                major in (3, 4, 5) and minor == major
+            ):
+                ink = wax
+            elif (3 <= major <= 7 and minor == 1 and major != 5) or (
+                3 <= major <= 5 and minor == major - 1
+            ):
+                ink = umber
+            elif major == 7 and minor in (0, 3) or major == 6 and minor == 6:
+                ink = gold
+            elif major == 3 and minor == 2:
+                ink = bark
+            if ink:
+                flower.append(
+                    dot(col * 6.25, row * 6.25, 3.25 if ink == umber else 4.1, ink)
+                )
+    diamond = []
+    for row in range(-4, 5):
+        for col in range(-4, 5):
+            radius = abs(col) + abs(row)
+            if radius in (0, 2, 4):
+                diamond.append(
+                    dot(col * 5.4, row * 5.4, 3.6, wax if radius == 2 else gold)
+                )
+    ends = [
+        dot(-4, 0, 2.8, umber),
+        dot(0, -4, 2.8, umber),
+        dot(4, 0, 2.8, umber),
+        dot(0, 4, 2.8, umber),
+    ]
+    defs = [motif("nitik", flower), motif("diamond", diamond), motif("mark", ends)]
+    body = lattice("mark", 32, 32, offset=(13, 13), extent=8)
+    body += lattice("nitik", 128, 128, offset=(25, 25), stagger=64, extent=52)
+    body += lattice("diamond", 128, 128, offset=(89, 25), stagger=64, extent=26)
+    body += lattice("diamond", 128, 128, offset=(57, 89), stagger=64, extent=26)
+    return defs, body
+
+
+def gentongan(colors):
+    blue, red, wax, ochre, teal = colors
+    leaf = [
+        path(
+            "M0 0 C-6 -15 -20 -20 -18 -34 L-13 -31 Q-23 -50 -17 -62 L-12 -57 Q-16 -75 0 -92 Q0 -78 9 -70 L8 -76 Q22 -59 17 -46 L21 -48 Q24 -28 13 -18 Q5 -10 0 0Z",
+            red,
+            wax,
+            2,
+        ),
+        path("M0 -3 C7 -26 -11 -52 -1 -83", "none", blue, 2.8),
+    ]
+    for i in range(7):
+        y = -13 - i * 8.2
+        x = 2.4 * math.sin(i * 0.83)
+        size = 12 * math.sin((i + 0.7) * math.pi / 8) + 2
+        for side in (-1, 1):
+            end = x + side * size
+            leaf += [
+                path(
+                    f"M{x:.1f} {y:.1f} Q{end:.1f} {y - 4:.1f} {end:.1f} {y - 13:.1f}",
+                    "none",
+                    wax,
+                    1.15,
+                ),
+                circle((x + end) * 0.5, y - 6.4, 1.05, ochre),
+            ]
+    stem = [
+        path(
+            "M-35 61 C-4 42 18 18 28 -20 Q31 -42 21 -56 M-14 45 Q-38 31 -37 5 M4 25 Q20 41 40 29",
+            "none",
+            wax,
+            3.2,
+        ),
+        use("leaf", "translate(-2 32) rotate(-38) scale(.76)"),
+        use("leaf", "translate(27 -17) rotate(9) scale(.89)"),
+        use("leaf", "translate(28 -29) rotate(60) scale(.55)"),
+        use("leaf", "translate(-34 13) rotate(-61) scale(.49)"),
+        use("leaf", "translate(33 31) rotate(62) scale(.56)"),
+    ]
+    for x, y, a in [(16, 2, 65), (-20, 39, -85), (22, -8, -34)]:
+        stem.append(
+            group(
+                [petal(33, 10, teal, blue, ochre, wax)],
+                f"translate({x} {y}) rotate({a})",
+            )
+        )
+    bud = [little_flower(5, 9, ochre, blue, wax), circle(0, 0, 2, red)]
+    lines = [
+        path("M-6 3 Q2 2 4 -5 M-2 6 Q6 5 8 -2", "none", teal, 1.25),
+        circle(-7, 6, 0.9, ochre),
+    ]
+    defs = [
+        motif("leaf", leaf),
+        motif("stem", stem),
+        motif("flower", bud),
+        motif("rills", lines),
+    ]
+    return defs, (
+        lattice("rills", 32, 32, offset=(12, 7), stagger=16, extent=11)
+        + lattice("stem", 128, 128, offset=(43, 67), stagger=64, extent=120)
+        + lattice("flower", 128, 128, offset=(108, 74), stagger=64, extent=12)
+    )
+
+
+def block_batik(colors):
+    sand, indigo, red, wax, leaf = colors
+    blade = [
+        path(
+            "M0 -6 C-6 -13 -20 -16 -21 -29 Q-22 -39 -14 -47 Q-8 -51 0 -58 Q8 -51 14 -47 Q22 -39 21 -29 C20 -16 6 -13 0 -6Z",
+            red,
+            wax,
+            2.6,
+        ),
+        path(
+            "M0 -8 Q-15 -24 -12 -32 Q-10 -40 0 -49 Q10 -39 12 -31 Q15 -23 0 -8Z",
+            indigo,
+            wax,
+            1.8,
+        ),
+        path("M0 -16 V-40 M0 -25 l-5 -7 M0 -22 l6 -9", "none", wax, 1.4),
+    ]
+    corner = [
+        path("M0 -17 Q4 -6 17 0 Q5 4 0 17 Q-5 5 -17 0 Q-5 -5 0 -17Z", leaf, wax, 2),
+        path("M0 -8 l8 8 -8 8 -8 -8Z", indigo),
+        circle(0, 0, 2, wax),
+    ]
+    pieces = []
+    for a in (0, 90, 180, 270):
+        pieces += [
+            use("petal", f"rotate({a})"),
+            group(
+                [
+                    path("M9 -11 Q21 -35 44 -44 Q35 -20 9 -11Z", leaf, wax, 2),
+                    path("M12 -13 Q26 -26 37 -37", "none", indigo, 1.5),
+                ],
+                f"rotate({a})",
+            ),
+        ]
+    pieces += [
+        circle(0, 0, 8, indigo, wax, 2.3),
+        little_flower(4, 5.2, sand, indigo, red),
+    ]
+    defs = [motif("petal", blade), motif("flower", pieces), motif("corner", corner)]
+    return defs, (
+        lattice("flower", 128, 128, offset=(32, 32), extent=63)
+        + lattice("corner", 128, 128, offset=(96, 96), extent=20)
+    )
+
+
+def awan_larat(colors):
+    jade, gold, cream, fern, bark = colors
+    spine = "M0 0 C34 -25 62 -28 94 -5 S156 28 192 8 S232 18 256 0"
+    turns = (
+        "M40 -17 C60 -48 99 -55 120 -34 C139 -13 114 3 104 -11 Q99 -20 109 -23 "
+        "M160 17 C183 41 225 48 237 24 Q243 12 232 12 M186 11 Q199 -17 216 -22"
+    )
+    # Curves cross the ends of the 256-unit band with the same tangent.
+    scroll = [
+        path(spine, "none", gold, 6),
+        path(spine, "none", cream, 1.3),
+        path(turns, "none", gold, 3.8),
+        path(turns, "none", cream, 0.9),
+    ]
+    folded = [
+        path(
+            "M0 0 Q2 -14 16 -22 Q24 -26 28 -35 C30 -21 25 -5 14 -3 Q7 -2 0 0Z",
+            fern,
+            gold,
+            1.6,
+        ),
+        path("M3 -1 Q14 -10 25 -26", "none", cream, 1.1),
+    ]
+    for x, y, angle, sc in [
+        (22, -13, -69, 0.70),
+        (45, -23, -21, 0.88),
+        (74, -45, 53, 0.58),
+        (101, -45, 102, 0.67),
+        (130, 13, 87, 0.82),
+        (151, 17, 12, 0.65),
+        (189, 13, -30, 0.8),
+        (215, -22, 28, 0.70),
+        (224, 39, 144, 0.68),
+        (250, 4, 50, 0.58),
+    ]:
+        scroll.append(use("leaf", f"translate({x} {y}) rotate({angle}) scale({sc})"))
+    scroll.append(
+        group([little_flower(5, 7.7, gold, jade, cream)], "translate(110 -23)")
+    )
+    borders = [path("M0 0 H256", "none", bark, 1.3), path("M0 4 H256", "none", gold, 1)]
+    for x in range(4, 256, 8):
+        borders.append(circle(x, 2, 0.7, cream))
+    defs = [
+        motif("leaf", folded),
+        motif("scroll", scroll),
+        motif("reverse", [use("scroll", "translate(256 0) scale(-1 -1)")]),
+        motif("hem", borders),
+    ]
+    return defs, (
+        lattice("scroll", 256, 256, offset=(0, 61), extent=275)
+        + lattice("reverse", 256, 256, offset=(0, 189), extent=275)
+        + lattice("hem", 256, 128, offset=(0, 124), extent=258)
+    )
+
+
+def sidomukti(colors):
+    field, soga, cream, bark, gold = colors
+    frame = [
+        path("M0 -61 L61 0 0 61 -61 0Z", "none", gold, 2),
+        path("M0 -55 L55 0 0 55 -55 0Z", "none", bark, 1.5),
+    ]
+    wing = [
+        path(
+            "M0 6 C-5 -8 -32 -31 -34 -15 Q-34 0 -17 7 Q-31 3 -25 17 Q-18 27 -7 18Z",
+            soga,
+            cream,
+            1.6,
+        ),
+        path(
+            "M-1 9 Q-16 -10 -29 -15 Q-27 -3 -9 6 M-12 9 Q-21 9 -23 15",
+            "none",
+            field,
+            1.4,
+        ),
+        circle(-25, -10, 2.1, gold),
+        circle(-18, -5, 1.3, cream),
+        circle(-17, 15, 1.7, gold),
+    ]
+    butterfly = [
+        use("wing", "scale(1)"),
+        use("wing", "scale(-1 1)"),
+        path("M0 17 Q-3 8 0 -5 Q3 6 0 17Z", cream),
+        path("M0 -4 Q-2 -11 -6 -12 M0 -4 Q2 -11 6 -12", "none", gold, 1.3),
+    ]
+    tree = [
+        path("M-14 29 Q-2 19 -2 1 V-26 Q1 -31 3 -26 V1 Q3 20 14 29Z", soga, gold, 1.2)
+    ]
+    for side in (-1, 1):
+        half = [
+            path(
+                "M0 14 Q-18 10 -21 -3 M0 3 Q-11 -5 -15 -15 M0 -8 Q-7 -14 -8 -21",
+                "none",
+                cream,
+                1.8,
+            )
+        ]
+        for x, y in [(-21, -3), (-15, -15), (-8, -21), (-12, 8)]:
+            half.append(path(f"M{x} {y}q-9 -3 -8 -11q9 2 8 11Z", soga, gold, 1))
+        tree.append(group(half, f"scale({side} 1)"))
+    tree += [
+        path("M0 -21 Q-9 -28 0 -37 Q9 -29 0 -21Z", gold, cream, 1),
+        path("M-16 30 Q0 25 16 30", "none", cream, 1.5),
+    ]
+    ukel = [
+        path("M-6 4 Q-1 -6 4 -4 Q9 -2 5 2 Q1 5 1 0", "none", bark, 1.45),
+        circle(-4, -2, 0.9, gold),
+    ]
+    defs = [
+        motif("frame", frame),
+        motif("wing", wing),
+        motif("butterfly", butterfly),
+        motif("tree", tree),
+        motif("ukel", ukel),
+    ]
+    body = lattice("ukel", 16, 16, offset=(4, 7), stagger=8, extent=10)
+    body += lattice("frame", 128, 64, offset=(32, 28), stagger=64, extent=65)
+    body += lattice("tree", 128, 128, offset=(32, 28), extent=42)
+    body += lattice("butterfly", 128, 128, offset=(96, 92), extent=42)
+    return defs, body
+
+
 DRAWINGS = {
     "parang-kusumo": parang,
     "kawung-beton": kawung,
@@ -581,6 +924,12 @@ DRAWINGS = {
     "bunga-cengkih": cengkih,
     "peranakan-buketan": buketan,
     "mega-mendung": mega,
+    "lasem-batik": lasem,
+    "batik-tulis-nitik": nitik,
+    "madura-gentongan": gentongan,
+    "malaysian-block-batik": block_batik,
+    "awan-larat": awan_larat,
+    "sidomukti": sidomukti,
 }
 
 

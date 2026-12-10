@@ -52,7 +52,7 @@ Create an operator in a second terminal from the repository root. It prompts twi
 
 The default platform commission is **15%**. Set `BATIK_COMMISSION_BPS` before starting the API to choose the rate for new uploads. Each work retains the percentage the artist saw when uploading. Price and splits are frozen into every buyer sheet. For example, a RM 1,000 licence at 15% leaves RM 850 for contributors. Multi-source licences add the artist-set fees, and each source's contributors divide its own proceeds.
 
-PNG artwork retains its uploaded dimensions up to 4096 pixels per side. An SVG master remains vector in an original-print licence and is rasterised at up to 2048 pixels for print variants. Remixes use the studio's 512-pixel repeat engine. Public previews are watermarked and bounded to 240 pixels. The manufacturing record gives the raster and SVG plate resolutions for the workshop to check. The six archive studies remain available for design experiments. The commercial catalogue starts empty.
+PNG artwork retains its uploaded dimensions up to 4096 pixels per side. An SVG master remains vector in an original-print licence and is rasterised at up to 2048 pixels for print variants. Remixes use the studio's 512-pixel repeat engine. Public previews are watermarked and bounded to 240 pixels. The manufacturing record gives the raster and SVG plate resolutions for the workshop to check. The archive studies remain available for design experiments. The commercial catalogue starts empty.
 
 The private masters, signed sheets, samples and financial records live in `ledger.sqlite3` under `BATIK_DATA_DIR`. Use a persistent volume and back up the data directory. When serving the pilot over HTTPS, set `BATIK_COOKIE_SECURE=1`. Serve the frontend and `/api` on the same origin. State-changing market API calls require the `X-Batik-Action: 1` header. The browser interface supplies it automatically.
 
@@ -66,16 +66,22 @@ The private masters, signed sheets, samples and financial records live in `ledge
 
 ## Archive and rights
 
-The archive includes six newly drawn procedural studies. Each specimen card links to the cultural reference used for its description. All accession identifiers refer to this application's collection. The featured folded Kawung textile is a rendered color study based on BF.002.
+The archive contains twelve original reference drawings. Filter by profile type and country, or search for a local name, craft or accession. Each profile links to its cultural sources. All accession identifiers refer to this application's collection. The featured folded Kawung textile is a rendered color study based on BF.002.
 
-| Accession | Motif | Cultural reference region |
-| --- | --- | --- |
-| BF.001 | Parang Kusumo | Surakarta, Central Java, Indonesia |
-| BF.002 | Kawung Beton | Yogyakarta, Java, Indonesia |
-| BF.003 | Pucuk Rebung | Kelantan, Malaysia |
-| BF.004 | Bunga Cengkih | Terengganu, Malaysia |
-| BF.005 | Peranakan Buketan | Pekalongan, Java, Indonesia |
-| BF.006 | Mega Mendung | Cirebon, West Java, Indonesia |
+| Accession | Profile | Profile type | Regional context |
+| --- | --- | --- | --- |
+| BF.001 | Parang Kusumo | Batik motif | Surakarta, Central Java, Indonesia |
+| BF.002 | Kawung Beton | Batik motif | Yogyakarta, Java, Indonesia |
+| BF.003 | Pucuk Rebung | Shared motif | Kelantan, Malaysia |
+| BF.004 | Bunga Cengkih | Shared motif | Terengganu, Malaysia |
+| BF.005 | Peranakan Buketan | Batik motif | Pekalongan, Central Java, Indonesia |
+| BF.006 | Mega Mendung | Batik motif | Cirebon, West Java, Indonesia |
+| BF.007 | Lasem batik | Regional tradition | Lasem, Rembang, Central Java, Indonesia |
+| BF.008 | Batik Tulis Nitik | Making technique, Regional tradition | Bantul, Yogyakarta, Indonesia |
+| BF.009 | Madura gentongan | Regional tradition, Making technique | Tanjung Bumi, Bangkalan, Madura, Indonesia |
+| BF.010 | Malaysian block batik | Making technique | Kelantan and Terengganu, Malaysia |
+| BF.011 | Awan Larat | Shared motif | Malay Peninsula, Malaysia |
+| BF.012 | Sidomukti | Batik motif | Surakarta, Central Java, Indonesia |
 
 The experimental studio credits the procedural drawings and illustrates contributor allocation. Each selected reference receives an equal share of the illustrative pool. Within a source, the uploader's declared split applies. The commercial licensing desk records the artist-approved shares, scoped licences and manual payments described above.
 
@@ -87,7 +93,7 @@ The CPU engine finds contours, estimates translational repeats and best-aligned 
 
 | Diagnostic | How it is measured |
 | --- | --- |
-| Motif probabilities | A six-family multinomial classifier uses gradient directions, spectral energy, spatial autocorrelation, and contour statistics. It fits on 180 synthetic reference views. Temperature calibration uses a separate 84, and a further 72 estimate multiclass Brier score and expected calibration error. Each context has its own distribution. These probabilities describe similarity within this closed catalogue. Accuracy on independently authenticated textiles remains unmeasured. |
+| Motif probabilities | A multinomial classifier compares visual features from the eight motif reference drawings. It trains on 30 synthetic views per motif, calibrates on 14 more, and evaluates on another 12. Regional and technique profiles contribute visual context to generation. Their place and process come from the catalogue. Each context has its own distribution. These probabilities describe similarity within this closed catalogue. Accuracy on independently authenticated textiles remains unmeasured. |
 | Seam continuity | Opposite-edge RGB differences and excess normal Laplacian at the toroidal join are measured against the tile interior. The seam pass threshold is 0.95. |
 | Wax-line feasibility | A circular erosion/dilation opening tests feature survival at the specified tool width. A distance transform estimates local interior line widths on a tiled mask. The score combines area retained and the fraction of measured ridge widths meeting the threshold. Minimum and 10th-percentile widths are reported separately. Cap defaults to 1.2 mm and tulis to 0.8 mm, as specified for this MVP. |
 | Dye containment | A four-connected flood fill on a 3 × 3 tiled reserve mask checks whether distinct dye areas occupy closed, single-color chambers. A continuous ground color may span the bolt. Mixed or unbounded target chambers reduce the score. The pass threshold is 0.95. |
@@ -150,7 +156,7 @@ To connect an IP-Adapter or ControlNet implementation you operate, set `BATIK_GP
 
 ### Maintain the GitHub Pages release
 
-GitHub Pages publishes from `main` and `/ (root)`. Each entry point has its own HTML file, so bookmarks and page refreshes work under the repository path. The release uses the same React components and Python API as the server installation. A dedicated Web Worker runs Pyodide, OpenCV and SQLite. The six-family classifier loads the coefficients fitted during the build. Browser k-means uses OpenCV and browser SVG rasterisation uses resvg. The network carries application files and public archive studies. User uploads and generated designs stay on the device.
+GitHub Pages publishes from `main` and `/ (root)`. Each entry point has its own HTML file, so bookmarks and page refreshes work under the repository path. The release uses the same React components and Python API as the server installation. A dedicated Web Worker runs Pyodide, OpenCV and SQLite. The motif classifier loads the coefficients fitted during the build. Browser k-means uses OpenCV and browser SVG rasterisation uses resvg. The network carries application files and public archive studies. User uploads and generated designs stay on the device.
 
 After installing the development dependencies, `npm run build:pages` builds the HTML, JavaScript, fonts, reference proof and checksum-verified runtime. The **Build GitHub Pages site** workflow can run the same build from GitHub. It also builds source changes on `main` and `pages-build/**` branches. The checked-in release is ready for branch-based Pages hosting.
 

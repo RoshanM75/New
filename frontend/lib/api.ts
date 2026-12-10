@@ -8,6 +8,10 @@ export type Specimen = {
   accession: string;
   name: string;
   family: string;
+  profile_types: string[];
+  crafts: string[];
+  aliases: string[];
+  related_sources?: { title: string; url: string }[];
   region: string;
   country: string;
   description: string;

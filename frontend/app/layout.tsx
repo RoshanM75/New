@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     template: "%s · BatikFoundation",
   },
   description:
-    "A living archive and computational design studio for heritage batik textiles.",
+    "Explore Southeast Asian batik and shared textile motifs, then compose a repeat in the studio.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

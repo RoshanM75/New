@@ -164,7 +164,7 @@ try {
       base +
       '"><title>' +
       title +
-      ' · BatikFoundation</title><meta name="description" content="A living archive and design studio for heritage batik textiles."><link rel="icon" href="' +
+      ' · BatikFoundation</title><meta name="description" content="Explore Southeast Asian batik and shared textile motifs, then compose a repeat in the studio."><link rel="icon" href="' +
       base +
       'frontend/app/icon.svg"><link rel="stylesheet" href="' +
       base +

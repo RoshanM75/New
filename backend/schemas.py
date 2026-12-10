@@ -36,11 +36,25 @@ class UploadInfo(Contract):
         return self
 
 
+ProfileType = Literal[
+    "Batik motif", "Shared motif", "Regional tradition", "Making technique"
+]
+
+
+class ArchiveSource(Contract):
+    title: ShortText
+    url: str
+
+
 class Swatch(Contract):
     id: Identifier
     accession: str
     name: str
     family: str
+    profile_types: list[ProfileType] = Field(default_factory=list)
+    crafts: list[ShortText] = Field(default_factory=list)
+    aliases: list[ShortText] = Field(default_factory=list)
+    related_sources: list[ArchiveSource] = Field(default_factory=list)
     region: str
     country: str
     description: str

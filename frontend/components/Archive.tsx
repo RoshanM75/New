@@ -32,7 +32,8 @@ export function Palette({ colors }: { colors: string[] }) {
 
 export default function Archive() {
   const [items, setItems] = useState(seeds),
-    [region, setRegion] = useState("All regions"),
+    [region, setRegion] = useState("All countries"),
+    [profileType, setProfileType] = useState(""),
     [query, setQuery] = useState(""),
     [picked, select] = useState<Specimen | null>(null),
     [list, setList] = useState(false),
@@ -49,23 +50,27 @@ export default function Archive() {
     refresh();
   }, []);
   const countries = Array.from(new Set(items.map((s) => s.country))).sort();
-  const visible = items.filter(
-    (s) =>
-      (region === "All regions" || s.country === region) &&
-      (
-        s.name +
-        " " +
-        s.family +
-        " " +
-        s.region +
-        " " +
-        s.country +
-        " " +
-        s.accession
-      )
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
-  );
+  const typesOf = (s: Specimen) =>
+    s.profile_types?.length ? s.profile_types : ["Unclassified"];
+  const profileTypes = Array.from(new Set(items.flatMap(typesOf))).sort();
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean);
+  const visible = items.filter((s) => {
+    if (region !== "All countries" && s.country !== region) return false;
+    if (profileType && !typesOf(s).includes(profileType)) return false;
+    const searchable = [
+      s.name,
+      s.family,
+      s.region,
+      s.country,
+      s.accession,
+      ...typesOf(s),
+      ...(s.crafts ?? []),
+      ...(s.aliases ?? []),
+    ]
+      .join(" ")
+      .toLowerCase();
+    return words.every((word) => searchable.includes(word));
+  });
   const featured = items.find((s) => s.id === "kawung-beton") || seeds[1];
   return (
     <>
@@ -80,11 +85,11 @@ export default function Archive() {
             <h1>
               A living archive
               <br />
-              <em>of batik.</em>
+              <em>of textiles.</em>
             </h1>
             <p>
-              Explore the motifs of Southeast Asia. Trace their origins and
-              compose new repeats for the textile workshop.
+              Explore Southeast Asian batik, songket and ornament. Trace a motif
+              to its source or study how an artisan makes a repeat.
             </p>
             <div className="hero-actions">
               <Link href="/studio" className="button dark">
@@ -95,7 +100,9 @@ export default function Archive() {
                 <Grid2X2 size={15} />
                 Browse archive
               </a>
-              <Link href="/licensing" className="textlink">Artist collections</Link>
+              <Link href="/licensing" className="textlink">
+                Artist collections
+              </Link>
             </div>
           </div>
           <button
@@ -145,7 +152,7 @@ export default function Archive() {
           </div>
           <div className="archive-tools">
             <div className="tabs country-tabs" aria-label="Filter by country">
-              {["All regions", ...countries].map((c) => (
+              {["All countries", ...countries].map((c) => (
                 <button
                   key={c}
                   aria-pressed={c === region}
@@ -157,6 +164,20 @@ export default function Archive() {
               ))}
             </div>
             <div className="search-tools">
+              <label className="profile-filter">
+                <span className="sr-only">Profile type</span>
+                <select
+                  value={profileType}
+                  onChange={(e) => setProfileType(e.target.value)}
+                >
+                  <option value="">All profile types</option>
+                  {profileTypes.map((type) => (
+                    <option key={type} value={type}>
+                      {type}
+                    </option>
+                  ))}
+                </select>
+              </label>
               <label className="search-field">
                 <Search size={15} />
                 <input
@@ -210,7 +231,10 @@ export default function Archive() {
                 <div className="swatch-frame">
                   <AssetImage
                     src={imageOf(s)}
-                    alt={s.name + " motif study"}
+                    alt={
+                      s.name +
+                      (s.kind === "study" ? " reference drawing" : " artwork")
+                    }
                     loading="lazy"
                   />
                   <span className="swatch-inspect">
@@ -223,6 +247,7 @@ export default function Archive() {
                     <Palette colors={s.palette} />
                   </div>
                   <h3>{s.name}</h3>
+                  <p className="card-profile-type">{typesOf(s).join(" · ")}</p>
                   <div className="card-origin">
                     <MapPin size={13} />
                     {s.region} · {s.country}
@@ -239,7 +264,8 @@ export default function Archive() {
                 className="button outline"
                 onClick={() => {
                   setQuery("");
-                  setRegion("All regions");
+                  setRegion("All countries");
+                  setProfileType("");
                 }}
               >
                 Reset filters
@@ -261,8 +287,8 @@ export default function Archive() {
               <h3>Trace the source</h3>
               <p>
                 Every reference carries an accession, region, and contributor
-                record. The six founding specimens are original procedural
-                studies.
+                record. Each archive study pairs an original drawing with a
+                published cultural reference.
               </p>
             </article>
             <article>
@@ -289,14 +315,19 @@ export default function Archive() {
           <Mark size={23} />
           BatikFoundation
         </span>
-        <Link href="/licensing" className="textlink">Artist collections &amp; licensing</Link>
+        <Link href="/licensing" className="textlink">
+          Artist collections &amp; licensing
+        </Link>
         <span className="mono">Textile archive &amp; design studio</span>
       </footer>
       {picked && (
         <Dialog title={picked.name} onClose={() => select(null)} wide>
           <div className="spec-detail">
             <div className="detail-photo">
-              <AssetImage src={imageOf(picked)} alt={picked.name + " flat repeat"} />
+              <AssetImage
+                src={imageOf(picked)}
+                alt={picked.name + " flat repeat"}
+              />
             </div>
             <div className="detail-data">
               <div className="eyebrow">
@@ -309,23 +340,43 @@ export default function Archive() {
               <p>{picked.description}</p>
               <Palette colors={picked.palette} />
               <dl>
+                <dt>Profile type</dt>
+                <dd>{typesOf(picked).join(" · ")}</dd>
+                {!!picked.crafts?.length && (
+                  <>
+                    <dt>Craft context</dt>
+                    <dd>{picked.crafts.join(" · ")}</dd>
+                  </>
+                )}
+                {!!picked.aliases?.length && (
+                  <>
+                    <dt>Also indexed as</dt>
+                    <dd>{picked.aliases.join(" · ")}</dd>
+                  </>
+                )}
                 <dt>Origin</dt>
                 <dd>{picked.country}</dd>
                 <dt>Attribution</dt>
                 <dd>{picked.credit}</dd>
               </dl>
               <p className="cultural-note">{picked.cultural_note}</p>
-              {picked.source_url && (
+              {[
+                ...(picked.source_url
+                  ? [{ url: picked.source_url, title: picked.source_title }]
+                  : []),
+                ...(picked.related_sources ?? []),
+              ].map((source) => (
                 <a
+                  key={source.url}
                   className="source-link"
-                  href={picked.source_url}
+                  href={source.url}
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {picked.source_title}
+                  {source.title}
                   <ExternalLink size={13} />
                 </a>
-              )}
+              ))}
               <Link
                 className="button dark"
                 href={"/studio?context=" + encodeURIComponent(picked.id)}

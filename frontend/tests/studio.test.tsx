@@ -27,9 +27,12 @@ async function loaded() {
 describe("Archive and studio with the FastAPI ledger", () => {
   it("filters the archive and passes an accession to the studio", async () => {
     render(<Archive />);
-    expect(document.querySelectorAll(".specimen-card").length).toBe(6);
+    expect(document.querySelectorAll(".specimen-card").length).toBe(12);
     fireEvent.click(screen.getByRole("button", { name: "Malaysia" }));
-    expect(document.querySelectorAll(".specimen-card").length).toBe(2);
+    expect(document.querySelectorAll(".specimen-card").length).toBe(4);
+    const profileType = screen.getByRole("combobox", { name: "Profile type" });
+    fireEvent.change(profileType, { target: { value: "Shared motif" } });
+    expect(document.querySelectorAll(".specimen-card").length).toBe(3);
     fireEvent.change(screen.getByLabelText("Search specimens"), {
       target: { value: "pucuk" },
     });
@@ -41,6 +44,25 @@ describe("Archive and studio with the FastAPI ledger", () => {
     ).toBe("/studio?context=pucuk-rebung");
     fireEvent.click(screen.getByRole("button", { name: "Close dialog" }));
     expect(screen.queryByRole("dialog")).toBeNull();
+    fireEvent.change(profileType, { target: { value: "Making technique" } });
+    expect(
+      screen.getByRole("heading", { name: "No matching specimens" }),
+    ).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Reset filters" }));
+    fireEvent.change(screen.getByLabelText("Search specimens"), {
+      target: { value: "batik terap" },
+    });
+    fireEvent.click(
+      screen.getByRole("button", { name: /BF.010.*Malaysian block batik/ }),
+    );
+    const detail = screen.getByRole("dialog");
+    expect(within(detail).getByText("Making technique")).toBeTruthy();
+    expect(within(detail).getByText("Block-printed batik")).toBeTruthy();
+    expect(
+      within(detail)
+        .getByRole("link", { name: "Use in studio" })
+        .getAttribute("href"),
+    ).toBe("/studio?context=malaysian-block-batik");
   });
   it("generates, inspects all four modes, edits constraints and restores a proof", async () => {
     render(<Studio />);
@@ -91,7 +113,8 @@ describe("Archive and studio with the FastAPI ledger", () => {
       screen.getByLabelText("Filter studio swatches by region"),
       { target: { value: "Surakarta, Central Java" } },
     );
-    expect(document.querySelectorAll(".tray button")).toHaveLength(1);
+    expect(document.querySelectorAll(".tray button")).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Sidomukti" })).toBeTruthy();
     fireEvent.click(screen.getByRole("button", { name: "Parang Kusumo" }));
     fireEvent.click(screen.getByRole("button", { name: "Digital Mill" }));
     fireEvent.change(screen.getByLabelText("Dye-bath limit"), {

@@ -69,7 +69,13 @@ def calibrated_model():
     from sklearn.linear_model import LogisticRegression
     from sklearn.preprocessing import StandardScaler
 
-    rows = [s for s in database.swatches() if s.kind == "study"]
+    # Place and process are documented by the catalogue, never inferred from pixels.
+    rows = [
+        s
+        for s in database.swatches()
+        if s.kind == "study"
+        and {"Batik motif", "Shared motif"}.intersection(s.profile_types)
+    ]
     images = [
         cv2.cvtColor(cv2.imread(str(database.image_path(s))), cv2.COLOR_BGR2RGB)
         for s in rows
@@ -111,7 +117,11 @@ def calibrated_model():
             ece += within.mean() * abs(conf[within].mean() - correct[within].mean())
     report = Calibration(
         method="Temperature-scaled multinomial logistic regression",
-        scope="Closed set of six procedural motif families. Calibration and evaluation use separate synthetic augmentations; field accuracy is unmeasured.",
+        scope=(
+            f"Visual similarity to {len(rows)} archive motif drawings. "
+            "Calibration and evaluation use separate synthetic views. "
+            "Origin and making technique come from the catalogue record."
+        ),
         calibration_count=len(yc),
         evaluation_count=len(yt),
         temperature=round(temp, 5),

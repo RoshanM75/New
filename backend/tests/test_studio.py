@@ -1,5 +1,6 @@
 """Run with python -m unittest discover -s backend/tests from the repo root."""
 
+import hashlib
 import io
 import json
 import os
@@ -63,18 +64,38 @@ class StudioAPI(unittest.TestCase):
 
     def test_catalog_and_calibration(self):
         rows = self.http.get("/api/swatches").json()
-        self.assertEqual(len([s for s in rows if s["kind"] == "study"]), 6)
-        for row in rows:
-            self.assertEqual(self.http.get(row["image_url"]).status_code, 200)
+        studies = {s["id"]: s for s in rows if s["kind"] == "study"}
+        self.assertEqual(len(studies), 12)
+        self.assertEqual(len({s["accession"] for s in studies.values()}), 12)
+        for row in studies.values():
+            image = self.http.get(row["image_url"])
+            self.assertEqual(image.status_code, 200)
+            self.assertEqual(hashlib.sha256(image.content).hexdigest(), row["sha256"])
+            self.assertTrue(
+                row["profile_types"] and row["crafts"] and row["source_url"]
+            )
+        self.assertEqual(studies["peranakan-buketan"]["accession"], "BF.005")
+        self.assertEqual(studies["awan-larat"]["profile_types"], ["Shared motif"])
+        self.assertIn("Songket weaving", studies["bunga-cengkih"]["crafts"])
+        motif_families = {
+            s["family"]
+            for s in studies.values()
+            if {"Shared motif", "Batik motif"}.intersection(s["profile_types"])
+        }
+        self.assertEqual(len(motif_families), 8)
         r = Generation.model_validate(self.proof)
         self.assertEqual(r.constraints, Generate(**self.plan))
-        self.assertEqual(r.calibration.evaluation_count, 72)
+        self.assertEqual(r.calibration.evaluation_count, 12 * len(motif_families))
         self.assertTrue(0 <= r.calibration.multiclass_brier <= 2)
         for src in r.constraints.swatch_ids:
             probs = [
                 c.probability for c in r.motif_classification if c.source_id == src
             ]
-            self.assertEqual(len(probs), 6)
+            self.assertEqual(len(probs), len(motif_families))
+            self.assertEqual(
+                {c.motif for c in r.motif_classification if c.source_id == src},
+                motif_families,
+            )
             self.assertAlmostEqual(sum(probs), 1, places=6)
         self.assertFalse(r.verifiable_rewards.wax_applicable)
         self.assertIsNone(r.verifiable_rewards.wax_pass)
