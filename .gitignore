@@ -1,0 +1,10 @@
+.venv/
+node_modules/
+.next/
+__pycache__/
+*.pyc
+*.tsbuildinfo
+backend/data/
+.env*
+!.env.example
+frontend/public/specimens/

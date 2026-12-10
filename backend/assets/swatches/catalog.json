@@ -1,0 +1,136 @@
+[
+  {
+    "id": "parang-kusumo",
+    "accession": "BF.001",
+    "name": "Parang Kusumo",
+    "family": "Parang",
+    "region": "Surakarta, Central Java",
+    "country": "Indonesia",
+    "description": "Diagonal chains of curling blades alternate with small blossoms, diamond reserves and rows of fine wax dots. Soga brown and deep ink frame the unbleached ground.",
+    "source_url": "https://surakarta.go.id/detail-berita/jejak-sejarah-batik-solo-yang-tetap-hidup-di-kampung-batik-kauman-2953",
+    "source_title": "Surakarta City Government · The batik tradition of Kauman",
+    "palette": [
+      "#23363B",
+      "#985C3C",
+      "#C39663",
+      "#EED9AE",
+      "#684333"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Kauman maintains a Surakarta court tradition that includes Parang Kusumo. Usage depends on the precise variant, locality and occasion. This study does not identify the royal Parang Rusak Barong design. A custodian should review claimed ceremonial use.",
+    "sha256": "d4cfa60c3dc5069491f18fa2f704333415f438e1c47b0562f9dab9eb66684826"
+  },
+  {
+    "id": "kawung-beton",
+    "accession": "BF.002",
+    "name": "Kawung Beton",
+    "family": "Kawung",
+    "region": "Yogyakarta, Java",
+    "country": "Indonesia",
+    "description": "A four-lobed lattice of seed-shaped ovals surrounds small diamond centres. Dotted veins and concentric wax outlines give the broad Beton forms an interior rhythm.",
+    "source_url": "https://www.indonesia.travel/id/id/destination/java/yogyakarta/batik-kawung",
+    "source_title": "Wonderful Indonesia · Batik Kawung Yogyakarta",
+    "palette": [
+      "#A45F40",
+      "#3C3432",
+      "#EDD8AA",
+      "#CD9F69",
+      "#76503A"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Beton is a named Kawung variant. Kawung also has court associations. Particular court uses and combinations call for local review.",
+    "sha256": "179bdb004d39d48c484527547c7f057f2d2d5893847f431ca7baef814b90af31"
+  },
+  {
+    "id": "pucuk-rebung",
+    "accession": "BF.003",
+    "name": "Pucuk Rebung",
+    "family": "Pucuk Rebung",
+    "region": "Kelantan",
+    "country": "Malaysia",
+    "description": "Opposing rows of bamboo-shoot triangles carry finely veined fronds. A narrow dotted band links the pointed forms into a continuous border repeat.",
+    "source_url": "https://www.jmm.gov.my/files/pages_files/Berita%20JMM%20Jld%2032%20Bil%203%20%28September-Disember%202020%29.pdf#page=23",
+    "source_title": "Department of Museums Malaysia · Pucuk Rebung",
+    "palette": [
+      "#21423D",
+      "#5F8274",
+      "#D0AA70",
+      "#E9D5A9",
+      "#896B49"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Pucuk rebung is a shared Malay textile vocabulary. Its triangular bamboo-shoot forms often articulate the head panel of a sarong. Kelantan names this study’s regional context.",
+    "sha256": "e840160b563430ca1b72918f783a0f40638594ecc594572738f7c5fb30dc9f9e"
+  },
+  {
+    "id": "bunga-cengkih",
+    "accession": "BF.004",
+    "name": "Bunga Cengkih",
+    "family": "Bunga Cengkih",
+    "region": "Terengganu",
+    "country": "Malaysia",
+    "description": "Clove-bud sprigs and small four-part flowers grow from curling stems. A gold-ochre field and dark botanical outlines hold the scattered floral units together.",
+    "source_url": "https://files.core.ac.uk/download/pdf/15626199.pdf#page=164",
+    "source_title": "Malaysian Batik Sarongs · A Study of Tradition and Change",
+    "palette": [
+      "#C29758",
+      "#4A4738",
+      "#EFE1B3",
+      "#A5664A",
+      "#748165"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Clove is documented as both a main and a filler motif in Malaysian batik. The Terengganu study explores this East Coast vocabulary, which is also shared with other regions and textile practices.",
+    "sha256": "243e8081ae6227aff7956cd1402fb03add1009328de66fee619a8fafac0e8841"
+  },
+  {
+    "id": "peranakan-buketan",
+    "accession": "BF.005",
+    "name": "Peranakan Buketan",
+    "family": "Buketan",
+    "region": "Pekalongan, Central Java",
+    "country": "Indonesia",
+    "description": "Coral blooms, tiny buds and jade leaves gather into a spray of arching stems. Staggered bouquets recall the floral compositions of north-coast Peranakan batik.",
+    "source_url": "https://journal.maranatha.edu/index.php/srjd/article/view/3799",
+    "source_title": "Serat Rupa Journal of Design · Batik Buketan Peranakan Tionghoa",
+    "palette": [
+      "#273D47",
+      "#C78378",
+      "#E9CEA4",
+      "#819A80",
+      "#9B5E59",
+      "#507168"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "Buketan refers to bouquet compositions. Pekalongan’s Peranakan batik reflects generations of makers and exchanges on Java’s north coast. No historical workshop or artist is attributed to this drawing.",
+    "sha256": "1be288ec6b37e3f0a88baf583315c3328332bad73f5d05847ca618d549481c09"
+  },
+  {
+    "id": "mega-mendung",
+    "accession": "BF.006",
+    "name": "Mega Mendung",
+    "family": "Mega Mendung",
+    "region": "Cirebon, West Java",
+    "country": "Indonesia",
+    "description": "Nested indigo, slate and pale-blue contours trace a bank of rain clouds. The elongated tips interlock as the cloud bands repeat across the cloth.",
+    "source_url": "https://artsandculture.google.com/asset/batik-mega-mendung/RAGzCZaCGfjsuQ",
+    "source_title": "Museum Batik Indonesia · Batik Mega Mendung",
+    "palette": [
+      "#283D55",
+      "#45637B",
+      "#77929E",
+      "#AEC1BA",
+      "#E4D4AE",
+      "#334E64"
+    ],
+    "credit": "BatikFoundation study collection · original procedural drawing",
+    "restricted": false,
+    "cultural_note": "The rain-cloud motif is associated with Cirebon. The museum reference describes a historical textile and its blue tones. This vector study draws a new arrangement of cloud contours.",
+    "sha256": "2d40530d363eb21ab2c9641bc6e0de916f607ece3c28f91ccf8433590968af0a"
+  }
+]

@@ -1,0 +1,746 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="768" height="768" viewBox="0 0 512 512" stroke-linecap="round" stroke-linejoin="round">
+<title>Parang Kusumo · BF.001</title>
+<desc>Diagonal chains of curling blades alternate with small blossoms, diamond reserves and rows of fine wax dots. Soga brown and deep ink frame the unbleached ground. BatikFoundation study collection · original procedural drawing.</desc>
+<defs><g id="blade"><path d="M-43 -22 C-34 -33 -19 -39 -9 -33 C0 -29 -1 -18 -5 -11 C-9 -4 -9 1 -3 3 C5 6 13 -6 15 -15 C18 -28 26 -33 41 -32 C34 -29 32 -26 33 -21 C36 -7 29 8 17 15 C8 20 -1 19 -6 23 C-11 27 -10 31 -8 34 C-21 32 -25 24 -21 16 C-17 8 -12 5 -14 0 C-16 -5 -24 -3 -29 1 C-23 -11 -24 -19 -27 -20 C-31 -23 -36 -20 -43 -15Z" fill="#EED9AE" stroke="#23363B" stroke-width="2.2"/><path d="M-37 -20 C-25 -33 -14 -33 -10 -28 C-5 -22 -12 -13 -14 -8 M-19 22 C-16 13 -10 9 -7 9 C3 10 11 3 16 -6 C20 -12 20 -22 28 -26 C25 -21 28 -14 25 -9 C22 0 17 5 10 10" fill="none" stroke="#985C3C" stroke-width="2.1"/><path d="M-30 -25 C-21 -29 -16 -29 -14 -25 C-12 -21 -17 -17 -19 -14 M-15 23 C-11 16 -8 15 -4 15 C7 15 19 6 22 0" fill="none" stroke="#684333" stroke-width="1.04"/><path d="M7 8 Q17 -1 18 -9 M9 9 Q21 -2 22 -8" fill="none" stroke="#C39663" stroke-width="1.1"/><path d="M-6 -16 C-2 -25 3 -28 6 -26 C9 -24 5 -17 0 -14 C-4 -11 -7 -11 -9 -8Z" fill="#985C3C" stroke="#C39663" stroke-width="1.1"/><path d="M-2 -18 Q2 -23 4 -24" fill="none" stroke="#EED9AE" stroke-width="1"/><circle cx="-30.00" cy="-15.00" r="1.10" fill="#23363B" stroke="none" stroke-width="1"/><circle cx="-26.60" cy="-15.96" r="1.10" fill="#23363B" stroke="none" stroke-width="1"/><circle cx="-23.20" cy="-16.68" r="1.10" fill="#23363B" stroke="none" stroke-width="1"/><circle cx="-19.80" cy="-16.99" r="1.10" fill="#23363B" stroke="none" stroke-width="1"/><circle cx="-16.40" cy="-16.82" r="1.10" fill="#23363B" stroke="none" stroke-width="1"/><circle cx="-5.00" cy="6.60" r="1.00" fill="#684333" stroke="none" stroke-width="1"/><circle cx="-0.60" cy="6.48" r="1.00" fill="#684333" stroke="none" stroke-width="1"/><circle cx="3.80" cy="6.12" r="1.00" fill="#684333" stroke="none" stroke-width="1"/><circle cx="8.20" cy="5.52" r="1.00" fill="#684333" stroke="none" stroke-width="1"/><circle cx="12.60" cy="4.68" r="1.00" fill="#684333" stroke="none" stroke-width="1"/></g><g id="stone"><path d="M0 -10 Q2 -5 9 0 Q4 2 0 10 Q-3 4 -9 0 Q-3 -3 0 -10Z" fill="#C39663" stroke="#23363B" stroke-width="1.7"/><path d="M0 -5 L4 0 0 5 -4 0Z" fill="#EED9AE" stroke="#684333" stroke-width="1"/><circle cx="0.00" cy="0.00" r="1.25" fill="#23363B" stroke="none" stroke-width="1"/></g><g id="flower"><g transform="rotate(0.00)"><path d="M0 -1 Q-3.35 -4.03 -0.79 -6.10 Q1.46 -6.83 2.07 -4.33 Q2.20 -2.62 0 -1Z" fill="#EED9AE" stroke="#684333" stroke-width="1"/></g><g transform="rotate(72.00)"><path d="M0 -1 Q-3.35 -4.03 -0.79 -6.10 Q1.46 -6.83 2.07 -4.33 Q2.20 -2.62 0 -1Z" fill="#EED9AE" stroke="#684333" stroke-width="1"/></g><g transform="rotate(144.00)"><path d="M0 -1 Q-3.35 -4.03 -0.79 -6.10 Q1.46 -6.83 2.07 -4.33 Q2.20 -2.62 0 -1Z" fill="#EED9AE" stroke="#684333" stroke-width="1"/></g><g transform="rotate(216.00)"><path d="M0 -1 Q-3.35 -4.03 -0.79 -6.10 Q1.46 -6.83 2.07 -4.33 Q2.20 -2.62 0 -1Z" fill="#EED9AE" stroke="#684333" stroke-width="1"/></g><g transform="rotate(288.00)"><path d="M0 -1 Q-3.35 -4.03 -0.79 -6.10 Q1.46 -6.83 2.07 -4.33 Q2.20 -2.62 0 -1Z" fill="#EED9AE" stroke="#684333" stroke-width="1"/></g><circle cx="0.00" cy="0.00" r="1.46" fill="#985C3C" stroke="#684333" stroke-width="1"/><circle cx="0.00" cy="0.00" r="0.43" fill="#684333" stroke="none" stroke-width="1"/></g></defs>
+<rect width="512" height="512" fill="#23363B"/>
+<g transform="rotate(-45) translate(0 -676.5677)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -673.7677)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -598.5677)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -594.0677)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -586.0580)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -583.2580)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -508.0580)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -503.5580)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -495.5483)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -492.7483)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -417.5483)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -413.0483)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -405.0387)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -402.2387)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -327.0387)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -322.5387)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -314.5290)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -311.7290)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -236.5290)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -232.0290)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -224.0193)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -221.2193)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -146.0193)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -141.5193)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -133.5097)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -130.7097)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 -55.5097)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 -51.0097)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 -43.0000)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 -40.2000)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 35.0000)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 39.5000)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(-64.00000 64.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(-64.00000 64.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(-64.00000 64.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 64.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(0.00000 0.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(0.00000 0.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(0.00000 0.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 0.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(64.00000 -64.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(64.00000 -64.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(64.00000 -64.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 -64.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 47.5097)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 50.3097)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 125.5097)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 130.0097)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(-32.00000 160.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(-32.00000 160.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(-32.00000 160.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 160.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(32.00000 96.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(32.00000 96.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(32.00000 96.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 96.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(96.00000 32.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(96.00000 32.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(96.00000 32.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 32.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(160.00000 -32.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(160.00000 -32.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(160.00000 -32.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 -32.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 138.0193)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 140.8193)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 216.0193)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 220.5193)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(-64.00000 320.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(-64.00000 320.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(-64.00000 320.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 320.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(0.00000 256.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(0.00000 256.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(0.00000 256.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 256.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(64.00000 192.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(64.00000 192.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(64.00000 192.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 192.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(128.00000 128.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(128.00000 128.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(128.00000 128.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 128.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(192.00000 64.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(192.00000 64.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(192.00000 64.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 64.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(256.00000 0.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(256.00000 0.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(256.00000 0.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 0.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(320.00000 -64.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(320.00000 -64.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(320.00000 -64.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 -64.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 228.5290)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 231.3290)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 306.5290)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 311.0290)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(-32.00000 416.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(-32.00000 416.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(-32.00000 416.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-32.00000 416.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(32.00000 352.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(32.00000 352.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(32.00000 352.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(32.00000 352.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(96.00000 288.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(96.00000 288.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(96.00000 288.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 288.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(160.00000 224.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(160.00000 224.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(160.00000 224.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 224.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(224.00000 160.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(224.00000 160.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(224.00000 160.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 160.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(288.00000 96.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(288.00000 96.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(288.00000 96.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 96.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(352.00000 32.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(352.00000 32.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(352.00000 32.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 32.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(416.00000 -32.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(416.00000 -32.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(416.00000 -32.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 -32.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 319.0387)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 321.8387)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 397.0387)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 401.5387)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(-64.00000 576.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(-64.00000 576.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(-64.00000 576.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(-64.00000 576.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(0.00000 512.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(0.00000 512.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(0.00000 512.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(0.00000 512.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(64.00000 448.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(64.00000 448.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(64.00000 448.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(64.00000 448.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(128.00000 384.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(128.00000 384.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(128.00000 384.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(128.00000 384.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(192.00000 320.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(192.00000 320.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(192.00000 320.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 320.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(256.00000 256.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(256.00000 256.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(256.00000 256.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 256.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(320.00000 192.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(320.00000 192.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(320.00000 192.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 192.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(384.00000 128.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(384.00000 128.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(384.00000 128.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 128.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(448.00000 64.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(448.00000 64.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(448.00000 64.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 64.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(512.00000 0.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(512.00000 0.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(512.00000 0.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 0.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(576.00000 -64.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(576.00000 -64.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(576.00000 -64.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 -64.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 409.5483)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 412.3483)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 487.5483)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 492.0483)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(96.00000 544.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(96.00000 544.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(96.00000 544.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(96.00000 544.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(160.00000 480.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(160.00000 480.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(160.00000 480.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(160.00000 480.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(224.00000 416.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(224.00000 416.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(224.00000 416.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(224.00000 416.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(288.00000 352.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(288.00000 352.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(288.00000 352.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(288.00000 352.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(352.00000 288.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(352.00000 288.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(352.00000 288.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 288.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(416.00000 224.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(416.00000 224.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(416.00000 224.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 224.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(480.00000 160.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(480.00000 160.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(480.00000 160.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 160.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(544.00000 96.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(544.00000 96.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(544.00000 96.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 96.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 500.0580)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 502.8580)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 578.0580)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 582.5580)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(192.00000 576.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(192.00000 576.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(192.00000 576.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(192.00000 576.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(256.00000 512.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(256.00000 512.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(256.00000 512.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(256.00000 512.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(320.00000 448.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(320.00000 448.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(320.00000 448.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(320.00000 448.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(384.00000 384.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(384.00000 384.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(384.00000 384.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(384.00000 384.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(448.00000 320.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(448.00000 320.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(448.00000 320.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 320.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(512.00000 256.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(512.00000 256.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(512.00000 256.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 256.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(576.00000 192.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(576.00000 192.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(576.00000 192.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 192.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 590.5677)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 593.3677)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 668.5677)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 673.0677)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(352.00000 544.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(352.00000 544.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(352.00000 544.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(352.00000 544.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(416.00000 480.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(416.00000 480.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(416.00000 480.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(416.00000 480.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(480.00000 416.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(480.00000 416.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(480.00000 416.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(480.00000 416.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(544.00000 352.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(544.00000 352.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(544.00000 352.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(544.00000 352.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 681.0773)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 683.8773)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 759.0773)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 763.5773)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<use xlink:href="#blade" transform="translate(448.00000 576.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(448.00000 576.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(448.00000 576.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(448.00000 576.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(512.00000 512.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(512.00000 512.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(512.00000 512.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(512.00000 512.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<use xlink:href="#blade" transform="translate(576.00000 448.00000) rotate(-45)"/>
+<use xlink:href="#stone" transform="translate(576.00000 448.00000) rotate(-45) translate(46 -2)"/>
+<use xlink:href="#flower" transform="translate(576.00000 448.00000) rotate(-45) translate(14 27)"/>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="-41.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="-31.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="-21.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="-11.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="-1.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="9.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="19.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="29.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="translate(576.00000 448.00000) rotate(-45)"><circle cx="39.00" cy="-36.50" r="1.05" fill="#C39663" stroke="none" stroke-width="1"/></g>
+<g transform="rotate(-45) translate(0 771.5870)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 774.3870)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 849.5870)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 854.0870)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 862.0967)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 864.8967)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 940.0967)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 944.5967)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 952.6063)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 955.4063)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 1030.6063)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 1035.1063)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+<g transform="rotate(-45) translate(0 1043.1160)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2.5"/></g>
+<g transform="rotate(-45) translate(0 1045.9160)"><path d="M-900 0H900" fill="none" stroke="#C39663" stroke-width="1.2"/></g>
+<g transform="rotate(-45) translate(0 1121.1160)"><path d="M-900 0H900" fill="none" stroke="#985C3C" stroke-width="1.8"/></g>
+<g transform="rotate(-45) translate(0 1125.6160)"><path d="M-900 0H900" fill="none" stroke="#EED9AE" stroke-width="2"/></g>
+</svg>
