@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="7" fill="#F2EFE9"/><g fill="none" stroke="#181816" stroke-width="2"><path id="p" d="M24 23C15 21 12 14 13 7c7 1 12 7 11 16ZM16 11l6 9"/><use href="#p" transform="rotate(90 24 24)"/><use href="#p" transform="rotate(180 24 24)"/><use href="#p" transform="rotate(270 24 24)"/><path d="m24 20 4 4-4 4-4-4z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-26 -26 52 52">
+ <rect x="-26" y="-26" width="52" height="52" fill="#F9F7F2" rx="5"/>
+ <g fill="none" stroke="#8C4A27" stroke-width="1.9" stroke-linejoin="round">
+  <g id="petal"><path d="M0 -5C-6 -10 -5 -16 0 -23C5 -16 6 -10 0 -5ZM0 -6V-15M0 -5Q4 -10 7 -16"/><circle cx="7.5" cy="-18.1" r="1"/></g>
+  <use href="#petal" transform="rotate(45)"/><use href="#petal" transform="rotate(90)"/>
+  <use href="#petal" transform="rotate(135)"/><use href="#petal" transform="rotate(180)"/>
+  <use href="#petal" transform="rotate(225)"/><use href="#petal" transform="rotate(270)"/>
+  <use href="#petal" transform="rotate(315)"/>
+  <circle r="5" fill="#F9F7F2"/><circle r="2" stroke="none" fill="#8C4A27"/>
+ </g>
+</svg>

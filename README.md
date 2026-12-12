@@ -1,6 +1,6 @@
 # BatikFoundation
 
-[Open BatikFoundation on GitHub Pages](https://roshanm75.github.io/New/) · [Textile studio](https://roshanm75.github.io/New/studio/) · [Artist collections](https://roshanm75.github.io/New/licensing/)
+[Open BatikFoundation on GitHub Pages](https://roshanm75.github.io/New/) · [My atelier](https://roshanm75.github.io/New/dashboard/) · [Textile studio](https://roshanm75.github.io/New/studio/) · [Artist collections](https://roshanm75.github.io/New/licensing/)
 
 The Pages edition opens directly in a browser. The archive and first repeat load immediately. The first custom generation or account action downloads the local WebAssembly engine from the same site. New repeats, uploaded originals and licensing records are saved in that browser's IndexedDB. Clearing site data clears the workspace.
 
@@ -56,17 +56,36 @@ PNG artwork retains its uploaded dimensions up to 4096 pixels per side. An SVG m
 
 The private masters, signed sheets, samples and financial records live in `ledger.sqlite3` under `BATIK_DATA_DIR`. Use a persistent volume and back up the data directory. When serving the pilot over HTTPS, set `BATIK_COOKIE_SECURE=1`. Serve the frontend and `/api` on the same origin. State-changing market API calls require the `X-Batik-Action: 1` header. The browser interface supplies it automatically.
 
+## My atelier
+
+Open **My atelier** at `/dashboard` to return to a named project or an earlier proof from the generation ledger. A new studio session opens a Kawung Beton study at 2 × 2 density. The starter proof appears in History and becomes a project when you save or generate a version. Other archive references start at 1 × 1 density.
+
+- In the archive, heart a specimen or open its record to save a palette, add it to an inspiration collection or take it into the studio. The dashboard also lists the last 16 specimens you inspected.
+- Name a project in the toolbar. **Save version** keeps the visible proof and colour locks. Generating or applying a colourway saves a new version automatically. **History** lets you return to an older version. Save again to make it the current one.
+- Use the project card actions to rename, favourite, duplicate or move a project into a folder. A duplicate shares the immutable proof files and keeps an independent version list.
+- The **Exports** tab logs the most recent 100 studio download requests. A browser can cancel a download after it starts.
+
+Project metadata, palettes, collections and export activity use local storage on this site in the current browser profile. On GitHub Pages the underlying proofs live in the same browser’s IndexedDB. On the Next.js installation they live in the connected FastAPI ledger. These personal lists are separate from licensing accounts. They do not sync across devices or browsers. Download important proof bundles before clearing site data.
+
 ## Make a proof
 
 1. Open a specimen in the archive to see its origin, source, cultural context, and attribution. **Use in studio** carries its accession into the workspace.
 2. Select up to three references. The first supplies the base field. Each selected reference contributes an extracted motif. Upload a PNG or self-contained SVG to supply your own context, region, and contributor shares. Uploaded artwork is normalized to a 512 px square.
 3. Choose **Batik Tulis**, **Batik Cap**, or **Digital Mill**. Select two to six dye channels and a repeat span of 20–150 mm. Here, motif scale is the physical span of one exported repeat. Changing the seed gives a new reproducible variation.
 4. Select **Generate repeat**. Inspect a single tile, a 4 × 4 bolt, isolated dye channels, or the Kemeja, Kebaya and resort tunic flats. Drag to pan, use the wheel or controls to zoom, and enable the seam grid to inspect joins. Keyboard controls include arrow keys to pan, plus/minus to zoom, and 0 to fit.
-5. Open **Report** or **Raw JSON** for the displayed proof. **Export bundle** downloads it in one click. Edits to the controls take effect on the next generation. **History** restores any previously generated proof and its constraints.
+5. Inspect **Design**, **Manufacturing**, **Provenance** or **Raw JSON** for the displayed proof. **Export bundle** downloads its repeat, dye layers, attribution and measured specification. Composition changes take effect on the next generation. If controls have pending changes, the export still uses the displayed proof.
+
+### Editing a textile
+
+- Choose straight, mirror or half-drop structure, rotation in quarter turns and density from 1 × 1 to 3 × 3. The engine arranges complete cells inside the specified physical repeat before colour separation. Smaller motifs may require a larger scale or fewer repeats for wax application.
+- Open **Edit colourway** to compare the current proof with a new palette. Click a colour or enter a hex code. **Save colourway** stores the swatches. **Apply colours** uses the original masks, rebuilds all output files and runs the measurements again. A locked channel keeps its current colour across variations, until you unlock it or reduce the dye limit below its index. The last channel retains the geometry of the proposed wax reserve after recolouring. Test the actual dye order with a maker.
+- Undo and redo cover the last 50 in-session changes to composition, generation, locks and proof selection. Use the toolbar or Ctrl/Cmd+Z and Ctrl/Cmd+Shift+Z. Saving versions preserves the proof history across sessions.
+- Millimetre rulers measure the exported tile or the full 4 × 4 bolt. Fullscreen inspection fills the browser window. Press Escape to leave. On narrow screens, switch between Context, Viewport and Diagnostics.
+- In **Drape**, choose a garment and **Save PNG** to export a 1440 × 1800 presentation. The simulation maps the repeat onto a scaled garment flat with separate grain directions. A physical sample is needed to check fit, drape, colour and print registration.
 
 ## Archive and rights
 
-The archive contains twelve original reference drawings. Filter by profile type and country, or search for a local name, craft or accession. Each profile links to its cultural sources. All accession identifiers refer to this application's collection. The featured folded Kawung textile is a rendered color study based on BF.002.
+The archive contains twelve original reference drawings. Filter by profile type and country, or search for a local name, craft or accession. Each profile links to its cultural sources. All accession identifiers refer to this application's collection. The folded Kawung textile is a rendered colour study based on BF.002. The homepage botanical composition (`frontend/public/atelier-botanical.webp`) is an original AI-generated editorial illustration of contemporary flowers on folded indigo cloth. It carries no accession, artisan attribution or licence. The site ornaments use a separate geometric flower drawn for the interface.
 
 | Accession | Profile | Profile type | Regional context |
 | --- | --- | --- | --- |

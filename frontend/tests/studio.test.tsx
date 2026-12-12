@@ -6,6 +6,8 @@ import {
   waitFor,
   within,
 } from "@testing-library/react";
+import Dashboard from "@/components/Dashboard";
+import { readAtelier } from "@/lib/atelier";
 import Archive from "@/components/Archive";
 import Studio from "@/components/Studio";
 import userEvent from "@testing-library/user-event";
@@ -25,6 +27,36 @@ async function loaded() {
   );
 }
 describe("Archive and studio with the FastAPI ledger", () => {
+  it("keeps inspiration, favourites and specimen palettes on the dashboard", async () => {
+    localStorage.clear();
+    const archive = render(<Archive />);
+    fireEvent.click(
+      screen.getByRole("button", { name: "Favourite Mega Mendung" }),
+    );
+    fireEvent.click(
+      screen.getByRole("button", { name: /BF.006.*Mega Mendung/ }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Save palette" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save to collection" }));
+    fireEvent.change(screen.getByLabelText("New collection"), {
+      target: { value: "Rain study" },
+    });
+    fireEvent.click(screen.getByRole("button", { name: "Create" }));
+    archive.unmount();
+    render(<Dashboard />);
+    for (const name of ["Favourites", "Recently viewed", "Inspiration"]) {
+      fireEvent.click(screen.getByRole("button", { name }));
+      expect(
+        document.querySelector(".motif-shelf a")?.getAttribute("href"),
+      ).toContain("specimen=mega-mendung");
+    }
+    expect(screen.getByText("Rain study")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Colour palettes" }));
+    expect(
+      screen.getByRole("link", { name: "Try in studio" }).getAttribute("href"),
+    ).toContain("/studio?palette=");
+    window.history.replaceState(null, "", "/");
+  });
   it("filters the archive and passes an accession to the studio", async () => {
     render(<Archive />);
     expect(document.querySelectorAll(".specimen-card").length).toBe(12);
@@ -140,7 +172,7 @@ describe("Archive and studio with the FastAPI ledger", () => {
     const spec = JSON.parse(
       document.querySelector(".json-panel pre")!.textContent!,
     );
-    expect(spec.constraints).toEqual({
+    expect(spec.constraints).toMatchObject({
       swatch_ids: ["kawung-beton", "parang-kusumo"],
       method: "mill_digital",
       motif_scale_mm: 97,
@@ -161,6 +193,53 @@ describe("Archive and studio with the FastAPI ledger", () => {
           .getAttribute("href"),
       ).toBe(initial),
     );
+  });
+  it("saves real versions, reopens a named proof, and keeps undo and exports in sync", async () => {
+    localStorage.clear();
+    window.history.replaceState(null, "", "/studio");
+    const studio = render(<Studio />);
+    await loaded();
+    const click = (name: string) =>
+      fireEvent.click(screen.getByRole("button", { name }));
+    const bundle = () =>
+      screen.getByRole("link", { name: "Export bundle" }).getAttribute("href");
+    const original = bundle();
+    fireEvent.change(screen.getByLabelText("Project name"), {
+      target: { value: "Indigo study" },
+    });
+    click("Save version");
+    click("Lock colour 1");
+    click("Rotate 90 degrees");
+    fireEvent.change(screen.getByLabelText("Repeat structure"), {
+      target: { value: "mirror" },
+    });
+    click("Generate repeat");
+    await screen.findByText("Saved locally · v2", {}, { timeout: 20000 });
+    const updated = bundle();
+    expect(updated).not.toBe(original);
+    expect(readAtelier().projects[0].versions[0]).toMatchObject({
+      proof: { constraints: { rotation: 90, layout: "mirror" } },
+      locks: [0],
+    });
+    click("Undo");
+    expect(bundle()).toBe(original);
+    click("Redo");
+    expect(bundle()).toBe(updated);
+    studio.unmount();
+    const reopened = render(<Studio />);
+    await loaded();
+    expect(bundle()).toBe(updated);
+    expect(
+      (screen.getByLabelText("Project name") as HTMLInputElement).value,
+    ).toBe("Indigo study");
+    reopened.unmount();
+    window.history.replaceState(null, "", "/dashboard");
+    render(<Dashboard />);
+    click("Duplicate Indigo study");
+    click("Save");
+    expect(readAtelier().projects).toHaveLength(2);
+    expect(screen.getByText("Indigo study copy")).toBeTruthy();
+    window.history.replaceState(null, "", "/studio");
   });
   it("accessions an uploaded SVG, records its contributors, and flags a restricted context", async () => {
     render(<Studio />);
@@ -195,6 +274,7 @@ describe("Archive and studio with the FastAPI ledger", () => {
     });
     fireEvent.click(screen.getByRole("button", { name: "Generate repeat" }));
     await screen.findByText("Custodian review", {}, { timeout: 15000 });
+    fireEvent.click(screen.getByRole("button", { name: "Provenance" }));
     expect(
       screen.getByText("Studio contributor", { exact: false }),
     ).toBeTruthy();

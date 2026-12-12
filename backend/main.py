@@ -1,19 +1,20 @@
-from contextlib import asynccontextmanager
-from datetime import datetime, timezone
 import hashlib
 import io
 import json
-from pathlib import Path
 import re
 import shutil
 import tempfile
 import uuid
 import zipfile
+from contextlib import asynccontextmanager
+from datetime import UTC, datetime
+from pathlib import Path
+from typing import Annotated
 
-from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
-from fastapi.responses import FileResponse, JSONResponse
 import httpx
 import numpy as np
+from fastapi import FastAPI, File, Form, HTTPException, Query, Request, UploadFile
+from fastapi.responses import FileResponse, JSONResponse
 from PIL import Image
 from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
@@ -31,7 +32,7 @@ from .schemas import (
     UploadInfo,
 )
 from .uploads import LIMIT, normalize
-from .vision_pipeline import SIZE, write_assets
+from .vision_pipeline import SIZE, recolour_assets, write_assets
 
 
 @asynccontextmanager
@@ -49,7 +50,11 @@ app = FastAPI(
     openapi_url="/api/openapi.json",
     redoc_url=None,
 )
-for market_router in (market_accounts.router, market_portfolio.router, market_orders.router):
+for market_router in (
+    market_accounts.router,
+    market_portfolio.router,
+    market_orders.router,
+):
     app.include_router(market_router)
 
 
@@ -57,8 +62,13 @@ for market_router in (market_accounts.router, market_portfolio.router, market_or
 async def market_requests(request: Request, call_next):
     if not request.url.path.startswith("/api/market/"):
         return await call_next(request)
-    if request.method not in {"GET", "HEAD", "OPTIONS"} and request.headers.get("X-Batik-Action") != "1":
-        return JSONResponse({"detail": "Submit this action from the licensing desk."}, status_code=403)
+    if (
+        request.method not in {"GET", "HEAD", "OPTIONS"}
+        and request.headers.get("X-Batik-Action") != "1"
+    ):
+        return JSONResponse(
+            {"detail": "Submit this action from the licensing desk."}, status_code=403
+        )
     response = await call_next(request)
     response.headers["Cache-Control"] = "private, no-store"
     response.headers["Referrer-Policy"] = "no-referrer"
@@ -130,7 +140,7 @@ def store_upload(info: UploadInfo, body: bytes):
 
 
 @app.post("/api/swatches", response_model=Swatch, status_code=201)
-async def upload(file: UploadFile = File(...), metadata: str = Form(...)):
+async def upload(file: Annotated[UploadFile, File()], metadata: Annotated[str, Form()]):
     try:
         info = UploadInfo.model_validate_json(metadata)
         body = await file.read(LIMIT + 1)
@@ -187,8 +197,28 @@ def build(plan: Generate) -> Generation:
             with Image.open(db.image_path(s)) as im:
                 images.append(np.asarray(im.convert("RGB")))
         classification, calibration, guard = classify(sources, images)
-        rendered = adapter.render(images, plan)
-        layers, rewards = write_assets(folder, key, plan, rendered)
+        if plan.recolour_of:
+            original = parent / plan.recolour_of
+            if not (original / "manufacturing.json").exists():
+                # The instant Pages proof lives in the read-only application bundle.
+                original = Path(__file__).resolve().parents[1] / "reference"
+            spec = original / "manufacturing.json"
+            if not spec.exists():
+                raise ValueError("Open the original proof before applying a colourway.")
+            base_proof = Generation.model_validate_json(spec.read_bytes())
+            edits = {"colours", "recolour_of"}
+            if base_proof.id != plan.recolour_of or base_proof.constraints.model_dump(
+                exclude=edits
+            ) != plan.model_dump(exclude=edits):
+                raise ValueError(
+                    "Generate your composition before changing its colours."
+                )
+            layers, rewards = recolour_assets(
+                folder, key, plan, original, base_proof.layers
+            )
+        else:
+            rendered = adapter.render(images, plan)
+            layers, rewards = write_assets(folder, key, plan, rendered)
         ok = (
             rewards.seam_pass
             and rewards.wax_pass is not False
@@ -198,7 +228,7 @@ def build(plan: Generate) -> Generation:
         result = Generation(
             schema_version="1.0",
             id=key,
-            created_at=datetime.now(timezone.utc).isoformat(),
+            created_at=datetime.now(UTC).isoformat(),
             constraints=plan,
             source_names=[s.name for s in sources],
             adapter=adapter.version,
@@ -223,7 +253,7 @@ def build(plan: Generate) -> Generation:
                     for url in (layer.svg_url, layer.mask_url, layer.overlay_url)
                 ],
                 process_note=(
-                    "The lightest channel is the proposed cloth reserve. Indices identify colors; a maker sets wax and dye order after a strike-off."
+                    "The final channel marks the proposed cloth reserve. A maker sets wax and dye order after a strike-off."
                     if rewards.wax_applicable
                     else "Digital textile print. Wax diagnostics are advisory only. Apply the mill's device profile and obtain a color proof."
                 ),

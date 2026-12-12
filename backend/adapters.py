@@ -3,13 +3,15 @@
 import base64
 import io
 import os
+
 import httpx
 import numpy as np
 from PIL import Image
+
 from .schemas import Generate
 from .vision_pipeline import (
-    ProceduralAdapter,
     SIZE,
+    ProceduralAdapter,
     SynthesisAdapter,
     symmetric_edge_blend,
 )
@@ -31,7 +33,9 @@ class EndpointAdapter:
             references.append(base64.b64encode(data.getvalue()).decode("ascii"))
         payload = {
             "context_png_base64": references,
-            "constraints": plan.model_dump(),
+            "constraints": plan.model_dump(
+                exclude={"layout", "density", "rotation", "colours", "recolour_of"}
+            ),
             "size_px": SIZE,
         }
         with httpx.stream("POST", self.endpoint, json=payload, timeout=45) as res:

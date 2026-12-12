@@ -1,6 +1,7 @@
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import Archive from "@/components/Archive";
+import Dashboard from "@/components/Dashboard";
 import Studio from "@/components/Studio";
 import Licensing from "@/components/market/Licensing";
 import ApprovalSheet from "@/components/market/ApprovalSheet";
@@ -15,6 +16,8 @@ import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
 import "@/app/globals.css";
 import "@/components/market/licensing.css";
+import "@/app/atelier.css";
+import "@/app/studio.css";
 
 function App() {
   const [location, setLocation] = useState(window.location.href);
@@ -34,13 +37,15 @@ function App() {
       .slice(new URL(siteRoot).pathname.length)
       .replace(/(^\/|\/$)/g, "");
   const title =
-    route === "studio"
-      ? "Textile studio"
-      : route === "licensing"
-        ? "Artist collections"
-        : route === "licensing/review"
-          ? "Buyer approval sheet"
-          : "The motif archive";
+    route === "dashboard"
+      ? "My atelier"
+      : route === "studio"
+        ? "Textile studio"
+        : route === "licensing"
+          ? "Artist collections"
+          : route === "licensing/review"
+            ? "Buyer approval sheet"
+            : "The motif archive";
   useEffect(() => {
     document.title = title + " · BatikFoundation";
     if (url.hash) {
@@ -55,7 +60,8 @@ function App() {
   else if (route === "licensing") view = <Licensing />;
   else if (route === "licensing/review")
     view = <ApprovalSheet code={url.searchParams.get("code") || ""} />;
-  else view = <Archive />;
+  else if (route === "dashboard") view = <Dashboard key={url.search} />;
+  else view = <Archive key={url.search} />;
   return (
     <>
       {view}

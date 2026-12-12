@@ -14,9 +14,16 @@ import {
   Scan,
   Eye,
   EyeOff,
-  LoaderCircle,
+  Ruler,
+  Expand,
+  Shrink,
+  Download,
 } from "lucide-react";
 import Garment from "./Garment";
+import { Mark } from "./Header";
+import { exportPresentation } from "@/lib/presentation";
+import { logExport } from "@/lib/atelier";
+import { errorText } from "@/lib/api";
 import { type Run, type Specimen, imageOf, formatPct } from "@/lib/api";
 
 const modes = [
@@ -36,17 +43,77 @@ const modes = [
   { key: "garment", name: "Drape", full: "Garment drape preview", icon: Shirt },
 ] as const;
 type Mode = (typeof modes)[number]["key"];
+function Rulers({ span, zoom }: { span: number; zoom: number }) {
+  const step =
+    [1, 2, 5, 10, 20, 25, 50, 100, 200, 250].find(
+      (n) => span / n <= 5 * zoom,
+    ) ?? 500;
+  return (
+    <>
+      {["top", "side"].map((pos) => (
+        <div
+          key={pos}
+          aria-hidden="true"
+          className={"ruler " + pos}
+          style={{ fontSize: 10 / zoom + "px" }}
+        >
+          {Array.from({ length: Math.floor((5 * span) / step) + 1 }, (_, i) => {
+            const mm = (i * step) / 5;
+            return (
+              <i
+                key={i}
+                style={{
+                  left: (mm / span) * 100 + "%",
+                  height: (i % 5 === 0 ? 7 : 3) / zoom,
+                }}
+              >
+                {i % 5 === 0 && <span>{mm === 0 ? "0 mm" : mm}</span>}
+              </i>
+            );
+          })}
+        </div>
+      ))}
+    </>
+  );
+}
 export default function Viewport({
+  name,
   run,
   source,
   busy,
   changed,
 }: {
+  name: string;
   run: Run | null;
   source?: Specimen;
   busy: boolean;
   changed: boolean;
 }) {
+  const panel = useRef<HTMLElement>(null);
+  const [rulers, setRulers] = useState(true),
+    [full, setFull] = useState(false);
+  const [printing, setPrinting] = useState(false),
+    [issue, setIssue] = useState("");
+  useEffect(() => {
+    if (!full) return;
+    const pane = panel.current!;
+    const others = document.querySelectorAll<HTMLElement>(
+      ".studio-app>header,.workspace-top,.mobile-work-tabs,.context-pane,.diagnostics",
+    );
+    others.forEach((el) => (el.inert = true));
+    const escape = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setFull(false);
+    };
+    document.addEventListener("keydown", escape);
+    const before = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    pane.querySelector<HTMLButtonElement>(".screen-control")?.focus();
+    return () => {
+      document.body.style.overflow = before;
+      others.forEach((el) => (el.inert = false));
+      document.removeEventListener("keydown", escape);
+    };
+  }, [full]);
   const [mode, setMode] = useState<Mode>("tile"),
     [zoom, setZoom] = useState(1),
     [offset, setOffset] = useState({ x: 0, y: 0 }),
@@ -84,16 +151,12 @@ export default function Viewport({
   const span =
     (run?.constraints.motif_scale_mm || 80) * (mode === "bolt" ? 4 : 1);
   return (
-    <section className="viewport-pane" aria-label="Inspection viewport">
-      <div className="pane-title canvas-title">
-        <span>
-          <Scan size={16} />
-          Inspection viewport
-        </span>
-        <span className="tiny mono">
-          {run ? run.tile_size_px + " PX" : "SOURCE"}
-        </span>
-      </div>
+    <section
+      ref={panel}
+      data-mode={mode}
+      className={"viewport-pane" + (full ? " immersive" : "")}
+      aria-label="Inspection viewport"
+    >
       <div className="modebar" aria-label="Viewport mode">
         {modes.map(({ key, name, full, icon: Icon }) => (
           <button
@@ -107,6 +170,14 @@ export default function Viewport({
             <span>{name}</span>
           </button>
         ))}
+        <button
+          className="screen-control"
+          aria-label={full ? "Exit fullscreen" : "Fullscreen inspection"}
+          title={full ? "Exit fullscreen" : "Fullscreen inspection"}
+          onClick={() => setFull(!full)}
+        >
+          {full ? <Shrink size={17} /> : <Expand size={17} />}
+        </button>
       </div>
       <div
         className={"stage " + (busy ? "working" : "")}
@@ -158,13 +229,14 @@ export default function Viewport({
           {mode === "bolt"
             ? "4 × 4 repeats"
             : mode === "garment"
-              ? "Garment study"
+              ? "Garment simulation"
               : mode === "layers"
                 ? "Channel proof"
                 : "1 × 1 repeat"}
         </span>
         {texture && (
           <div
+            key={mode + run?.id}
             className="canvas-world"
             style={{
               transform: `translate(${offset.x}px,${offset.y}px) scale(${zoom})`,
@@ -185,6 +257,7 @@ export default function Viewport({
                   (mode === "layers" ? "transparent-proof" : "")
                 }
               >
+                {rulers && run && <Rulers span={span} zoom={zoom} />}
                 {mode === "layers" && run ? (
                   run.layers
                     .filter((l) => !hidden.includes(l.index))
@@ -225,7 +298,9 @@ export default function Viewport({
         )}
         {busy && (
           <span className="stage-progress" role="status">
-            <LoaderCircle className="spin" size={15} />
+            <span className="turning">
+              <Mark size={26} />
+            </span>
             Computing proof…
           </span>
         )}
@@ -261,14 +336,27 @@ export default function Viewport({
           </button>
         </div>
         {mode !== "garment" && (
-          <button
-            className={"grid-toggle " + (grid ? "on" : "")}
-            aria-pressed={grid}
-            onClick={() => setGrid(!grid)}
-          >
-            <Grid3X3 size={15} />
-            Seam grid
-          </button>
+          <div className="overlay-controls">
+            <button
+              className={"grid-toggle " + (rulers ? "on" : "")}
+              aria-label="Measurement rulers"
+              title="Measurement rulers"
+              onClick={() => setRulers(!rulers)}
+              aria-pressed={rulers}
+            >
+              <Ruler size={15} />
+              <span>Rulers</span>
+            </button>
+            <button
+              aria-label="Seam grid"
+              className={"grid-toggle " + (grid ? "on" : "")}
+              aria-pressed={grid}
+              onClick={() => setGrid(!grid)}
+            >
+              <Grid3X3 size={15} />
+              <span>Seam grid</span>
+            </button>
+          </div>
         )}
       </div>
       {mode === "layers" && run && (
@@ -312,6 +400,35 @@ export default function Viewport({
               {g === "tunic" ? "Resort tunic" : g}
             </button>
           ))}
+          <button
+            className="presentation-export"
+            disabled={!texture || !run || busy || printing}
+            aria-label="Export garment PNG"
+            onClick={async () => {
+              const svg = stage.current?.querySelector<SVGSVGElement>(
+                ".garment-drawing svg",
+              );
+              if (!run || !svg) return;
+              setPrinting(true);
+              setIssue("");
+              try {
+                await exportPresentation(svg, run, name, garment);
+                logExport(name, run.id, garment + " simulation PNG");
+              } catch (e) {
+                setIssue(errorText(e));
+              } finally {
+                setPrinting(false);
+              }
+            }}
+          >
+            <Download size={14} />
+            {printing ? "Preparing…" : "Save PNG"}
+          </button>
+          {issue && (
+            <span className="error" role="alert">
+              {issue}
+            </span>
+          )}
         </div>
       )}
       <div className="proof-footer">
@@ -328,20 +445,30 @@ export default function Viewport({
         </span>
       </div>
       <div className="proof-caption">
-        <div className="eyebrow">
-          <i className="caps-square" />
-          {run ? "Generated proof" : "Archive reference"}
+        <div>
+          <Scan size={15} />
+          <h2>
+            {run
+              ? run.source_names.join(" × ")
+              : source?.name || "Textile study"}
+          </h2>
+          <span className="mono">
+            {run ? run.tile_size_px + " PX" : "SOURCE"}
+          </span>
         </div>
-        <h2>
-          {run ? run.source_names.join(" × ") : source?.name || "Textile study"}
-        </h2>
-        <p>
-          {changed
-            ? "Controls have changed. Generate a repeat to apply them."
-            : run
-              ? "Each channel and the proposed wax reserve are included in the manufacturing bundle."
-              : "Choose archival context and generate a repeat to inspect it."}
-        </p>
+        {changed ? (
+          <p>
+            Generate a repeat to apply your changes. Exports use the displayed
+            proof.
+          </p>
+        ) : (
+          mode === "garment" && (
+            <p>
+              Garment simulation with scaled repeats. The final fit and drape
+              depend on the fabric.
+            </p>
+          )
+        )}
       </div>
     </section>
   );

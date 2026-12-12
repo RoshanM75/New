@@ -1,0 +1,1095 @@
+:root {
+  --green: #435747;
+  --gold: #b69a64;
+  --page: min(89.5%, 1660px);
+}
+.page-width,
+.mast-inner,
+.footer,
+.market-shell {
+  width: var(--page);
+  max-width: none;
+  margin-inline: auto;
+}
+.masthead {
+  position: relative;
+  z-index: 9;
+}
+.mast-inner {
+  height: clamp(72px, 5.5vw, 90px);
+  gap: 2.7vw;
+  justify-content: space-between;
+}
+.brand {
+  gap: 10px;
+}
+.brand span {
+  font-size: clamp(1.82rem, 2.36vw, 2.55rem);
+  letter-spacing: -0.035em;
+}
+.mainnav {
+  display: flex;
+  margin-inline: auto;
+  gap: clamp(20px, 2.6vw, 52px);
+}
+.mainnav a {
+  font-size: clamp(0.82rem, 0.96vw, 1rem);
+  color: var(--ink);
+}
+.mainnav a.current {
+  font-weight: 500;
+  color: var(--soga);
+}
+.mainnav a.current:after {
+  height: 1px;
+  bottom: 22%;
+}
+.mast-action,
+.opening-actions,
+.save-row,
+.project-actions,
+.dash-heading,
+.project-media,
+.subhead,
+.edit-shelf h3,
+.storage-note,
+.archive-titles,
+.dash-tabs,
+.atelier-empty {
+  display: flex;
+  align-items: center;
+}
+.mast-action {
+  gap: 24px;
+  margin: 0;
+}
+.head-heart {
+  padding: 8px;
+}
+.head-heart:hover,
+.favourite[aria-pressed="true"],
+.favourite:hover {
+  color: var(--soga);
+}
+.mainnav .nav-studio,
+.menu-btn.iconbtn {
+  display: none;
+}
+.button {
+  border-radius: 3px;
+  gap: 13px;
+}
+.button.outline:not(:focus-visible) {
+  outline: 0;
+}
+.headerbtn {
+  font-size: 0.855rem;
+  min-height: 40px;
+  padding: 10px 17px;
+}
+.textlink svg,
+.button svg,
+.edit-shelf svg {
+  transition: transform 0.23s;
+}
+a:hover > .lucide-arrow-up-right,
+.edit-shelf :is(button, a):hover h3 svg {
+  transform: translate(2px, -2px);
+}
+a:hover > .lucide-arrow-down {
+  transform: translateY(3px);
+}
+a,
+button {
+  transition:
+    color 0.18s,
+    background-color 0.18s,
+    border-color 0.18s;
+}
+main,
+.dash-section,
+.dialog[open] {
+  animation: settle 0.33s ease-out;
+}
+@keyframes settle {
+  from {
+    opacity: 0.4;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes paperpulse {
+  50% {
+    opacity: 0.55;
+  }
+}
+.market-shell .artist-empty {
+  padding: 40px 5%;
+  border-style: solid;
+}
+.artist-empty svg {
+  color: var(--soga);
+}
+.skeleton {
+  background: var(--line);
+  aspect-ratio: 1.6;
+  animation: paperpulse 1.5s ease infinite;
+}
+.atelier-hero {
+  --shift: clamp(10%, calc(198px - 4vw), 19%);
+  isolation: isolate;
+  position: relative;
+  background: #f8eee0;
+  display: flex;
+  align-items: center;
+  min-height: max(36.6vw, 460px);
+  overflow: hidden;
+}
+.atelier-hero > img {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 0% 50%;
+  left: var(--shift);
+}
+.atelier-hero > .paper-edge {
+  transform: scaleX(-1);
+  transform-origin: left;
+}
+.hero-inner {
+  padding-block: clamp(36px, 3.6vw, 80px);
+}
+.hero-inner .eyebrow {
+  font-size: clamp(0.66rem, 0.78vw, 0.88rem);
+  letter-spacing: 0.17em;
+  gap: 13px;
+}
+.hero-inner h1,
+.atelier-welcome h1 {
+  font: 400 clamp(4.7rem, 6.84vw, 9rem)/0.97 var(--serif);
+  letter-spacing: -0.043em;
+  margin: 1.35vw 0 1.4vw;
+}
+.hero-inner em,
+.atelier-welcome em,
+.artist-story em {
+  color: var(--soga);
+  font-style: italic;
+}
+.hero-inner p,
+.atelier-welcome p {
+  color: #49453d;
+  font-size: clamp(0.97rem, 1.16vw, 1.34rem);
+  line-height: 1.62;
+  max-width: 26.6em;
+  text-wrap: pretty;
+}
+.opening-actions {
+  margin-top: clamp(21px, 2.15vw, 46px);
+  gap: clamp(22px, 2.1vw, 44px);
+}
+.opening-actions .button {
+  min-height: clamp(46px, 3.4vw, 58px);
+  padding: 12px clamp(20px, 1.6vw, 32px);
+  font-size: clamp(0.87rem, 1vw, 1.05rem);
+}
+.opening-actions .textlink {
+  padding: 5px 0;
+  border-bottom: 1px solid;
+  font-size: clamp(0.85rem, 0.98vw, 1rem);
+  gap: 11px;
+}
+.study-caption,
+.welcome-plate span,
+.artist-story button span {
+  position: absolute;
+  bottom: 24px;
+  right: 4%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font: 400 0.72rem var(--mono);
+  color: var(--cotton);
+  background: #181816dc;
+  padding: 12px 15px;
+  border: 1px solid #fff5;
+}
+.study-caption span {
+  color: #edd19a;
+  text-transform: uppercase;
+  font-size: 0.65rem;
+  padding-right: 11px;
+  border-right: 1px solid #fff6;
+}
+.study-caption:hover {
+  background: var(--ink);
+}
+.selvedge {
+  height: 12px;
+  border-block: 1px solid #c7ac82;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 10' fill='none' stroke='%23ae844e' stroke-width='.8'%3E%3Cpath d='M0 5 10 0 20 5 30 0 40 5 30 10 20 5 10 10Z M6 5 10 3 14 5 10 7Z M26 5Q30 0 34 5Q30 10 26 5Z'/%3E%3Ccircle cx='20' cy='5' r='1.4' fill='%23ae844e'/%3E%3C/svg%3E")
+    repeat-x center/40px 10px;
+  opacity: 0.58;
+}
+.woven {
+  position: relative;
+  background-color: var(--parchment);
+  isolation: isolate;
+}
+.woven:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='68' height='68' viewBox='-34 -34 68 68' fill='none' stroke='%238c4a27' stroke-width='1'%3E%3Cpath id='a' d='M0 0Q-20-18 0-30Q20-18 0 0ZM0-4V-23M-16-16Q-25-16-34-34Q-16-25-16-16Z'/%3E%3Cuse href='%23a' transform='rotate(90)'/%3E%3Cuse href='%23a' transform='rotate(180)'/%3E%3Cuse href='%23a' transform='rotate(270)'/%3E%3Ccircle r='15' stroke-dasharray='1 4'/%3E%3C/svg%3E");
+  opacity: 0.055;
+}
+.woven:after {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  left: 13px;
+  top: 13px;
+  width: 44px;
+  height: 44px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 44 44' fill='none' stroke='%23b69a64'%3E%3Cpath d='M1 44V1H44M2 2Q6 18 16 16Q18 6 2 2ZM2 2Q19 13 29 6M2 2Q13 19 6 29M7 7L20 20'/%3E%3C/svg%3E")
+    no-repeat;
+}
+.collection {
+  padding: clamp(34px, 3.1vw, 65px) 0 0;
+}
+.archive-titles {
+  gap: clamp(20px, 3.2vw, 66px);
+  margin-bottom: clamp(23px, 1.9vw, 36px);
+  flex-wrap: wrap;
+}
+.page-width h2 {
+  font: 400 clamp(2.7rem, 3.8vw, 4.75rem)/1.04 var(--serif);
+  letter-spacing: -0.036em;
+  margin: 0;
+}
+.archive-titles sup {
+  color: var(--soga);
+  font: 400 0.86rem var(--mono);
+  letter-spacing: 0;
+  vertical-align: top;
+  top: 0;
+  display: inline-block;
+  margin-top: 0.48em;
+}
+.archive-titles .country-tabs {
+  gap: clamp(8px, 1.4vw, 24px);
+}
+.country-tabs button {
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 6px 0;
+  min-height: 0;
+  font-size: 0.84rem;
+}
+.country-tabs button.active {
+  background: none;
+  box-shadow: 0 1px var(--soga);
+  color: var(--soga);
+  font-weight: 500;
+}
+.search-tools {
+  margin-left: auto;
+  gap: 10px;
+  min-width: 0;
+}
+.profile-filter {
+  order: 1;
+}
+.view-buttons {
+  order: 2;
+}
+.view-buttons,
+.search-field,
+.profile-filter select,
+.dash-heading select {
+  height: 40px;
+  background: transparent;
+  border: 1px solid #d5cfc2;
+  border-radius: 3px;
+}
+.view-buttons button {
+  height: 100%;
+  width: 38px;
+}
+.view-buttons button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--cotton);
+}
+.view-buttons button:focus-visible {
+  outline-offset: -3px;
+  outline-color: var(--gold);
+}
+.search-field input {
+  width: clamp(140px, 12vw, 230px);
+}
+.selected-edit {
+  margin-bottom: 20px;
+}
+.specimen-grid,
+.motif-shelf {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(16px, 1.65vw, 33px);
+  row-gap: 32px;
+}
+.archive-card,
+.project-photo,
+.welcome-plate,
+.artist-story button {
+  position: relative;
+  min-width: 0;
+}
+.specimen-card {
+  width: 100%;
+  background: none;
+  border-radius: 0;
+  border: 0;
+}
+.swatch-frame {
+  aspect-ratio: 1.32;
+  background: var(--parchment);
+}
+.swatch-frame:after,
+.project-photo:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1px solid #1818161f;
+  pointer-events: none;
+}
+.swatch-frame > img,
+.welcome-plate img,
+.artist-story img,
+.project-photo img,
+.cover img,
+.motif-shelf img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+.specimen-card:hover img,
+.project-photo:hover img,
+.welcome-plate:hover img,
+.artist-story button:hover img,
+.edit-shelf :is(button, a):hover img {
+  transform: scale(1.04);
+}
+.favourite {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--cotton);
+  color: var(--ink);
+  border: 1px solid #1818161a;
+}
+.archive-card .favourite,
+.project-photo .favourite {
+  position: absolute;
+  right: 12px;
+  top: 12px;
+}
+.swatch-inspect {
+  bottom: 13px;
+  right: 13px;
+  top: auto;
+  left: auto;
+}
+.specimen-grid .cardcopy {
+  padding: 15px 0 18px;
+  border-bottom: 1px solid var(--line);
+}
+.palette i {
+  height: 13px;
+  width: 13px;
+  border-radius: 50%;
+}
+.specimen-card h3,
+.dashboard h3,
+.edit-shelf h3,
+.atelier-empty h3 {
+  font: 400 clamp(1.68rem, 2.15vw, 2.45rem)/1.12 var(--serif);
+  letter-spacing: -0.018em;
+  margin: 7px 0;
+}
+.card-profile-type {
+  color: var(--green);
+  font-size: 0.77rem;
+}
+.card-origin svg {
+  flex-shrink: 0;
+}
+.accession {
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+}
+.specimen-list .archive-card {
+  border-block-end: 1px solid var(--line);
+}
+.specimen-list .cardcopy {
+  padding-right: 56px;
+}
+.specimen-list .swatch-frame {
+  height: auto;
+  aspect-ratio: auto;
+}
+.specimen-list .swatch-frame img {
+  position: absolute;
+  inset: 0;
+}
+.specimen-list .specimen-card:hover {
+  background: var(--parchment);
+}
+.save-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.study-note {
+  padding: 18px 24px;
+  font-size: 0.86rem;
+}
+.board-picker,
+.atelier-form,
+.atelier-form label {
+  display: grid;
+  gap: 12px;
+  font-size: 0.85rem;
+}
+.board-picker {
+  padding: 13px;
+  background: var(--parchment);
+}
+.board-picker label,
+.board-picker form {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  overflow-wrap: anywhere;
+}
+.board-picker input:not([type="checkbox"]),
+.atelier-form input,
+.dash-heading select,
+.colour-tools :is(input:not([type="color"]), select) {
+  padding: 10px;
+  background: var(--paper);
+  border: 1px solid var(--strongline);
+  border-radius: 2px;
+  font-size: 0.84rem;
+  min-width: 0;
+}
+.board-picker input:not([type="checkbox"]) {
+  flex: 1;
+}
+.atelier-form {
+  padding: 22px;
+  gap: 20px;
+}
+.featured-edits,
+.artist-story,
+.method-section {
+  margin-top: clamp(52px, 6vw, 105px);
+}
+.featured-edits {
+  border-top: 1px solid var(--line);
+  padding-top: clamp(38px, 4vw, 75px);
+}
+.featured-edits .eyebrow {
+  margin-bottom: 13px;
+}
+.edit-shelf,
+.project-shelf {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 2vw;
+  margin-top: 24px;
+  text-align: left;
+}
+.edit-shelf button {
+  text-align: left;
+}
+.edit-shelf h3,
+.dash-heading,
+.subhead,
+.project-media {
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.cover {
+  aspect-ratio: 1.9;
+  display: grid;
+  grid-template-columns: 50% 28% 22%;
+  overflow: hidden;
+  margin-bottom: 16px;
+}
+.cover img {
+  min-width: 0;
+  min-height: 0;
+  border-right: 2px solid var(--cotton);
+}
+.dashboard article p,
+.edit-shelf p,
+.atelier-empty p,
+.dash-section > p,
+.storage-note {
+  font-size: 0.85rem;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.artist-story,
+.atelier-welcome {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+.artist-story button,
+.welcome-plate {
+  display: block;
+  overflow: hidden;
+}
+.artist-story img,
+.welcome-plate img {
+  position: absolute;
+  inset: 0;
+}
+.artist-story > div,
+.atelier-welcome > div {
+  padding: clamp(35px, 4.3vw, 84px);
+}
+.artist-story h2 {
+  font-size: clamp(3rem, 4.5vw, 6rem);
+  margin: 20px 0;
+}
+.artist-story p {
+  color: #464339;
+  line-height: 1.7;
+  font-size: 0.96rem;
+  margin-bottom: 1em;
+  max-width: 55ch;
+}
+.artist-story .textlink {
+  padding-top: 0.75rem;
+}
+.dashboard {
+  padding-block: clamp(22px, 2.7vw, 55px) 80px;
+}
+.atelier-welcome > div {
+  padding-block: clamp(36px, 3vw, 65px);
+}
+.atelier-welcome h1 {
+  font-size: clamp(4.5rem, 6.3vw, 7.8rem);
+  margin: 14px 0;
+}
+.dash-tabs {
+  gap: clamp(20px, 3vw, 56px);
+  margin-top: 25px;
+  border-bottom: 1px solid var(--strongline);
+  flex-wrap: wrap;
+  row-gap: 0;
+}
+.dash-tabs button {
+  padding: 12px 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.89rem;
+  color: var(--muted);
+}
+.dash-tabs button[aria-pressed="true"] {
+  border-bottom-color: var(--soga);
+  color: var(--soga);
+}
+.storage-note {
+  gap: 8px;
+  margin-block: 15px 36px;
+  font-size: 0.77rem;
+}
+.storage-note svg {
+  flex: none;
+}
+.atelier-empty {
+  padding: 44px 5%;
+  gap: 26px;
+  margin-top: 24px;
+  border: 1px solid var(--line);
+}
+.atelier-empty > svg {
+  color: var(--soga);
+  flex: none;
+}
+.atelier-empty .button {
+  margin-left: auto;
+  flex-shrink: 0;
+  background: var(--cotton);
+}
+.atelier-empty h3 {
+  margin-top: 0;
+}
+.project-shelf:empty {
+  display: none;
+}
+.project-card,
+.palette-card,
+.motif-shelf article {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.project-photo {
+  overflow: hidden;
+  aspect-ratio: 1.73;
+}
+.project-photo a {
+  display: block;
+  height: 100%;
+}
+.project-media {
+  margin: 16px 0 8px;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+.project-actions {
+  border-top: 1px solid var(--line);
+  margin-top: 14px;
+  padding-top: 10px;
+  gap: 5px;
+}
+.project-actions a {
+  margin-right: auto;
+}
+.dashboard .subhead,
+.motif-shelf {
+  margin-top: 32px;
+}
+.motif-shelf img {
+  aspect-ratio: 1.6;
+  height: auto;
+  margin-bottom: 10px;
+}
+.palette-card > div:first-child {
+  display: flex;
+  font: clamp(0.61rem, 0.78vw, 0.82rem) var(--mono);
+  margin: 0 0 18px;
+}
+.palette-card span {
+  flex: 1;
+  text-align: center;
+}
+.palette-card i {
+  display: block;
+  height: 110px;
+  margin-bottom: 6px;
+  border: 1px solid #0001;
+}
+.export-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr auto;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 0.85rem;
+}
+.export-row:hover {
+  color: var(--soga);
+}
+@media (min-width: 2100px) {
+  .hero-inner {
+    width: 89.5%;
+  }
+}
+@media (max-width: 1180px) {
+  .archive-titles {
+    gap: 20px;
+  }
+  .search-tools {
+    gap: 6px;
+  }
+  .archive-titles h2 {
+    font-size: 2.6rem;
+  }
+  :root {
+    --page: 92%;
+  }
+  .mast-inner {
+    gap: 18px;
+  }
+  .mast-action {
+    gap: 12px;
+  }
+  .mainnav {
+    gap: 20px;
+  }
+  .hero-inner p {
+    max-width: min(37vw, 24em);
+  }
+  .atelier-hero {
+    --shift: 12%;
+  }
+  .hero-inner h1 {
+    font-size: 7.5vw;
+  }
+  .hero-inner {
+    padding-block: 32px;
+  }
+  .project-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 1040px) {
+  .archive-titles .search-tools {
+    width: 100%;
+    margin: 0;
+  }
+  .search-field {
+    flex: 1;
+  }
+  .search-field input {
+    width: 100%;
+  }
+  .archive-titles {
+    justify-content: space-between;
+  }
+  .archive-titles .country-tabs {
+    gap: 20px;
+  }
+  .specimen-grid,
+  .motif-shelf {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .hero-inner p {
+    max-width: 40vw;
+  }
+  .atelier-hero {
+    min-height: 414px;
+  }
+  .atelier-hero {
+    --shift: 12%;
+  }
+  .opening-actions {
+    gap: 18px;
+  }
+  .opening-actions .button {
+    padding: 10px 15px;
+  }
+}
+@media (max-width: 920px) {
+  .mast-inner,
+  .studio-app .mast-inner {
+    height: 66px;
+    gap: 12px;
+  }
+  .mast-action {
+    margin-left: auto;
+  }
+  .masthead .menu-btn {
+    display: grid;
+    place-items: center;
+  }
+  .mainnav {
+    display: none;
+  }
+  .mainnav.menu-open {
+    display: grid;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    width: 100%;
+    height: auto;
+    background: var(--cotton);
+    padding: 18px 4%;
+    gap: 0;
+    box-shadow: 0 15px 24px #18181614;
+    border-block: 1px solid var(--line);
+  }
+  .mainnav a,
+  .mainnav .nav-studio {
+    display: flex;
+    padding: 12px 0;
+    font-size: 1rem;
+  }
+  .mainnav a.current:after {
+    display: none;
+  }
+  .atelier-hero {
+    --shift: 14%;
+  }
+  .hero-inner h1 {
+    font-size: 8.3vw;
+    margin-block: 18px;
+  }
+  .hero-inner p {
+    max-width: 44vw;
+  }
+  .royalty-actions {
+    flex-wrap: wrap;
+  }
+  .atelier-welcome,
+  .artist-story {
+    grid-template-columns: 1.15fr 1fr;
+  }
+  .atelier-empty {
+    flex-wrap: wrap;
+    gap: 16px;
+    padding: 35px;
+  }
+  .atelier-empty .button {
+    margin-left: 0;
+  }
+}
+@media (max-width: 735px) {
+  :root {
+    --page: 90%;
+  }
+  .head-heart {
+    display: none;
+  }
+  .mast-inner {
+    width: 92%;
+    height: 62px;
+    gap: 8px;
+  }
+  .brand span {
+    font-size: clamp(1.32rem, 5.6vw, 1.8rem);
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand svg {
+    width: 29px;
+  }
+  .headerbtn {
+    font-size: 0.76rem;
+    min-height: 35px;
+    padding: 7px 10px;
+    gap: 6px;
+  }
+  .atelier-hero {
+    --shift: 0%;
+    display: block;
+    min-height: auto;
+  }
+  .atelier-hero > .paper-edge {
+    display: none;
+  }
+  .atelier-hero > img {
+    position: relative;
+    height: clamp(205px, 53vw, 330px);
+    object-position: 100% center;
+  }
+  .hero-inner {
+    padding-block: 29px 32px;
+  }
+  .hero-inner h1 {
+    font-size: clamp(3.55rem, 14.85vw, 5.6rem);
+    margin: 15px 0;
+  }
+  .hero-inner p {
+    max-width: 30em;
+    font-size: 0.935rem;
+  }
+  .hero-inner .eyebrow {
+    font-size: 0.62rem;
+    gap: 9px;
+    letter-spacing: 0.14em;
+  }
+  .study-caption {
+    bottom: auto;
+    top: calc(clamp(205px, 53vw, 330px) - 48px);
+    padding: 8px 10px;
+    font-size: 0.66rem;
+  }
+  .opening-actions {
+    margin-top: 22px;
+    gap: 18px;
+  }
+  .opening-actions :is(.button, .textlink) {
+    font-size: 0.82rem;
+    gap: 8px;
+  }
+  .archive-titles {
+    gap: 17px;
+  }
+  .archive-titles h2 {
+    width: 100%;
+    font-size: 2.7rem;
+  }
+  .archive-titles .country-tabs {
+    gap: 24px;
+    flex-wrap: wrap;
+  }
+  .archive-titles .search-tools {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    gap: 6px;
+  }
+  .search-field {
+    padding-inline: 7px;
+    min-width: 0;
+  }
+  .search-field input {
+    min-width: 0;
+  }
+  .profile-filter select {
+    max-width: 30vw;
+    padding: 0 4px;
+  }
+  .view-buttons button {
+    width: 32px;
+  }
+  .search-field input,
+  .profile-filter select {
+    font-size: 0.75rem;
+  }
+  .specimen-grid,
+  .motif-shelf {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 13px;
+  }
+  .archive-card .favourite {
+    right: 7px;
+    top: 7px;
+    width: 31px;
+    height: 31px;
+  }
+  .specimen-list .swatch-frame {
+    width: 27vw;
+  }
+  .specimen-list .cardcopy {
+    padding: 10px 41px 12px 13px;
+  }
+  .swatch-frame {
+    aspect-ratio: 1;
+  }
+  .swatch-inspect {
+    display: none;
+  }
+  .specimen-grid .cardcopy {
+    padding: 10px 0 14px;
+  }
+  .card-top {
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+  .card-top .palette {
+    gap: 2px;
+  }
+  .card-top .palette i {
+    width: 10px;
+    height: 10px;
+  }
+  .specimen-card h3,
+  .motif-shelf h3 {
+    font-size: 1.48rem;
+  }
+  .card-origin,
+  .card-profile-type {
+    font-size: 0.71rem;
+  }
+  .edit-shelf,
+  .artist-story,
+  .atelier-welcome,
+  .project-shelf {
+    grid-template-columns: 1fr;
+    gap: 26px;
+  }
+  .artist-story,
+  .atelier-welcome {
+    gap: 0;
+  }
+  .welcome-plate,
+  .artist-story button {
+    height: 190px;
+  }
+  .welcome-plate span,
+  .artist-story button span {
+    right: 12px;
+    bottom: 12px;
+  }
+  .artist-story > div,
+  .atelier-welcome > div {
+    padding: 35px 22px;
+  }
+  .atelier-welcome h1 {
+    font-size: 4rem;
+  }
+  .atelier-welcome .opening-actions {
+    flex-wrap: wrap;
+  }
+  .dashboard h2,
+  .featured-edits h2 {
+    font-size: 2.36rem;
+  }
+  .dash-tabs button {
+    font-size: 0.83rem;
+    padding: 9px 0;
+  }
+  .storage-note {
+    align-items: flex-start;
+    margin-bottom: 23px;
+  }
+  .atelier-empty {
+    padding: 32px 24px;
+  }
+  .atelier-empty > svg {
+    width: 38px;
+  }
+  .export-row {
+    grid-template-columns: 1fr 1fr;
+    overflow-wrap: anywhere;
+  }
+}
+@media (min-width: 736px) and (max-width: 835px) {
+  .atelier-hero {
+    --shift: 17%;
+  }
+  .hero-inner p {
+    max-width: 41vw;
+  }
+}
+@media (max-width: 390px) {
+  .headerbtn > svg {
+    display: none;
+  }
+  .opening-actions {
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .opening-actions .button {
+    padding: 10px;
+  }
+  .archive-titles .search-tools {
+    grid-template-columns: 1fr auto;
+  }
+  .search-field {
+    grid-column: 1/-1;
+  }
+  .profile-filter select {
+    max-width: none;
+    width: 100%;
+  }
+}
+@media (max-width: 346px) {
+  .masthead .brand > svg {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *:before,
+  *:after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}

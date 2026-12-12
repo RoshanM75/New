@@ -13,8 +13,8 @@ export function publicAsset(path: string) {
   if (!pagesEdition || !path.startsWith("/")) return path;
   if (path.startsWith("/specimens/"))
     path = "/backend/assets/swatches/" + path.slice(11);
-  if (path === "/plate-kawung.webp")
-    path = "/frontend/public/plate-kawung.webp";
+  if (path === "/plate-kawung.webp" || path === "/atelier-botanical.webp")
+    path = "/frontend/public" + path;
   return new URL(path.slice(1), siteRoot).href;
 }
 

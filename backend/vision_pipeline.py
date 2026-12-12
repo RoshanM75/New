@@ -1,7 +1,7 @@
 """Deterministic image-conditioned CPU engine. Arrays are RGB or uint8 mask pixels."""
 
-from pathlib import Path
 import sys
+from pathlib import Path
 from typing import Protocol
 
 import cv2
@@ -81,9 +81,7 @@ def structural_symmetry(image: np.ndarray) -> str:
     for name, other in candidates.items():
         other = np.ascontiguousarray(other)
         shift, _ = cv2.phaseCorrelate(other, gray)
-        aligned = np.roll(
-            other, (int(round(shift[1])), int(round(shift[0]))), axis=(0, 1)
-        )
+        aligned = np.roll(other, (round(shift[1]), round(shift[0])), axis=(0, 1))
         errors[name] = float(np.mean(np.abs(gray - aligned)))
     return min(errors, key=errors.get)
 
@@ -357,8 +355,8 @@ def polygon_path(mask: np.ndarray) -> str:
         while True:
             options = edges[current]
 
-            def heading(p):
-                return direction[p[0] - current[0], p[1] - current[1]]
+            def heading(p, origin=current):
+                return direction[p[0] - origin[0], p[1] - origin[1]]
 
             if len(options) > 1 and previous_dir is not None:
                 # A right turn separates contours touching at a single vertex.
@@ -417,13 +415,58 @@ def prepare_resist(labels: np.ndarray, plan: Generate) -> np.ndarray:
     return planned
 
 
+def compose(rgb: np.ndarray, plan: Generate) -> np.ndarray:
+    """Fit a whole number of complete repeat cells into the physical tile."""
+    if plan.layout == "mirror":
+        row = np.concatenate((rgb, rgb[:, ::-1]), axis=1)
+        rgb = np.concatenate((row, row[::-1]))
+    elif plan.layout == "half_drop":
+        row = np.concatenate((rgb, np.roll(rgb, SIZE // 2, axis=0)), axis=1)
+        rgb = np.concatenate((row, row))
+    if plan.density > 1:
+        rgb = np.tile(rgb, (plan.density, plan.density, 1))
+    if rgb.shape[0] != SIZE:
+        rgb = cv2.resize(rgb, (SIZE, SIZE), interpolation=cv2.INTER_AREA)
+    return np.ascontiguousarray(np.rot90(rgb, -(plan.rotation // 90)))
+
+
 def write_assets(folder: Path, generation_id: str, plan: Generate, rgb: np.ndarray):
-    labels, palette = quantize(rgb, plan.max_dye_baths, plan.seed)
-    labels = prepare_resist(labels, plan)
+    labels, palette = quantize(compose(rgb, plan), plan.max_dye_baths, plan.seed)
+    return write_channels(
+        folder, generation_id, plan, prepare_resist(labels, plan), palette
+    )
+
+
+def recolour_assets(
+    folder: Path, generation_id: str, plan: Generate, source: Path, layers: list[Layer]
+):
+    # Keep the actual channel masks even when the reference was generated on another CPU.
+    labels = np.zeros((SIZE, SIZE), dtype=np.uint8)
+    for i, layer in enumerate(layers):
+        with Image.open(source / f"bath-{layer.index:02d}-mask.png") as mask:
+            labels[np.asarray(mask) > 0] = i
+    palette = np.array(
+        [list(bytes.fromhex(layer.hex[1:])) for layer in layers], dtype=np.uint8
+    )
+    return write_channels(folder, generation_id, plan, labels, palette)
+
+
+def write_channels(folder: Path, generation_id: str, plan: Generate, labels, palette):
+    if len(plan.colours) > len(palette):
+        raise ValueError(
+            "This tile has fewer dye channels. Unlock the extra colours or choose another reference."
+        )
+    for i, colour in enumerate(plan.colours):
+        if colour:
+            palette[i] = list(bytes.fromhex(colour[1:]))
+    if len(np.unique(palette, axis=0)) != len(palette):
+        raise ValueError(
+            "Two baths have the same colour. Choose distinct colours for each bath."
+        )
     labels[-1, :] = labels[0, :]
     labels[:, -1] = labels[:, 0]
     rendered = palette[labels]
-    # The lightest quantized channel is the proposed cloth reserve for wax studies.
+    # The final channel keeps its reserve geometry when its cloth colour changes.
     wax = labels == len(palette) - 1
     Image.fromarray(rendered).save(
         folder / "repeat.png", dpi=(SIZE * 25.4 / plan.motif_scale_mm,) * 2

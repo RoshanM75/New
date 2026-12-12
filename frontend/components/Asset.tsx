@@ -49,13 +49,22 @@ export function AssetLink({
   href = "",
   download,
   children,
+  onExport,
   ...props
-}: AnchorHTMLAttributes<HTMLAnchorElement>) {
+}: AnchorHTMLAttributes<HTMLAnchorElement> & { onExport?: () => void }) {
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
   if (!pagesEdition || !href.startsWith("/api/"))
     return (
-      <a {...props} href={href} download={download}>
+      <a
+        {...props}
+        href={href}
+        download={download}
+        onClick={(e) => {
+          props.onClick?.(e);
+          if (!e.defaultPrevented) onExport?.();
+        }}
+      >
         {children}
       </a>
     );
@@ -88,6 +97,7 @@ export function AssetLink({
                     : href.split("/").pop() || "artwork");
             document.body.append(a);
             a.click();
+            onExport?.();
             a.remove();
             setTimeout(() => URL.revokeObjectURL(url), 60000);
           } catch (e) {

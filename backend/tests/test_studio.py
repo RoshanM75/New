@@ -135,6 +135,41 @@ class StudioAPI(unittest.TestCase):
             self.assertTrue(np.array_equal(composite, tile))
         self.assertEqual(self.http.get(self.proof["repeat_url"]).status_code, 200)
 
+    def test_composition_and_recolour_preserve_seams_masks_and_exports(self):
+        def post(**edits):
+            return self.http.post("/api/generations", json={**self.plan, **edits})
+
+        for layout in ("mirror", "half_drop"):
+            resp = post(layout=layout, rotation=90, density=2, colours=["#AB1200"])
+            self.assertEqual(resp.status_code, 200, resp.text[:180])
+            run = resp.json()
+            tile = pixels(self.http.get(run["repeat_url"]).content, "RGB")
+            self.assertTrue(np.array_equal(tile[0], tile[-1]))
+            self.assertTrue(np.array_equal(tile[:, 0], tile[:, -1]))
+            self.assertEqual(run["layers"][0]["hex"], "#AB1200")
+            self.assertNotEqual(run["id"], self.proof["id"])
+
+        edits = {"recolour_of": self.proof["id"], "colours": ["#123ABC"]}
+        response = post(**edits)
+        self.assertEqual(response.status_code, 200, response.text[:180])
+        run = response.json()
+        self.assertEqual(post(**edits, density=2).status_code, 422)
+        with zipfile.ZipFile(io.BytesIO(self.http.get(run["bundle_url"]).content)) as z:
+            self.assertEqual(json.loads(z.read("manufacturing.json")), run)
+            tile = pixels(z.read("repeat.png"), "RGB")
+            for i, layer in enumerate(self.proof["layers"]):
+                mask = pixels(self.http.get(layer["mask_url"]).content, "L")
+                name = f"bath-{i + 1:02d}"
+                self.assertTrue(
+                    np.array_equal(pixels(z.read(name + "-mask.png"), "L"), mask)
+                )
+                colour = layer["hex"] if i else "#123ABC"
+                self.assertIn(colour.encode(), z.read(name + ".svg"))
+                self.assertTrue(
+                    np.all(tile[mask > 0] == list(bytes.fromhex(colour[1:])))
+                )
+        self.assertEqual(run["verifiable_rewards"]["seamless_continuity_score"], 1.0)
+
     def test_validation_and_duplicate_inputs(self):
         for changes in [
             {"swatch_ids": []},
@@ -145,6 +180,12 @@ class StudioAPI(unittest.TestCase):
             {"motif_scale_mm": 19},
             {"max_dye_baths": "3"},
             {"seed": -1},
+            {"rotation": 45},
+            {"density": 4},
+            {"layout": "arbitrary"},
+            {"colours": ["#123456"] * 5},
+            {"colours": ["#000000", "#000000"]},
+            {"colours": ["#invalid"]},
             {"unrecognized": 1},
         ]:
             self.assertEqual(

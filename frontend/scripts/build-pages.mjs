@@ -153,6 +153,7 @@ try {
   for (const [route, title] of [
     ["", "The motif archive"],
     ["studio", "Textile studio"],
+    ["dashboard", "My atelier"],
     ["licensing", "Artist collections"],
     ["licensing/review", "Buyer approval sheet"],
   ]) {

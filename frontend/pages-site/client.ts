@@ -46,7 +46,12 @@ function isReference(p: Plan) {
     p.method === d.method &&
     p.max_dye_baths === d.max_dye_baths &&
     p.motif_scale_mm === d.motif_scale_mm &&
-    p.seed === d.seed
+    p.seed === d.seed &&
+    !p.rotation &&
+    (p.density ?? 1) === (d.density ?? 1) &&
+    (p.layout ?? "straight") === "straight" &&
+    !p.colours?.length &&
+    !p.recolour_of
   );
 }
 async function proofResource(name: string) {
@@ -152,7 +157,12 @@ export async function localRequest(path: string, options: RequestInit = {}) {
     )
       return json({ works: [], commission_bps: 1500 });
     if (path === "/api/generations" && !localStorage.getItem(prefix + ":runs"))
-      return json([await (await proofResource("manufacturing.json")).json()]);
+      return json([
+        {
+          ...(await (await proofResource("manufacturing.json")).json()),
+          reference: true,
+        },
+      ]);
   }
   const response = await run(
     path,
@@ -170,7 +180,10 @@ export async function localRequest(path: string, options: RequestInit = {}) {
   if (response.ok && method === "GET" && path === "/api/generations") {
     const history = await response.json();
     if (!history.some((row: { id: string }) => row.id === release.id))
-      history.push(await (await proofResource("manufacturing.json")).json());
+      history.push({
+        ...(await (await proofResource("manufacturing.json")).json()),
+        reference: true,
+      });
     return json(history);
   }
   return response;

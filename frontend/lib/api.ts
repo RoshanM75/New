@@ -42,6 +42,11 @@ export type Plan = {
   max_dye_baths: number;
   motif_scale_mm: number;
   seed: number;
+  rotation?: 0 | 90 | 180 | 270;
+  density?: number;
+  layout?: "straight" | "mirror" | "half_drop";
+  colours?: (string | null)[];
+  recolour_of?: string | null;
 };
 export type Layer = {
   index: number;
@@ -127,7 +132,7 @@ export type HistoryItem = Pick<
   | "source_names"
   | "decision"
   | "repeat_url"
->;
+> & { reference?: boolean };
 export const methodNames: Record<Method, string> = {
   batik_cap: "Batik Cap",
   batik_tulis: "Batik Tulis",
@@ -139,6 +144,7 @@ export const initialPlan: Plan = {
   max_dye_baths: 4,
   motif_scale_mm: 80,
   seed: 17,
+  density: 2,
 };
 export async function api<T>(path: string, options?: RequestInit): Promise<T> {
   const res = pagesEdition

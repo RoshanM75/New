@@ -1,6 +1,7 @@
 """Public, versioned studio contracts. Units in field names are intentional."""
 
 from typing import Annotated, Literal
+
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 
 Method = Literal["batik_tulis", "batik_cap", "mill_digital"]
@@ -77,6 +78,20 @@ class Generate(Contract):
     max_dye_baths: int = Field(ge=2, le=6, default=4)
     motif_scale_mm: int = Field(ge=20, le=150, default=80)
     seed: int = Field(ge=0, le=2_147_483_647, default=17)
+
+    rotation: Literal[0, 90, 180, 270] = 0
+    density: int = Field(ge=1, le=3, default=1)
+    layout: Literal["straight", "mirror", "half_drop"] = "straight"
+    colours: list[Hex | None] = Field(default_factory=list, max_length=6)
+    recolour_of: Identifier | None = None
+
+    @model_validator(mode="after")
+    def channel_count(self):
+        if len(self.colours) > self.max_dye_baths:
+            raise ValueError("Select a dye bath for each colour in the palette.")
+        if self.recolour_of and not self.colours:
+            raise ValueError("A colourway requires a palette.")
+        return self
 
     @field_validator("swatch_ids")
     @classmethod

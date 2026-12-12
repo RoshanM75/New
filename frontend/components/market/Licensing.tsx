@@ -5,12 +5,11 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
   Check,
-  FolderOpen,
   Plus,
   Search,
   UserRound,
 } from "lucide-react";
-import Header from "../Header";
+import Header, { Mark } from "../Header";
 import { errorText } from "@/lib/api";
 import { market, money, type Desk, type Member, type Work } from "@/lib/market";
 import { AccountDialog, TaskForm } from "./Forms";
@@ -111,13 +110,12 @@ export default function Licensing() {
                 Artist <em>collections</em>
               </h1>
               <p>
-                Choose an artist’s batik, compare colourways for a client, and
-                license the approved artwork for a production run.
+                Meet the artists through their work. Study their original repeats, compare colourways and agree on credit and usage before production.
               </p>
             </div>
             <figure className="market-hero-plate">
               <AssetImage
-                src="/specimens/kawung-beton.png"
+                src="/plate-kawung.webp"
                 alt="Indigo and ochre Kawung archive study"
               />
               <figcaption>
@@ -250,8 +248,8 @@ export default function Licensing() {
                 })}
               </div>
             ) : (
-              <div className="market-empty">
-                <FolderOpen size={24} />
+              <div className="market-empty woven artist-empty">
+                <Mark size={40} />
                 <h3>
                   {query ? "No matching artwork" : "No published artwork yet"}
                 </h3>

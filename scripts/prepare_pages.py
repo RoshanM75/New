@@ -4,18 +4,19 @@ import hashlib
 import importlib.metadata
 import json
 import os
-from pathlib import Path
 import sys
 import tempfile
 import zipfile
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
+from pages_runtime import prepare as prepare_runtime
+
 from backend import database
 from backend.classifier import calibrated_model
 from backend.main import build
 from backend.schemas import Generate
-from pages_runtime import prepare as prepare_runtime
 
 
 def emit():
@@ -23,15 +24,15 @@ def emit():
     prepare_runtime()
     database.initialize()
     rows, scaler, model, temp, report = calibrated_model()
-    fitted = dict(
-        classes=[s.id for s in rows],
-        mean=scaler.mean_.tolist(),
-        scale=scaler.scale_.tolist(),
-        coef=model.coef_.tolist(),
-        intercept=model.intercept_.tolist(),
-        temperature=temp,
-        report=report.model_dump(),
-    )
+    fitted = {
+        "classes": [s.id for s in rows],
+        "mean": scaler.mean_.tolist(),
+        "scale": scaler.scale_.tolist(),
+        "coef": model.coef_.tolist(),
+        "intercept": model.intercept_.tolist(),
+        "temperature": temp,
+        "report": report.model_dump(),
+    }
     files = {"model.json": json.dumps(fitted).encode()}
     backend = ROOT / "backend"
     for p in [
@@ -60,13 +61,15 @@ def emit():
                 entry = zipfile.ZipInfo(key, (2026, 1, 1, 0, 0, 0))
                 archive.writestr(entry, body, compress_type=zipfile.ZIP_DEFLATED)
 
-    pack("engine.zip", files)
-    proof = build(Generate(swatch_ids=["kawung-beton"]))
+    proof = build(Generate(swatch_ids=["kawung-beton"], density=2))
     folder = database.data_dir() / "generations" / proof.id
     pack(
         "reference.zip",
         {p.name: p.read_bytes() for p in folder.iterdir() if p.name != "bundle.zip"},
     )
+    for item in [folder / "manufacturing.json", *folder.glob("bath-*-mask.png")]:
+        files["reference/" + item.name] = item.read_bytes()
+    pack("engine.zip", files)
     meta = {
         "id": proof.id,
         "constraints": proof.constraints.model_dump(),

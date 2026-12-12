@@ -288,7 +288,9 @@ export default function Garment({ kind, texture, scaleMm, heightRatio = 1 }: Gar
         >
           <stop stopColor="#17130f" stopOpacity=".29" />
           <stop offset=".13" stopColor="#221c16" stopOpacity=".09" />
-          <stop offset=".3" stopColor="#fff6db" stopOpacity=".12" />
+          <stop offset=".21" stopColor="#fff6db" stopOpacity=".16" />
+          <stop offset=".29" stopColor="#221b12" stopOpacity=".1" />
+          <stop offset=".36" stopColor="#fff6db" stopOpacity=".14" />
           <stop offset=".5" stopColor="#fff6df" stopOpacity=".035" />
           <stop offset=".67" stopColor="#1b1612" stopOpacity=".08" />
           <stop offset=".81" stopColor="#fff6dd" stopOpacity=".13" />
@@ -348,7 +350,10 @@ export default function Garment({ kind, texture, scaleMm, heightRatio = 1 }: Gar
         <g clipPath={ref("front-clip")}>
           <path d={draft.body} fill={ref("drape")} />
           {draft.folds.map((fold) => (
-            <path key={fold} d={fold} fill="#251b15" opacity=".13" />
+            <g key={fold}>
+              <path d={fold} transform="translate(-3 0)" fill="#fff5d7" opacity=".12" />
+              <path d={fold} fill="#251b15" opacity=".2" />
+            </g>
           ))}
         </g>
         <path
