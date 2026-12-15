@@ -1,27 +1,31 @@
 "use client";
-import { pagesEdition } from "@/lib/site";
+import Link from "next/link";
+import { DeskTools } from "./DeskTools";
+import { displayPhoto, marketPath, type Catalogue } from "@/lib/market";
+import { pagesEdition, sharedMarket } from "@/lib/site";
 import { AssetImage } from "@/components/Asset";
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ArrowUpRight,
-  Check,
-  Plus,
-  Search,
-  UserRound,
-} from "lucide-react";
+import { ArrowUpRight, Check, Plus, Search, UserRound } from "lucide-react";
 import Header, { Mark } from "../Header";
 import { errorText } from "@/lib/api";
-import { market, money, type Desk, type Member, type Work } from "@/lib/market";
+import {
+  market,
+  money,
+  type Desk,
+  type Member,
+  type Work,
+  type Listing,
+} from "@/lib/market";
 import { AccountDialog, TaskForm } from "./Forms";
 import { ArtworkEditor, WorkRecord } from "./Portfolio";
 import { BriefDialog, Earnings, OrderRecord } from "./BuyerDesk";
 
 const blank: Desk = { works: [], sheets: [], earnings: [] };
 
-export default function Licensing() {
+export default function Licensing({ initial }: { initial?: Catalogue } = {}) {
   const [member, setMember] = useState<Member | null>(null),
     [desk, setDesk] = useState<Desk>(blank);
-  const [works, setWorks] = useState<Work[]>([]),
+  const [works, setWorks] = useState<Listing[]>(initial?.works ?? []),
     [commission, setCommission] = useState(0);
   const [tab, setTab] = useState<"catalogue" | "desk">("catalogue"),
     [query, setQuery] = useState("");
@@ -30,13 +34,13 @@ export default function Licensing() {
   const [editor, setEditor] = useState<Work | "new" | null>(null),
     [brief, setBrief] = useState(false);
   const [error, setError] = useState(""),
-    [loading, setLoading] = useState(true);
+    [loading, setLoading] = useState(!initial);
   const seq = useRef(0);
   const refresh = useCallback(async () => {
     const request = ++seq.current;
     try {
       const [catalogue, session] = await Promise.all([
-        market<{ works: Work[]; commission_bps: number }>("/catalogue"),
+        market<Catalogue>("/catalogue"),
         market<{ member: Member | null }>("/session"),
       ]);
       const next = session.member ? await market<Desk>("/desk") : blank;
@@ -56,6 +60,7 @@ export default function Licensing() {
     }
   }, []);
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).has("desk")) setTab("desk");
     void refresh();
     return () => {
       seq.current++;
@@ -70,7 +75,7 @@ export default function Licensing() {
       .toLowerCase()
       .includes(query.toLowerCase().trim()),
   );
-  const selectWork = (work: Work) =>
+  const selectWork = (work: Listing) =>
     select((ids) =>
       ids.includes(work.id)
         ? ids.filter((id) => id !== work.id)
@@ -99,7 +104,17 @@ export default function Licensing() {
         }
       />
       <main className="market-shell">
-        {pagesEdition && <p className="pages-local-note">This licensing pilot saves accounts, artwork and example settlements in this browser. Export a buyer sheet for someone on another device.</p>}
+        {pagesEdition && (
+          <p className="pages-local-note">
+            <strong>GitHub Pages preview</strong> · Practice accounts, artwork
+            and example orders stay in this browser. Use test details only.{" "}
+            {sharedMarket && (
+              <a className="credit-link" href={sharedMarket + "/licensing"}>
+                Open shared licensing
+              </a>
+            )}
+          </p>
+        )}
         {tab === "catalogue" ? (
           <section className="market-hero">
             <div>
@@ -110,17 +125,23 @@ export default function Licensing() {
                 Artist <em>collections</em>
               </h1>
               <p>
-                Meet the artists through their work. Study their original repeats, compare colourways and agree on credit and usage before production.
+                Meet the artists through their work. Study their original
+                repeats, compare colourways and agree on credit and usage before
+                production.
               </p>
             </div>
             <figure className="market-hero-plate">
               <AssetImage
-                src="/plate-kawung.webp"
-                alt="Indigo and ochre Kawung archive study"
+                src={
+                  works.length ? displayPhoto(works[0]) : "/plate-kawung.webp"
+                }
+                alt={works[0]?.title ?? "Indigo and ochre Kawung archive study"}
               />
               <figcaption>
-                <span>Archive study</span>
-                <b>BF.002 / Kawung Beton</b>
+                <span>
+                  {works.length ? "Licensable original" : "Archive study"}
+                </span>
+                <b>{works[0]?.title ?? "BF.002 / Kawung Beton"}</b>
               </figcaption>
             </figure>
           </section>
@@ -197,17 +218,43 @@ export default function Licensing() {
                       selected.some((x) => !x.terms.remix));
                   return (
                     <article className="market-card" key={w.id}>
-                      <AssetImage
-                        className="market-swatch"
-                        src={w.image}
-                        alt={w.title}
-                      />
+                      <Link
+                        className="listing-cover"
+                        href={marketPath("designs", w.id)}
+                      >
+                        <AssetImage
+                          className="market-swatch"
+                          src={displayPhoto(w)}
+                          alt={w.title}
+                        />
+                        <span>Licensable original</span>
+                      </Link>
                       <div>
                         <span className="eyebrow">{w.region}</span>
-                        <h3>{w.title}</h3>
+                        <h3>
+                          <Link href={marketPath("designs", w.id)}>
+                            {w.title}
+                          </Link>
+                        </h3>
                         <p>
-                          {w.shares.map((s) => s.name).join(" & ")} ·{" "}
-                          {w.collection}
+                          {w.shares.map((s, i) => (
+                            <span key={s.artist}>
+                              {i > 0 && " & "}
+                              <Link
+                                className="credit-link"
+                                href={marketPath("artists", s.artist)}
+                              >
+                                {s.name}
+                              </Link>
+                            </span>
+                          ))}{" "}
+                          ·{" "}
+                          <Link
+                            className="credit-link"
+                            href={marketPath("collections", w.collection_id)}
+                          >
+                            {w.collection}
+                          </Link>
                         </p>
                         <small>
                           {w.terms.exclusive
@@ -225,7 +272,7 @@ export default function Licensing() {
                             .join(" · ")}
                         </small>
                         <div className="market-keyline">
-                          <b>{money(w.terms.fee_minor)}</b>
+                          <b>From {money(w.terms.fee_minor)}</b>
                           {(!member || member.role === "buyer") && (
                             <button
                               className="button outline"
@@ -242,6 +289,12 @@ export default function Licensing() {
                             </button>
                           )}
                         </div>
+                        <Link
+                          className="button dark listing-link"
+                          href={marketPath("designs", w.id)}
+                        >
+                          View design &amp; quote <ArrowUpRight size={15} />
+                        </Link>
                       </div>
                     </article>
                   );
@@ -258,6 +311,12 @@ export default function Licensing() {
                     ? "Try another artist, region or title."
                     : "Artists can upload private drafts and submit their work for rights review. Approved designs appear here."}
                 </p>
+                {!query && (
+                  <Link className="textlink" href="/studio?tour=1">
+                    Try an archive study in the studio{" "}
+                    <ArrowUpRight size={14} />
+                  </Link>
+                )}
                 {!query && (!member || member.role === "artist") && (
                   <button
                     className="textlink"
@@ -304,6 +363,7 @@ export default function Licensing() {
           </section>
         ) : (
           <>
+            <DeskTools member={member} desk={desk} key={member.handle} />
             {(member.role === "artist" || member.role === "operator") && (
               <section className="market-section">
                 <div className="market-section-head">

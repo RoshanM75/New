@@ -7,6 +7,7 @@ export async function exportPresentation(
   run: Run,
   title: string,
   kind: string,
+  watermarked = false,
 ) {
   const drawing = svg.cloneNode(true) as SVGSVGElement;
   const href = drawing.querySelector("image")?.getAttribute("href");
@@ -47,6 +48,22 @@ export async function exportPresentation(
     c.shadowBlur = 40;
     c.drawImage(image, 90, 120, 1260, 1446);
     c.restore();
+    if (watermarked) {
+      c.save();
+      c.translate(720, 840);
+      c.rotate(-Math.PI / 7);
+      c.textAlign = "center";
+      c.font = "500 39px 'IBM Plex Mono', monospace";
+      c.fillStyle = "rgba(255,252,241,.75)";
+      c.strokeStyle = "rgba(32,21,14,.3)";
+      c.lineWidth = 3;
+      for (const y of [-310, 0, 310]) {
+        const stamp = "BATIKFOUNDATION  /  PREVIEW";
+        c.strokeText(stamp, 0, y);
+        c.fillText(stamp, 0, y);
+      }
+      c.restore();
+    }
     c.fillStyle = "#8c4a27";
     c.font = "500 24px 'IBM Plex Mono', monospace";
     c.fillText("BATIKFOUNDATION    /    GARMENT SIMULATION", 80, 85);
@@ -69,7 +86,9 @@ export async function exportPresentation(
     c.font = "21px 'IBM Plex Mono',monospace";
     c.fillStyle = "#645f55";
     c.fillText(
-      run.id + "    ·    " + run.source_names.join(" × "),
+      watermarked
+        ? "ARCHIVE STUDY   /   FOR VISUAL REVIEW ONLY"
+        : run.id + "    ·    " + run.source_names.join(" × "),
       80,
       1742,
       1280,
@@ -82,7 +101,8 @@ export async function exportPresentation(
     );
     const link = document.createElement("a");
     link.href = URL.createObjectURL(png);
-    link.download = run.id + "-" + kind + "-simulation.png";
+    link.download =
+      run.id + "-" + kind + (watermarked ? "-preview.png" : "-simulation.png");
     document.body.append(link);
     link.click();
     link.remove();

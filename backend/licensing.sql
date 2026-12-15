@@ -53,3 +53,31 @@ CREATE TABLE IF NOT EXISTS fabric_samples (
 CREATE INDEX IF NOT EXISTS sheets_buyer ON buyer_sheets(buyer);
 CREATE INDEX IF NOT EXISTS shares_by_artist ON artwork_shares(artist);
 CREATE INDEX IF NOT EXISTS earnings_by_artist ON earnings(artist);
+
+-- Only opt-in, public photographs live here. The print masters stay private.
+CREATE TABLE IF NOT EXISTS listing_photos (
+    work TEXT NOT NULL REFERENCES artworks, kind TEXT NOT NULL, photo BLOB NOT NULL,
+    caption TEXT NOT NULL, approved_by TEXT NOT NULL REFERENCES members,
+    added_at TEXT NOT NULL, PRIMARY KEY (work,kind)
+);
+CREATE TABLE IF NOT EXISTS artist_profiles (
+    handle TEXT PRIMARY KEY REFERENCES members, biography TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS design_views (
+    id TEXT PRIMARY KEY, work TEXT NOT NULL REFERENCES artworks, viewed_at TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS views_work ON design_views(work);
+CREATE TABLE IF NOT EXISTS quote_requests (
+    id TEXT PRIMARY KEY, work TEXT NOT NULL REFERENCES artworks, buyer TEXT REFERENCES members,
+    guest_hash TEXT NOT NULL UNIQUE, contact TEXT NOT NULL, email TEXT NOT NULL,
+    brief TEXT NOT NULL, requested_at TEXT NOT NULL, view_id TEXT REFERENCES design_views,
+    declined TEXT, sheet TEXT UNIQUE REFERENCES buyer_sheets
+);
+CREATE INDEX IF NOT EXISTS requests_work ON quote_requests(work);
+CREATE INDEX IF NOT EXISTS requests_buyer ON quote_requests(buyer);
+CREATE TABLE IF NOT EXISTS published_stories (
+    id TEXT PRIMARY KEY, sample TEXT UNIQUE NOT NULL REFERENCES fabric_samples,
+    work TEXT NOT NULL REFERENCES artworks, title TEXT NOT NULL, concept TEXT NOT NULL,
+    making TEXT NOT NULL, result TEXT NOT NULL, permission_ref TEXT NOT NULL,
+    editor TEXT NOT NULL REFERENCES members, published_at TEXT NOT NULL
+);

@@ -58,7 +58,9 @@ export function TaskForm({
 export function AccountDialog({
   close,
   done,
+  buyerDefault = false,
 }: {
+  buyerDefault?: boolean;
   close: () => void;
   done: (member: Member) => void;
 }) {
@@ -85,15 +87,20 @@ export function AccountDialog({
               handle: field(data, "handle"),
               password: String(data.get("password")),
             };
-            const localOperator = register && pagesEdition && field(data, "role") === "operator";
+            const localOperator =
+              register && pagesEdition && field(data, "role") === "operator";
             done(
               await market<Member>(
-                localOperator ? "/local-operator" : register ? "/register" : "/login",
+                localOperator
+                  ? "/local-operator"
+                  : register
+                    ? "/register"
+                    : "/login",
                 register
                   ? {
                       ...body,
                       name: field(data, "name"),
-                      ...(localOperator ? {} : {role: field(data, "role")}),
+                      ...(localOperator ? {} : { role: field(data, "role") }),
                     }
                   : body,
               ),
@@ -108,11 +115,16 @@ export function AccountDialog({
               </label>
               <label>
                 Account type
-                <select name="role">
+                <select
+                  name="role"
+                  defaultValue={buyerDefault ? "buyer" : "artist"}
+                >
                   <option value="artist">Artist or cooperative</option>
                   <option value="buyer">Buyer or uniform supplier</option>
                   <option value="workshop">Production workshop</option>
-                  {pagesEdition && <option value="operator">Operator for this browser</option>}
+                  {pagesEdition && (
+                    <option value="operator">Operator for this browser</option>
+                  )}
                 </select>
               </label>
             </>

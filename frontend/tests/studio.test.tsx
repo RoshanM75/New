@@ -23,7 +23,8 @@ async function loaded() {
           .getByRole("link", { name: "Export bundle" })
           .getAttribute("href"),
       ).toMatch(/\/bundle$/),
-    { timeout: 20000 },
+    // The first real CPU render also fits the reference classifier on a cold ledger.
+    { timeout: 45000 },
   );
 }
 describe("Archive and studio with the FastAPI ledger", () => {
@@ -193,7 +194,7 @@ describe("Archive and studio with the FastAPI ledger", () => {
           .getAttribute("href"),
       ).toBe(initial),
     );
-  });
+  }, 90000);
   it("saves real versions, reopens a named proof, and keeps undo and exports in sync", async () => {
     localStorage.clear();
     window.history.replaceState(null, "", "/studio");

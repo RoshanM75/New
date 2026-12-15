@@ -61,6 +61,7 @@ jobs:
       - name: Build and verify the static release
         if: steps.release.outputs.ready != 'true'
         env:
+          NEXT_PUBLIC_BATIK_MARKET_URL: ${{ vars.BATIK_MARKET_URL }}
           LOKY_MAX_CPU_COUNT: '2'
           OPENBLAS_NUM_THREADS: '1'
         run: |

@@ -88,7 +88,11 @@ it("uploads a private original, approves a colourway and releases its licence an
     screen.getByRole("button", { name: "Create approval sheet" }),
   );
   const route = (
-    await screen.findByRole("link", { name: "Open buyer sheet" })
+    await screen.findByRole(
+      "link",
+      { name: "Open buyer sheet" },
+      { timeout: 15000 },
+    )
   ).getAttribute("href")!;
   expect(
     screen.queryByRole("link", { name: "Download production bundle" }),

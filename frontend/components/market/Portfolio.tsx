@@ -1,5 +1,6 @@
 "use client";
 import { AssetImage } from "@/components/Asset";
+import { PhotoEditor } from "./DeskTools";
 import { useState } from "react";
 import { Plus, X } from "lucide-react";
 import { field, market, money, type Member, type Work } from "@/lib/market";
@@ -314,6 +315,7 @@ export function WorkRecord({
           </p>
         </div>
       </div>
+      <PhotoEditor work={work} owner={own} refresh={refresh} />
       <details>
         <summary>Permissions and contributors</summary>
         <p>

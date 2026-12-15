@@ -7,6 +7,29 @@ import { AssetImage, useAsset } from "./Asset";
 import Dialog from "./Dialog";
 import { StorageNotice } from "./Collections";
 
+export function paintColours(
+  context: CanvasRenderingContext2D,
+  run: Run,
+  colours: string[],
+) {
+  const size = run.tile_size_px;
+  const pixels = context.getImageData(0, 0, size, size),
+    p = pixels.data;
+  const map = new Map(
+    run.layers.map((l, i) => [
+      parseInt(l.hex.slice(1), 16),
+      parseInt(colours[i].slice(1), 16),
+    ]),
+  );
+  for (let i = 0; i < p.length; i += 4) {
+    const v = map.get((p[i] << 16) | (p[i + 1] << 8) | p[i + 2]);
+    if (v === undefined) throw Error();
+    p[i] = v >> 16;
+    p[i + 1] = (v >> 8) & 255;
+    p[i + 2] = v & 255;
+  }
+  context.putImageData(pixels, 0, 0);
+}
 function Compare({ run, colours }: { run: Run; colours: string[] }) {
   const ref = useRef<HTMLCanvasElement>(null);
   const texture = useAsset(run.repeat_url);
@@ -24,23 +47,7 @@ function Compare({ run, colours }: { run: Run; colours: string[] }) {
         });
         if (!active || !context) return;
         context.drawImage(image, 0, 0);
-        const size = run.tile_size_px;
-        const pixels = context.getImageData(0, 0, size, size),
-          p = pixels.data;
-        const map = new Map(
-          run.layers.map((l, i) => [
-            parseInt(l.hex.slice(1), 16),
-            parseInt(colours[i].slice(1), 16),
-          ]),
-        );
-        for (let i = 0; i < p.length; i += 4) {
-          const v = map.get((p[i] << 16) | (p[i + 1] << 8) | p[i + 2]);
-          if (v === undefined) throw Error();
-          p[i] = v >> 16;
-          p[i + 1] = (v >> 8) & 255;
-          p[i + 2] = v & 255;
-        }
-        context.putImageData(pixels, 0, 0);
+        paintColours(context, run, colours);
       })
       .catch(() => {
         if (active) fail(true);

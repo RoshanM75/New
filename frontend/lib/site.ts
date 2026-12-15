@@ -18,8 +18,28 @@ export function publicAsset(path: string) {
   return new URL(path.slice(1), siteRoot).href;
 }
 
+export const sharedMarket = pagesEdition
+  ? (process.env.NEXT_PUBLIC_BATIK_MARKET_URL || "").replace(/\/$/, "")
+  : "";
+
 export function pageHref(path: string) {
   if (!pagesEdition || !path.startsWith("/")) return path;
+  // Private practice orders and proof codes must stay inside the Pages preview.
+  if (
+    sharedMarket &&
+    path === "/licensing" &&
+    !window.location.pathname.startsWith(
+      new URL("licensing/", siteRoot).pathname,
+    )
+  )
+    return sharedMarket + path;
+  const item = path.match(
+    /^\/licensing\/(designs|collections|artists|stories|orders)\/([a-z0-9_-]+)(#.*)?$/,
+  );
+  if (item)
+    return publicAsset(
+      "/licensing/?kind=" + item[1] + "&id=" + item[2] + (item[3] || ""),
+    );
   const review = path.match(/^\/licensing\/review\/([^/?#]+)$/);
   if (review)
     return publicAsset(
