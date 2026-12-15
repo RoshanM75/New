@@ -17,6 +17,19 @@ import postcss from "postcss";
 import tailwind from "tailwindcss";
 import autoprefixer from "autoprefixer";
 
+const marketUrl = process.env.NEXT_PUBLIC_BATIK_MARKET_URL || "";
+if (marketUrl) {
+  const url = new URL(marketUrl);
+  if (
+    url.protocol !== "https:" ||
+    url.origin !== marketUrl.replace(/\/$/, "")
+  ) {
+    throw new Error(
+      "Use the HTTPS origin of the shared deployment, without a path.",
+    );
+  }
+}
+
 const front = fileURLToPath(new URL("../", import.meta.url));
 const root = dirname(front.replace(/\/$/, ""));
 const stage = await mkdtemp(join(front, ".pages-build-"));
@@ -89,6 +102,7 @@ try {
     define: {
       "process.env.NODE_ENV": '"production"',
       "process.env.NEXT_PUBLIC_BATIK_PAGES": '"1"',
+      "process.env.NEXT_PUBLIC_BATIK_MARKET_URL": JSON.stringify(marketUrl),
       __BATIK_RELEASE__: JSON.stringify(release),
     },
     assetNames: "fonts/[name]-[hash]",

@@ -20,7 +20,13 @@ from pydantic import ValidationError
 from starlette.concurrency import run_in_threadpool
 
 from . import database as db
-from . import market_accounts, market_orders, market_portfolio
+from . import (
+    market_accounts,
+    market_orders,
+    market_portfolio,
+    market_quotes,
+    market_showcase,
+)
 from .adapters import RendererError, configured_adapter
 from .classifier import classify
 from .schemas import (
@@ -54,6 +60,8 @@ for market_router in (
     market_accounts.router,
     market_portfolio.router,
     market_orders.router,
+    market_showcase.router,
+    market_quotes.router,
 ):
     app.include_router(market_router)
 

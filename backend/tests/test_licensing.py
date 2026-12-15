@@ -133,6 +133,169 @@ class Licensing(unittest.TestCase):
         )
         return self.buyer.post("sheets", json={**data, **changes})
 
+    def test_guest_order_to_shared_licence_and_opt_in_story(self):
+        raw = artwork()
+        key = self.upload([("Orchard.png", raw)]).json()[0]["id"]
+        view = "a" * 64
+        visit = f"works/{key}/view"
+        photo = f"works/{key}/photos/cloth"
+        quote = {
+            "work": key,
+            "secret": "5" * 64,
+            "view_id": view,
+            "contact": "Buyer",
+            "email": "buyer@example.org",
+            "project": "Orchard",
+            "use": "Uniforms",
+            "territory": "Malaysia",
+            "units": 110,
+            "method": "mill_digital",
+            "scale_mm": 80,
+            "garment": "kemeja",
+        }
+        self.assertEqual(self.public.post("quotes", json=quote).status_code, 409)
+        self.assertEqual(
+            self.public.post(visit, json={"view_id": view}).status_code, 404
+        )
+        self.assertEqual(
+            self.artist.put(
+                "profile", json={"biography": "A short profile"}
+            ).status_code,
+            200,
+        )
+
+        def attach(who, consent):
+            return who.post(
+                photo,
+                files={"photo": ("cloth.png", raw, "image/png")},
+                data={"authorised": consent, "caption": "Detail"},
+            )
+
+        self.assertEqual(attach(self.co, True).status_code, 403)
+        self.assertEqual(attach(self.artist, False).status_code, 422)
+        self.assertEqual(attach(self.artist, True).status_code, 200)
+        self.assertEqual(self.public.get(photo).status_code, 404)
+        self.publish(key)
+        self.assertEqual(self.public.get(photo).headers["content-type"], "image/jpeg")
+        self.assertEqual(
+            self.public.get("catalogue").json()["profiles"]["maker"], "A short profile"
+        )
+        for _ in range(2):
+            self.assertEqual(
+                self.public.post(visit, json={"view_id": view}).status_code, 200
+            )
+        self.assertEqual(
+            self.public.post("quotes", json={**quote, "units": 301}).status_code, 422
+        )
+        order = self.public.post("quotes", json=quote).json()["id"]
+        self.assertEqual(self.public.post("quotes", json=quote).json()["id"], order)
+        path = "orders/" + order
+
+        def open_for(client, secret=None):
+            return client.post(path + "/open", json={"secret": secret})
+
+        self.assertEqual(open_for(self.buyer).status_code, 404)
+        self.assertEqual(open_for(self.public, "b" * 64).status_code, 404)
+        self.assertEqual(open_for(self.operator).json()["email"], quote["email"])
+        self.assertNotIn("email", open_for(self.artist).json())
+        self.assertEqual(open_for(self.workshop).status_code, 404)
+        self.assertEqual(self.artist.post(path + "/issue", json={}).status_code, 403)
+        self.assertEqual(
+            self.operator.post(
+                path + "/issue", json={"workshop": "not-registered"}
+            ).status_code,
+            422,
+        )
+        self.assertEqual(
+            self.operator.post(
+                path + "/issue", json={"workshop": "workshop"}
+            ).status_code,
+            200,
+        )
+        self.assertEqual(open_for(self.workshop).json()["state"], "draft")
+        self.assertNotIn("share_code", open_for(self.workshop).json()["sheet"])
+        self.assertNotIn("share_code", self.workshop.get("desk").json()["sheets"][0])
+        self.assertNotIn("approval_code", open_for(self.co).json())
+        code = open_for(self.public, quote["secret"]).json()["approval_code"]
+        self.assertEqual(
+            self.public.post(
+                "review/" + code + "/approve", json={"option": 0, "name": "Team"}
+            ).status_code,
+            200,
+        )
+        self.assertEqual(open_for(self.co).json()["state"], "invoiced")
+        self.assertEqual(
+            self.buyer.post(
+                path + "/claim", json={"secret": quote["secret"]}
+            ).status_code,
+            200,
+        )
+        self.assertEqual(open_for(self.public, quote["secret"]).status_code, 404)
+        self.assertEqual(open_for(self.buyer).json()["state"], "invoiced")
+        sheet = "sheets/" + order
+        self.assertEqual(self.workshop.get(sheet + "/bundle").status_code, 403)
+        self.assertEqual(self.buyer.get("funnel").status_code, 403)
+        self.assertEqual(self.operator.get("funnel").json()[0]["paid"], 0)
+        self.assertEqual(
+            self.operator.post(
+                sheet + "/settle",
+                json={
+                    "amount_minor": 10001,
+                    "reference": "bank-ref",
+                    "clearance": "release",
+                },
+            ).status_code,
+            200,
+        )
+        metric = self.operator.get("funnel").json()[0]
+        self.assertEqual(
+            [
+                metric[k]
+                for k in ["views", "requests", "paid", "quoted_views", "paid_views"]
+            ],
+            [1, 1, 1, 1, 1],
+        )
+        self.assertEqual(self.workshop.get(sheet + "/bundle").status_code, 200)
+        self.assertEqual(self.buyer.get(sheet + "/bundle").status_code, 200)
+        sample = self.workshop.post(
+            sheet + "/samples",
+            files={"photo": ("sample.png", raw, "image/png")},
+            data={"verdict": "accepted", "note": "Private note"},
+        ).json()["samples"][0]
+        story = sheet + "/samples/" + sample["id"] + "/story"
+        data = {
+            "title": "Field notes",
+            "concept": "Pattern",
+            "making": "Workshop",
+            "result": "Sample",
+            "permission_ref": "private-ref",
+            "authorised": True,
+        }
+        self.assertEqual(self.public.get("catalogue").json()["stories"], [])
+        self.assertEqual(self.artist.post(story, json=data).status_code, 403)
+        self.assertEqual(
+            self.operator.post(story, json={**data, "authorised": False}).status_code,
+            422,
+        )
+        post = self.operator.post(story, json=data)
+        self.assertEqual(post.status_code, 200, post.text)
+        page = self.public.get("catalogue")
+        self.assertEqual(page.json()["stories"][0]["id"], post.json()["id"])
+        for private in [
+            "Private note",
+            "private-ref",
+            "buyer@example.org",
+            "bank-ref",
+            code,
+        ]:
+            self.assertNotIn(private, page.text)
+        url = "stories/" + post.json()["id"] + "/photo"
+        self.assertEqual(self.public.get(url).status_code, 200)
+        self.assertEqual(self.operator.delete(story).status_code, 200)
+        self.assertEqual(self.public.get(url).status_code, 404)
+        self.artist.post(f"works/{key}/withdraw")
+        self.assertEqual(self.public.get(photo).status_code, 404)
+
     def test_paid_colourway_and_exactly_once_earnings(self):
         master = artwork()
         resp = self.upload([("Original.png", master)])

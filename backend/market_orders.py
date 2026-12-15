@@ -148,7 +148,7 @@ def can_read(row, member):
     )
 
 
-def sheet_view(conn, row, shared=False):
+def sheet_view(conn, row, shared=False, *, workshop=False):
     brief = json.loads(row["brief"])
     result = {
         "id": row["id"],
@@ -163,11 +163,11 @@ def sheet_view(conn, row, shared=False):
         "approved_at": row["approved_at"],
         "paid_at": row["paid_at"],
     }
-    if shared:
-        # A customer signing the proof sees the price and maker credits, not private allocations.
+    if shared or workshop:
+        # Contributors appear by name on team copies. Internal splits stay with the desk.
         for src in result["quote"]["sources"]:
             src["credits"] = [{"name": c["name"]} for c in src["credits"]]
-    else:
+    if not shared:
         result.update(
             buyer=row["buyer"],
             workshop=row["workshop"],
@@ -175,11 +175,13 @@ def sheet_view(conn, row, shared=False):
             samples=[
                 dict(s)
                 for s in conn.execute(
-                    "SELECT id,author,verdict,note,created_at FROM fabric_samples WHERE sheet=? ORDER BY created_at DESC",
+                    "SELECT id,author,verdict,note,created_at,(SELECT id FROM published_stories p WHERE p.sample=fabric_samples.id) AS story_id FROM fabric_samples WHERE sheet=? ORDER BY created_at DESC",
                     (row["id"],),
                 )
             ],
         )
+    if workshop:
+        result.pop("share_code", None)
     return result
 
 
@@ -223,32 +225,44 @@ def create_sheet(brief: Brief, member: Buyer):
             return existing
         rows = [get_work(conn, key) for key in brief.work_ids]
         check_available(conn, rows, brief)
-        snapshot = quote(conn, rows, options)
-        snapshot["size_px"] = size
-        key = uuid.uuid4().hex
-        conn.execute(
-            """INSERT INTO buyer_sheets(id,buyer,workshop,share_code,request_id,brief,snapshot,created_at)
-                        VALUES (?,?,?,?,?,?,?,?)""",
-            (
-                key,
-                member["handle"],
-                brief.workshop,
-                secrets.token_urlsafe(32),
-                brief.request_id,
-                brief.model_dump_json(),
-                json.dumps(snapshot),
-                now(),
-            ),
+        return store_sheet(
+            conn,
+            uuid.uuid4().hex,
+            member["handle"],
+            brief,
+            rows,
+            (image, labels, options, plates, size),
         )
-        conn.executemany(
-            "INSERT INTO sheet_sources VALUES (?,?)", [(key, r["id"]) for r in rows]
-        )
-        conn.execute("INSERT INTO sheet_art VALUES (?,?,?)", (key, image, labels))
-        conn.executemany(
-            "INSERT INTO sheet_plates VALUES (?,?,?)",
-            [(key, i, plate) for i, plate in enumerate(plates)],
-        )
-        return sheet_view(conn, sheet_row(conn, key))
+
+
+def store_sheet(conn, key, buyer, brief, rows, prepared):
+    """One transaction captures an immutable quote, its masks and the approval link."""
+    image, labels, options, plates, size = prepared
+    snapshot = quote(conn, rows, options)
+    snapshot["size_px"] = size
+    conn.execute(
+        """INSERT INTO buyer_sheets(id,buyer,workshop,share_code,request_id,brief,snapshot,created_at)
+                    VALUES (?,?,?,?,?,?,?,?)""",
+        (
+            key,
+            buyer,
+            brief.workshop,
+            secrets.token_urlsafe(32),
+            brief.request_id,
+            brief.model_dump_json(),
+            json.dumps(snapshot),
+            now(),
+        ),
+    )
+    conn.executemany(
+        "INSERT INTO sheet_sources VALUES (?,?)", [(key, r["id"]) for r in rows]
+    )
+    conn.execute("INSERT INTO sheet_art VALUES (?,?,?)", (key, image, labels))
+    conn.executemany(
+        "INSERT INTO sheet_plates VALUES (?,?,?)",
+        [(key, i, plate) for i, plate in enumerate(plates)],
+    )
+    return sheet_view(conn, sheet_row(conn, key))
 
 
 @router.get("/review/{code}")
@@ -403,7 +417,7 @@ def download(key: str, member: ProductionMember):
                 403,
                 "A settled licence and an assigned production account are required.",
             )
-        info = sheet_view(conn, row)
+        info = sheet_view(conn, row, workshop=member["role"] == "workshop")
         receipt = {
             k: info[k]
             for k in (
@@ -469,7 +483,7 @@ def sample(
                 now(),
             ),
         )
-        return sheet_view(conn, row)
+        return sheet_view(conn, row, workshop=member["role"] == "workshop")
 
 
 @router.get("/sheets/{key}/samples/{sample_id}")
@@ -540,6 +554,8 @@ def desk(member: SignedInMember):
             )
         return {
             "works": [describe_work(conn, w, True) for w in works],
-            "sheets": [sheet_view(conn, r) for r in orders],
+            "sheets": [
+                sheet_view(conn, r, workshop=role == "workshop") for r in orders
+            ],
             "earnings": earnings,
         }

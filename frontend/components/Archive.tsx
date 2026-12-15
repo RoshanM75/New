@@ -1,4 +1,7 @@
 "use client";
+import { pagesEdition } from "@/lib/site";
+import { Spotlight } from "./market/Showcase";
+import type { Catalogue } from "@/lib/market";
 import { AssetImage } from "@/components/Asset";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -13,7 +16,6 @@ import {
   SlidersHorizontal,
   X,
   ArrowUpRight,
-  ArrowDown,
   Expand,
   BookmarkPlus,
   Check,
@@ -36,7 +38,7 @@ export function Palette({ colors }: { colors: string[] }) {
   );
 }
 
-export default function Archive() {
+export default function Archive({ initial }: { initial?: Catalogue } = {}) {
   const [items, setItems] = useState(seeds),
     [region, setRegion] = useState("All countries"),
     [profileType, setProfileType] = useState(""),
@@ -117,7 +119,7 @@ export default function Archive() {
     <>
       <Header />
       <main>
-        <section className="atelier-hero">
+        <section className="atelier-hero buyer-hero">
           <AssetImage
             className="paper-edge"
             src="/atelier-botanical.webp"
@@ -131,24 +133,28 @@ export default function Archive() {
           <div className="page-width hero-inner">
             <div className="eyebrow">
               <span className="kicker-rule" />
-              Southeast Asian textile atelier
+              {pagesEdition
+                ? "GitHub Pages · Studio preview"
+                : "Batik design & licensing"}
             </div>
             <h1>
-              Where tradition
+              License original
               <br />
-              becomes <em>design.</em>
+              batik designs for
+              <br />
+              <em>your next collection.</em>
             </h1>
             <p>
-              Discover, customise and create Southeast Asian heritage textiles,
-              guided by centuries of craftsmanship.
+              Explore artist collections, compare licence terms and request a
+              proof for your production run.
             </p>
             <div className="opening-actions">
-              <Link className="button dark" href="/studio">
-                Enter the studio <ArrowUpRight size={18} />
+              <Link className="button dark" href="/licensing">
+                Browse licensable designs <ArrowUpRight size={17} />
               </Link>
-              <a className="textlink" href="#collection">
-                Explore archive <ArrowDown size={16} />
-              </a>
+              <Link className="textlink" href="/studio?tour=1">
+                Try the studio <ArrowUpRight size={15} />
+              </Link>
             </div>
           </div>
           <button
@@ -162,6 +168,7 @@ export default function Archive() {
         <div className="selvedge" aria-hidden="true" />
         <div className="archive-shell page-width">
           {store.error && <StorageNotice />}
+          <Spotlight initial={initial} />
           <section
             className="collection"
             id="collection"
@@ -277,7 +284,10 @@ export default function Archive() {
                     </div>
                     <div className="cardcopy">
                       <div className="card-top">
-                        <span className="accession">{s.accession}</span>
+                        <span className="accession">
+                          {s.accession} ·{" "}
+                          {s.kind === "study" ? "Study" : "Upload"}
+                        </span>
                         <Palette colors={s.palette} />
                       </div>
                       <h3>{s.name}</h3>

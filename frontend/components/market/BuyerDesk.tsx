@@ -4,6 +4,7 @@ import { ImportApproval } from "@/pages-site/Portable";
 import { AssetImage, AssetLink } from "@/components/Asset";
 import { useState } from "react";
 import Link from "next/link";
+import { StoryEditor } from "./DeskTools";
 import { Download, ExternalLink } from "lucide-react";
 import { methodNames } from "@/lib/api";
 import {
@@ -14,7 +15,7 @@ import {
   type Earning,
   type Member,
   type Sheet,
-  type Work,
+  type Listing,
 } from "@/lib/market";
 import Dialog from "../Dialog";
 import { TaskForm } from "./Forms";
@@ -24,7 +25,7 @@ export function BriefDialog({
   close,
   created,
 }: {
-  works: Work[];
+  works: Listing[];
   close: () => void;
   created: (sheet: Sheet) => Promise<void>;
 }) {
@@ -161,10 +162,12 @@ export function BriefDialog({
 }
 
 export function OrderRecord({
+  showProofActions = true,
   sheet,
   member,
   refresh,
 }: {
+  showProofActions?: boolean;
   sheet: Sheet;
   member: Member;
   refresh: () => Promise<void>;
@@ -197,19 +200,23 @@ export function OrderRecord({
         </p>
       )}
       <div className="market-row">
-        {sheet.state !== "cancelled" && (
-          <>
-            <Link className="textlink" href={href}>
-              Open buyer sheet <ExternalLink size={13} />
-            </Link>
-            {!pagesEdition && <button
-              className="textlink"
-              onClick={() => setLinkVisible(!linkVisible)}
-            >
-              {linkVisible ? "Hide share link" : "Share approval link"}
-            </button>}
-          </>
-        )}
+        {showProofActions &&
+          sheet.share_code &&
+          sheet.state !== "cancelled" && (
+            <>
+              <Link className="textlink" href={href}>
+                Open buyer sheet <ExternalLink size={13} />
+              </Link>
+              {!pagesEdition && (
+                <button
+                  className="textlink"
+                  onClick={() => setLinkVisible(!linkVisible)}
+                >
+                  {linkVisible ? "Hide share link" : "Share approval link"}
+                </button>
+              )}
+            </>
+          )}
         {sheet.state === "paid" && (
           <AssetLink
             className="button dark"
@@ -221,7 +228,9 @@ export function OrderRecord({
           </AssetLink>
         )}
       </div>
-      {pagesEdition && sheet.state === "draft" && <ImportApproval sheet={sheet} refresh={refresh}/>}
+      {pagesEdition && sheet.share_code && sheet.state === "draft" && (
+        <ImportApproval sheet={sheet} refresh={refresh} />
+      )}
       {linkVisible && (
         <label className="market-share">
           Anyone with this link can review the sheet and sign an open approval.
@@ -279,7 +288,9 @@ export function OrderRecord({
           <summary>Fabric samples ({sheet.samples?.length || 0})</summary>
           {sheet.samples?.map((s) => (
             <div className="market-sample" key={s.id}>
-              <AssetLink href={"/api/market/sheets/" + sheet.id + "/samples/" + s.id}>
+              <AssetLink
+                href={"/api/market/sheets/" + sheet.id + "/samples/" + s.id}
+              >
                 <AssetImage
                   alt="Physical fabric sample"
                   src={"/api/market/sheets/" + sheet.id + "/samples/" + s.id}
@@ -295,6 +306,19 @@ export function OrderRecord({
               </p>
             </div>
           ))}
+          {op &&
+            sheet.state === "paid" &&
+            sheet.brief.mode === "finished" &&
+            sheet.samples?.map((sample, i) =>
+              sample.story_id || (!i && sample.verdict === "accepted") ? (
+                <StoryEditor
+                  key={sample.id}
+                  sheetId={sheet.id}
+                  sample={sample}
+                  refresh={refresh}
+                />
+              ) : null,
+            )}
           <TaskForm
             label="Save fabric sample"
             run={async (d) => {

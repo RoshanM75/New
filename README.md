@@ -2,7 +2,7 @@
 
 [Open BatikFoundation on GitHub Pages](https://roshanm75.github.io/New/) · [My atelier](https://roshanm75.github.io/New/dashboard/) · [Textile studio](https://roshanm75.github.io/New/studio/) · [Artist collections](https://roshanm75.github.io/New/licensing/)
 
-The Pages edition opens directly in a browser. The archive and first repeat load immediately. The first custom generation or account action downloads the local WebAssembly engine from the same site. New repeats, uploaded originals and licensing records are saved in that browser's IndexedDB. Clearing site data clears the workspace.
+**GitHub Pages is a device-local preview.** Use test details only. A practice quote stays in that browser. No buyer, artist or workshop is contacted. The archive and first repeat load immediately. The first custom generation or account action downloads the local WebAssembly engine from the same site. New repeats, uploaded originals and licensing records are saved in that browser's IndexedDB. Clearing site data clears the workspace.
 
 In **Artist collections**, create an artist account, upload artwork, and submit it. Create the **Operator for this browser** account to review submissions and record example settlements. A buyer can open a proof and choose **Download shareable sheet** to send a watermarked HTML file to a client. The client can open that file on another device and return an approval receipt for the buyer to import. The public Pages pilot uses a device-local ledger. Teams handling real orders together can run the shared FastAPI service below.
 
@@ -21,10 +21,25 @@ npm run dev
 
 Open [the archive](http://localhost:3000) or [the studio](http://localhost:3000/studio). The launcher starts FastAPI on port 8000 and Next.js on port 3000. The catalogue seeds automatically on first boot. The first generation also fits the small reference classifier. Press Ctrl+C to stop both processes. The initial dependency installation needs internet access. The studio, fonts, specimen artwork, exports, and typed API then work locally.
 
-To run a production build, start the services in separate terminals from the repository root.
+## Shared production service
+
+Use the Next.js and FastAPI installation for public listings, shareable proofs and orders across devices. After installing the dependencies above, run these commands at the repository root. The example binds to localhost for private review.
 
 ```sh
-.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000
+export BATIK_DATA_DIR="$PWD/backend/data"
+export BATIK_SITE_ORIGIN=http://localhost:3000
+npm run build
+npm start
+```
+
+The launcher supervises both processes, proxies the API through Next.js and disables Uvicorn access logs because proof URLs contain access codes. Use the same API port at build and run time. Check `/api/health` for readiness. The first start adds the new tables to the existing SQLite ledger. The commercial catalogue starts empty.
+
+For a shared installation, set `BATIK_DATA_DIR` to a persistent private directory and `BATIK_SITE_ORIGIN` to the public HTTPS origin without a path. Point the HTTPS proxy at port 3000 and keep the API on the internal network. The launcher uses secure cookies for HTTPS origins. Set `BATIK_WEB_HOST` if the frontend must listen on another interface. Run one installation per ledger and back up its data before upgrading. Keep proof paths out of proxy logs, disable caching on private routes, allow uploads up to 38 MiB and apply request limits at the proxy, especially for authentication and public submissions. The experimental archive and studio history are shared on this installation. Keep commercial originals in **Artist collections** and private agreements outside the repository.
+
+Alternatively, start the services in separate terminals. Export the same variables in both. For a separate API host, set `BATIK_API_ORIGIN` at build and runtime and `BATIK_COOKIE_SECURE=1` on the API behind HTTPS.
+
+```sh
+.venv/bin/python -m uvicorn backend.main:app --host 127.0.0.1 --port 8000 --no-access-log
 ```
 
 ```sh
@@ -55,6 +70,26 @@ The default platform commission is **15%**. Set `BATIK_COMMISSION_BPS` before st
 PNG artwork retains its uploaded dimensions up to 4096 pixels per side. An SVG master remains vector in an original-print licence and is rasterised at up to 2048 pixels for print variants. Remixes use the studio's 512-pixel repeat engine. Public previews are watermarked and bounded to 240 pixels. The manufacturing record gives the raster and SVG plate resolutions for the workshop to check. The archive studies remain available for design experiments. The commercial catalogue starts empty.
 
 The private masters, signed sheets, samples and financial records live in `ledger.sqlite3` under `BATIK_DATA_DIR`. Use a persistent volume and back up the data directory. When serving the pilot over HTTPS, set `BATIK_COOKIE_SECURE=1`. Serve the frontend and `/api` on the same origin. State-changing market API calls require the `X-Batik-Action: 1` header. The browser interface supplies it automatically.
+
+## Prepare the first collection
+
+Start with 6–12 designs from two or three artists who have approved the terms. The archive contains illustrative studies. No artist originals or sample stories are bundled.
+
+- In **My desk**, artists can set their public biography and upload original designs. On each draft, open **Cloth, wax work and garment photos**. Add permission-cleared JPEG or PNG views with captions and credits. Each view accepts one file up to 3 MiB, with replacement while the design is a draft. Never use a private master as a public photograph. Check artist terms, splits, photo permissions, starting RM price and permitted uses before publication. Existing submissions without photos use the watermarked design preview.
+- Share a published design, collection, artist page or case study using **Copy link**. The shared service renders searchable titles, canonical links, Open Graph previews and a sitemap at `/sitemap.xml`. Withdrawn or exclusively reserved works leave the public catalogue.
+- Use **Try the studio** for a guided Kawung Beton colour change and a watermarked PNG garment simulation. **Advanced** carries the chosen colour into the existing studio for inspection and export. Direct project, proof, palette and archive links still open the full editor.
+
+## Process a quote
+
+1. Visitors can request a quote without creating an account. The initial price covers the design licence. Coordinate sampling, fabric and production separately. Guests must save the private order link, including its fragment. The server stores a hash of the random key. Anyone with that link can open the order and attach it to a buyer account. Attaching it disables the guest key. Signed-in buyers see their requests in **My desk**.
+2. The operator opens **Quote requests & orders**, checks the brief, assigns a registered workshop and issues a proof, or declines with a reason. The buyer and operator can send the separate **team approval link** manually. Anyone holding that link can approve the proof. Artists can see order progress without buyer contact details. Workshop accounts see assigned jobs without a signing link.
+3. After approval, send the invoice manually. Record only a cleared payment and its external reference. This reuses the existing licence, allocation and download workflow. Guests must attach the order to a buyer account for production files. The assigned workshop can download directly after settlement. Refresh the order to check progress. The application sends no automated email and collects no payments.
+4. A workshop can add a private sample. For a case study, use a paid finished design with a cloth photo that is still available. On the latest accepted sample, enter the artwork concept, workshop process and outcome. Record permission from all parties and the private release reference. The public story contains the approved copy and imagery. The operator can unpublish it. The homepage features the newest available story and its artist.
+5. The operator's **Design views and licence conversions** report counts recorded page opens, visits followed by a quote and visits with a cleared licence. Repeat visits count separately. The last column also counts requests and payments without a visit event. Direct buyer sheets are excluded.
+
+### Connect the Pages preview later
+
+By default, Pages runs in the browser. Once a shared installation is available, set the GitHub repository variable `BATIK_MARKET_URL` to its public HTTPS origin and rebuild Pages. For local static builds use `NEXT_PUBLIC_BATIK_MARKET_URL`. Catalogue entry points then lead to the shared service. Existing practice data stays on the device. No private orders, artist uploads or API keys belong in this variable or the static build.
 
 ## My atelier
 

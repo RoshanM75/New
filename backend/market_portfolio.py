@@ -119,7 +119,20 @@ def describe_work(conn, row, private=False):
     terms["restricted"] = terms["restricted"] or bool(row["flagged"])
     if not private:
         terms.pop("rights_note")
+    photos = [
+        dict(r)
+        for r in conn.execute(
+            "SELECT kind, caption FROM listing_photos WHERE work=? ORDER BY kind",
+            (row["id"],),
+        )
+    ]
+    for photo in photos:
+        photo["url"] = f"/api/market/works/{row['id']}/photos/{photo['kind']}"
     return {
+        "photos": photos,
+        "collection_id": hashlib.sha256(
+            json.dumps([row["owner"], row["collection"]]).encode()
+        ).hexdigest()[:24],
         "id": row["id"],
         "title": row["title"],
         "owner": row["owner"],
@@ -130,7 +143,9 @@ def describe_work(conn, row, private=False):
         "terms": terms,
         "status": row["status"],
         "review_note": row["review_note"] if private else "",
-        "shares": credits,
+        "shares": credits
+        if private
+        else [{"artist": c["artist"], "name": c["name"]} for c in credits],
         "agreement_id": hashlib.sha256(json.dumps(agreement).encode()).hexdigest()
         if private
         else None,
@@ -372,9 +387,26 @@ def catalogue():
         rows = conn.execute(f"""SELECT {WORK_COLUMNS}
             FROM artworks WHERE status='published' AND id NOT IN (SELECT work FROM exclusive_reservations)
             ORDER BY created_at DESC""")
+        works = [describe_work(conn, row) for row in rows]
+        available = {w["id"] for w in works}
+        artists = {c["artist"] for w in works for c in w["shares"]}
+        profiles = {
+            p["handle"]: p["biography"]
+            for p in conn.execute("SELECT * FROM artist_profiles")
+            if p["handle"] in artists
+        }
+        stories = [
+            dict(r)
+            for r in conn.execute("""
+           SELECT id,work,title,concept,making,result,published_at
+           FROM published_stories ORDER BY published_at DESC""")
+            if r["work"] in available
+        ]
         return {
             "commission_bps": commission_rate(),
-            "works": [describe_work(conn, row) for row in rows],
+            "works": works,
+            "profiles": profiles,
+            "stories": stories,
         }
 
 

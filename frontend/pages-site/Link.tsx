@@ -21,6 +21,8 @@ export default function Link({
           e.shiftKey ||
           e.altKey ||
           props.target === "_blank" ||
+          new URL(target, window.location.href).origin !==
+            window.location.origin ||
           !href.startsWith("/")
         )
           return;

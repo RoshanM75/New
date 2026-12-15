@@ -2,7 +2,9 @@ import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import Archive from "@/components/Archive";
 import Dashboard from "@/components/Dashboard";
-import Studio from "@/components/Studio";
+import StudioEntry from "@/components/StudioEntry";
+import Showcase from "@/components/market/Showcase";
+import OrderPage from "@/components/market/OrderPage";
 import Licensing from "@/components/market/Licensing";
 import ApprovalSheet from "@/components/market/ApprovalSheet";
 import { siteRoot } from "@/lib/site";
@@ -18,6 +20,7 @@ import "@/app/globals.css";
 import "@/components/market/licensing.css";
 import "@/app/atelier.css";
 import "@/app/studio.css";
+import "@/app/collection.css";
 
 function App() {
   const [location, setLocation] = useState(window.location.href);
@@ -56,8 +59,18 @@ function App() {
     } else window.scrollTo(0, 0);
   }, [location, title]);
   let view;
-  if (route === "studio") view = <Studio key={url.search} />;
-  else if (route === "licensing") view = <Licensing />;
+  const kind = url.searchParams.get("kind") || "",
+    id = url.searchParams.get("id") || "";
+  if (route === "studio") view = <StudioEntry key={url.search} />;
+  else if (
+    route === "licensing" &&
+    kind === "orders" &&
+    /^[a-f0-9]{32}$/.test(id)
+  )
+    view = <OrderPage key={url.search} id={id} />;
+  else if (route === "licensing" && kind && id)
+    view = <Showcase key={url.search} id={id} kind={kind} />;
+  else if (route === "licensing") view = <Licensing key={url.search} />;
   else if (route === "licensing/review")
     view = <ApprovalSheet code={url.searchParams.get("code") || ""} />;
   else if (route === "dashboard") view = <Dashboard key={url.search} />;
