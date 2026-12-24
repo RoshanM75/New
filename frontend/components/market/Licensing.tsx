@@ -1,4 +1,5 @@
 "use client";
+import { pageHref } from "@/lib/site";
 import Link from "next/link";
 import { DeskTools } from "./DeskTools";
 import { displayPhoto, marketPath, type Catalogue } from "@/lib/market";
@@ -125,9 +126,11 @@ export default function Licensing({ initial }: { initial?: Catalogue } = {}) {
                 Artist <em>collections</em>
               </h1>
               <p>
-                Meet the artists through their work. Study their original
-                repeats, compare colourways and agree on credit and usage before
-                production.
+                See what the artists allow and agree on a price before making
+                anything.{" "}
+                <a className="credit-link" href={pageHref("/#designs")}>
+                  Try 12 example designs ↗︎
+                </a>
               </p>
             </div>
             <figure className="market-hero-plate">

@@ -114,7 +114,7 @@ async function perform(message) {
     });
     port.postMessage(reply, [reply.body]);
   } catch (e) {
-    console.error("BatikFoundation browser engine", e);
+    console.error("SEASIGN browser engine", e);
     port.postMessage({
       error: engine
         ? "The local operation could not finish. Please try again."

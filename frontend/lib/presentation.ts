@@ -58,7 +58,7 @@ export async function exportPresentation(
       c.strokeStyle = "rgba(32,21,14,.3)";
       c.lineWidth = 3;
       for (const y of [-310, 0, 310]) {
-        const stamp = "BATIKFOUNDATION  /  PREVIEW";
+        const stamp = "SEASIGN  /  PREVIEW";
         c.strokeText(stamp, 0, y);
         c.fillText(stamp, 0, y);
       }
@@ -66,7 +66,7 @@ export async function exportPresentation(
     }
     c.fillStyle = "#8c4a27";
     c.font = "500 24px 'IBM Plex Mono', monospace";
-    c.fillText("BATIKFOUNDATION    /    GARMENT SIMULATION", 80, 85);
+    c.fillText("SEASIGN    /    GARMENT SIMULATION", 80, 85);
     c.fillStyle = "#181816";
     c.font = "72px 'Instrument Serif', serif";
     c.fillText(title, 80, 1630, 1280);

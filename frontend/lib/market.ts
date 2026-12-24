@@ -8,6 +8,7 @@ export type Terms = {
   recolour: boolean;
   remix: boolean;
   training: boolean;
+  include_source?: boolean;
   exclusive: boolean;
   restricted: boolean;
   rights_note?: string;
@@ -36,6 +37,7 @@ export type Work = {
   image: string;
 };
 export type Source = {
+  include_source?: boolean;
   commission_bps: number;
   work_id: string;
   title: string;

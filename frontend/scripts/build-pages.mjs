@@ -97,6 +97,7 @@ try {
     ...common,
     entryPoints: { app: "pages-site/entry.tsx" },
     format: "esm",
+    splitting: true,
     jsx: "automatic",
     alias: { "next/link": join(front, "pages-site/Link.tsx") },
     define: {
@@ -111,7 +112,9 @@ try {
   });
   const outputs = Object.keys(app.metafile.outputs);
   const script = outputs
-      .find((k) => k.endsWith(".js"))
+      .find(
+        (k) => app.metafile.outputs[k].entryPoint === "pages-site/entry.tsx",
+      )
       .split("/")
       .at(-1),
     css = outputs
@@ -123,6 +126,13 @@ try {
     "react",
     "react-dom",
     "lucide-react",
+    "three",
+    "@react-three/fiber",
+    "react-reconciler",
+    "zustand",
+    "its-fine",
+    "suspend-react",
+    "react-use-measure",
     "fflate",
     "@fontsource/inter",
     "@fontsource/instrument-serif",
@@ -165,7 +175,7 @@ try {
   await visit(stage);
   await writeFile(manifestPath, JSON.stringify(files.sort(), null, 2) + "\n");
   for (const [route, title] of [
-    ["", "The motif archive"],
+    ["", "Textiles of Southeast Asia"],
     ["studio", "Textile studio"],
     ["dashboard", "My atelier"],
     ["licensing", "Artist collections"],
@@ -179,13 +189,13 @@ try {
       base +
       '"><title>' +
       title +
-      ' · BatikFoundation</title><meta name="description" content="Explore Southeast Asian batik and shared textile motifs, then compose a repeat in the studio."><link rel="icon" href="' +
+      ' · SEASIGN</title><meta name="description" content="Explore textiles from Southeast Asia, try patterns on clothing and see how artists earn."><link rel="icon" href="' +
       base +
       'frontend/app/icon.svg"><link rel="stylesheet" href="' +
       base +
       "site/" +
       css +
-      '"></head><body><div id="app"><h1>BatikFoundation</h1><p>Opening ' +
+      '"></head><body><div id="app"><h1>SEASIGN</h1><p>Opening ' +
       title.toLowerCase() +
       '…</p><noscript>Enable JavaScript to use the textile studio.</noscript></div><script type="module" src="' +
       base +

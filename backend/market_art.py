@@ -48,7 +48,7 @@ def preview(image):
     for y in range(6, tile.height, 65):
         draw.text(
             (4, y),
-            "BATIKFOUNDATION / PROOF",
+            "SEASIGN / PROOF",
             fill=(255, 255, 255, 170),
             stroke_width=1,
             stroke_fill=(28, 26, 22, 115),

@@ -35,7 +35,7 @@ export function PortableSheet({ sheet, code }: { sheet: Sheet; code: string }) {
     try {
       const { localRequest } = await import("./client");
       const doc = document.implementation.createHTMLDocument(
-        sheet.brief.project + " · BatikFoundation",
+        sheet.brief.project + " · SEASIGN",
       );
       doc.documentElement.lang = "en";
       doc.body.dataset.code = code;
@@ -161,7 +161,7 @@ export function PortableSheet({ sheet, code }: { sheet: Sheet; code: string }) {
       const url = URL.createObjectURL(blob),
         a = document.createElement("a");
       a.href = url;
-      a.download = "BatikFoundation-sheet-" + sheet.id.slice(0, 8) + ".html";
+      a.download = "SEASIGN-sheet-" + sheet.id.slice(0, 8) + ".html";
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 60000);
     } catch (e) {

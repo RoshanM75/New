@@ -65,29 +65,34 @@ export default function Diagnostics({
   const log = (kind: string) => () => run && logExport(name, run.id, kind);
   const r = run?.verifiable_rewards;
   return (
-    <aside className="diagnostics" aria-label="Typed diagnostics">
+    <aside className="diagnostics" aria-label="Design checks">
       <div className="inspector-title">
         <h2>Inspector</h2>
         {run && (
           <span
             className={"badge " + (run.decision === "review" ? "warn" : "pass")}
           >
-            {run.decision === "review" ? "Review required" : "Ready to sample"}
+            {run.decision === "review" ? "Review required" : "Ready for a test"}
           </span>
         )}
       </div>
       <div className="report-tabs" aria-label="Inspector sections">
         {["Design", "Manufacturing", "Provenance", "Raw JSON"].map((t) => (
           <button key={t} aria-pressed={tab === t} onClick={() => setTab(t)}>
-            {t}
+            {t === "Raw JSON"
+              ? "File data"
+              : t === "Provenance"
+                ? "Sources"
+                : t === "Manufacturing"
+                  ? "Workshop"
+                  : t}
           </button>
         ))}
       </div>
       {!run || !r ? (
         <div className="pane-block">
           <p className="muted">
-            Generate a repeat to inspect classification, manufacturing checks,
-            and source attribution.
+            Create a pattern to check its lines, colours and sources.
           </p>
         </div>
       ) : (
@@ -96,7 +101,7 @@ export default function Diagnostics({
             {raw ? (
               <div className="json-panel">
                 <div className="eyebrow">
-                  Typed response · v{run.schema_version}
+                  Design file · v{run.schema_version}
                 </div>
                 <pre tabIndex={0}>{JSON.stringify(run, null, 2)}</pre>
                 <AssetLink
@@ -152,12 +157,12 @@ export default function Diagnostics({
                           className="badge warn"
                           onClick={() => setTab("Provenance")}
                         >
-                          Custodian review
+                          Ask a local expert
                         </button>
                       )}
                     </section>
                     <section className="pane-block">
-                      <h3>Motif classification</h3>
+                      <h3>Closest patterns in the archive</h3>
                       {run.constraints.swatch_ids.map((key, i) => (
                         <div className="source-probs" key={key}>
                           {run.constraints.swatch_ids.length > 1 && (
@@ -184,11 +189,12 @@ export default function Diagnostics({
                         </div>
                       ))}
                       <details className="fine-details">
-                        <summary>Calibration scope</summary>
+                        <summary>How to read this match</summary>
                         <p>
-                          {run.calibration.scope} Held-out Brier score{" "}
-                          {run.calibration.multiclass_brier.toFixed(3)} across{" "}
-                          {run.calibration.evaluation_count} evaluation views.
+                          This compares your image with eight drawings. Even a
+                          close match cannot tell who made a pattern, what it
+                          means or whether it can be used. Ask the artist before
+                          you proceed.
                         </p>
                       </details>
                     </section>
@@ -196,7 +202,18 @@ export default function Diagnostics({
                 )}
                 {making && (
                   <section className="pane-block">
-                    <h3>Manufacturing checks</h3>
+                    <h3>Workshop checks</h3>
+                    <p className="review-note">
+                      Compare with the source drawing. A good score can still
+                      hide missing details. A maker needs to check a physical
+                      sample before production.
+                    </p>
+                    {run.manufacturing.nominal_dpi < 150 && (
+                      <p className="review-note">
+                        This size falls below 150 pixels per inch. Ask your
+                        printer how much detail they need.
+                      </p>
+                    )}
                     <Metric
                       label="Seam continuity"
                       value={r.seamless_continuity_score}
@@ -204,7 +221,7 @@ export default function Diagnostics({
                       note="Opposite edges compared"
                     />
                     <Metric
-                      label="Wax-line feasibility"
+                      label="Wax line width"
                       value={r.wax_line_feasibility_score}
                       pass={r.wax_pass}
                       note={
@@ -214,12 +231,12 @@ export default function Diagnostics({
                       }
                     />
                     <Metric
-                      label="Dye containment"
+                      label="Will the colours bleed?"
                       value={r.dye_containment_score}
                       pass={r.containment_pass}
                       note={
                         r.wax_applicable
-                          ? "Closed dye regions"
+                          ? "Colour areas close fully"
                           : "Digital mill route"
                       }
                     />
@@ -232,13 +249,13 @@ export default function Diagnostics({
                     {r.wax_pass === false && (
                       <p className="review-note">
                         Some wax lines are too thin for this method. Try a
-                        larger repeat or reduce motif density.
+                        larger repeat or use fewer repeats.
                       </p>
                     )}
                     {r.containment_pass === false && (
                       <p className="review-note">
                         Some dye regions may bleed together. Ask a maker to
-                        check the reserve mask before sampling.
+                        check the waxed areas before sampling.
                       </p>
                     )}
                     <p className="small muted">
@@ -277,7 +294,7 @@ export default function Diagnostics({
                         }
                       >
                         {run.cultural_guardrail.is_restricted
-                          ? "Custodian review"
+                          ? "Ask a local expert"
                           : "No alert"}
                       </span>
                       <p className="muted small">

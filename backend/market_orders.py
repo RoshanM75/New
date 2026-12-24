@@ -115,6 +115,7 @@ def quote(conn, rows, options):
                 "platform_minor": commission,
                 "commission_bps": row["commission_bps"],
                 "exclusive": terms["exclusive"],
+                "include_source": terms.get("include_source", False),
                 "restricted": terms["restricted"] or bool(row["flagged"]),
                 "max_run": terms["max_run"],
                 "remix_permitted": terms["remix"],
@@ -435,7 +436,13 @@ def download(key: str, member: ProductionMember):
         receipt["payment_reference"] = row["payment_ref"]
         art = conn.execute("SELECT * FROM sheet_art WHERE sheet=?", (key,)).fetchone()
         original = None
-        if info["brief"]["mode"] == "finished" and row["choice"] == 0:
+        # Only the signed offer can grant source-file access. Older offers
+        # include manufacturing files but do not grant this separate right.
+        if (
+            info["brief"]["mode"] == "finished"
+            and row["choice"] == 0
+            and info["quote"]["sources"][0].get("include_source") is True
+        ):
             original = get_work(conn, info["brief"]["work_ids"][0])
         option = info["quote"]["options"][row["choice"]]
     blob = production_zip(receipt, art, option, original)
@@ -444,7 +451,7 @@ def download(key: str, member: ProductionMember):
         media_type="application/zip",
         headers={
             "Cache-Control": "private, no-store",
-            "Content-Disposition": f'attachment; filename="BatikFoundation-Licence-{key[:8]}.zip"',
+            "Content-Disposition": f'attachment; filename="SEASIGN-Licence-{key[:8]}.zip"',
         },
     )
 

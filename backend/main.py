@@ -49,7 +49,7 @@ async def lifespan(app):
 
 
 app = FastAPI(
-    title="BatikFoundation Textile Studio",
+    title="SEASIGN Textile Studio",
     version="1.0",
     lifespan=lifespan,
     docs_url=None,
@@ -313,7 +313,7 @@ def bundle(key: str):
     return FileResponse(
         db.data_dir() / "generations" / result.id / "bundle.zip",
         media_type="application/zip",
-        filename=f"BatikFoundation-{result.id}.zip",
+        filename=f"SEASIGN-{result.id}.zip",
     )
 
 
