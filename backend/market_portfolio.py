@@ -37,6 +37,7 @@ class Terms(Contract):
     recolour: bool = False
     remix: bool = False
     training: bool = False
+    include_source: bool = False
     exclusive: bool = False
     restricted: bool = False
     rights_note: ShortText

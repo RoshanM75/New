@@ -28,7 +28,7 @@ export async function generateMetadata(props: Props): Promise<Metadata> {
     alternates: { canonical: url },
     openGraph: {
       type: "website",
-      siteName: "BatikFoundation",
+      siteName: "SEASIGN",
       title,
       description,
       url,

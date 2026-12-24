@@ -28,10 +28,10 @@ export function Mark({ size = 37 }: { size?: number }) {
   );
 }
 const nav = [
-  ["archive", "Motif archive", "/#collection"],
+  ["archive", "Motif archive", "/?archive=1#collection"],
   ["dashboard", "My atelier", "/dashboard"],
   ["licensing", "Artist collections", "/licensing"],
-  ["method", "Method", "/#method"],
+  ["method", "Method", "/?archive=1#method"],
 ];
 export default function Header({
   section = "archive",
@@ -52,11 +52,11 @@ export default function Header({
         <Link
           className="brand"
           href="/"
-          aria-label="BatikFoundation home"
+          aria-label="SEASIGN home"
           onClick={() => setOpen(false)}
         >
           <Mark />
-          <span>BatikFoundation</span>
+          <span>SEASIGN</span>
         </Link>
         <nav
           aria-label="Primary navigation"

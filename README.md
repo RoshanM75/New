@@ -1,16 +1,38 @@
-# BatikFoundation
+# SEASIGN
 
-[Open BatikFoundation on GitHub Pages](https://roshanm75.github.io/New/) · [My atelier](https://roshanm75.github.io/New/dashboard/) · [Textile studio](https://roshanm75.github.io/New/studio/) · [Artist collections](https://roshanm75.github.io/New/licensing/)
+## Preview this branch
+
+The showcase is ready to serve from the repository root. In a clean checkout of this branch, run the following command and visit [the local homepage](http://127.0.0.1:8080/). Use a separate checkout for testing so personal files are never inside the static directory.
+
+```sh
+python3 -m http.server 8080 --bind 127.0.0.1
+```
+
+The [existing GitHub Pages deployment](https://roshanm75.github.io/New/) follows the publishing branch. Creating a feature branch does not replace it. Use the local homepage above to see these changes.
+
+- **Buyer** — Open Designs, filter by place or permission and select a print. Try colours on the front and back of a garment, open the 3D cloth view, then request a sample. Take both sides of the practice order through a quote, workshop review, buyer approval and a new run.
+- **Artist** — Open For artists, then Join as an artist. English and Bahasa Melayu are available in the four-step practice form. Try a sample drawing, set the fee and allowed uses, and review the result in the artist desk. Drafts, approvals, example income and report notes stay on this device.
+- **Studio** — Choose Use a photo to crop a square, move its corners and remove pale paper. Edit colour layers and one connected area at a time. Select More tools to view changes to fine lines. The draped 36 cm square uses React Three Fiber. Clothing previews place a print over five illustrated templates on both sides. Sizes and lighting are approximate. Ask a maker to check a physical sample.
+- **Boards** — Hearts add designs to the active board. A shared link contains the board name, palette and public study IDs only. Reference images, private sketches and order notes stay in this browser. Treat the board name as public. Select multiple studies on a board to request a combined practice quote.
+- **Storage** — Small drafts and projects use browser storage. Clear practice data in the footer removes the showcase workspace. The separate archive, account and licensing tools keep their original storage keys. Use the account tools for the separate shared-service pilot. Practice choices and reports never transfer to it.
+
+### Artwork and context
+
+The 12 sample listings have example prices and fictional portfolios. Ten are based on the original archive drawings. River check and Ochre bands are new digital exercises in crossing threads and striped bands. They do not claim to reproduce a community’s ceremonial work. The cultural guide links to [Indonesian batik](https://ich.unesco.org/en/RL/indonesian-batik-00170), [Malaysian songket](https://ich.unesco.org/en/RL/songket-01505), [Cambodian krama](https://ich.unesco.org/en/RL/cultural-practices-and-expressions-linked-to-krama-a-traditional-woven-textile-in-cambodia-02115) and [Timor-Leste’s tais](https://ich.unesco.org/en/RL/tais-traditional-textile-01688). The fabric, hands, coastal campaign and clothing templates in `frontend/public/seasign/` are AI illustrations. Replace them with permission-cleared workshop and garment photography for a live commercial collection.
+
+### How the original tools fit in
+
+The full reference archive is at `/?archive=1#collection`. Workshop projects are under `/dashboard`, the detailed editor is at `/studio?advanced=1` and published works are under `/licensing`. A print licence gives the named recipients high-resolution print files when paid. Including the exact uploaded source file requires an explicit opt-in for an unchanged finished print. Existing offers without that choice default to keeping the source private.
 
 **GitHub Pages is a device-local preview.** Use test details only. A practice quote stays in that browser. No buyer, artist or workshop is contacted. The archive and first repeat load immediately. The first custom generation or account action downloads the local WebAssembly engine from the same site. New repeats, uploaded originals and licensing records are saved in that browser's IndexedDB. Clearing site data clears the workspace.
 
 In **Artist collections**, create an artist account, upload artwork, and submit it. Create the **Operator for this browser** account to review submissions and record example settlements. A buyer can open a proof and choose **Download shareable sheet** to send a watermarked HTML file to a client. The client can open that file on another device and return an approval receipt for the buyer to import. The public Pages pilot uses a device-local ledger. Teams handling real orders together can run the shared FastAPI service below.
 
-BatikFoundation is a local-first motif archive, textile studio, and artist licensing desk. Artists can offer original prints or remixable motifs. Buyers can approve a colourway for a particular production run, and workshops can record the physical sample. The default design engine runs on a CPU using the source swatch pixels.
+SEASIGN is a local-first motif archive, textile studio, and artist licensing desk. Artists can offer original prints or remixable motifs. Buyers can approve a colourway for a particular production run, and workshops can record the physical sample. The default design engine runs on a CPU using the source swatch pixels.
 
 ## Run the studio
 
-Use Python 3.11 or newer, Node.js 20.9 or newer, npm, and the native Cairo library for SVG imports. On Debian or Ubuntu, install `libcairo2`. On macOS, install `cairo` with Homebrew. Windows users can run the commands below in WSL. Run these commands inside the extracted **BatikFoundation** directory.
+Use Python 3.11 or newer, Node.js 20.9 or newer, npm, and the native Cairo library for SVG imports. On Debian or Ubuntu, install `libcairo2`. On macOS, install `cairo` with Homebrew. Windows users can run the commands below in WSL. Run these commands inside the extracted **SEASIGN** directory.
 
 ```sh
 python3 -m venv .venv
@@ -62,12 +84,12 @@ Create an operator in a second terminal from the repository root. It prompts twi
 1. **Artist or cooperative.** Choose **Sign in → Create account → Artist or cooperative**. Under **My desk**, upload up to 12 PNG or self-contained SVG originals per collection. Each draft keeps the original bytes and its SHA-256 digest. Set the fee in Malaysian ringgit, maximum run, colour and remix permissions, any cultural restrictions, and optional exclusivity for the particular finished artwork. Training consent is a separate opt-in. The licensing engine renders locally and keeps the masters outside the shared studio archive.
 2. **Contributors and operator.** Add collaborators by their registered artist handles. Each signs in and accepts the displayed split and terms before submission. Editing a draft clears collaborator consent. The operator reviews the rights declaration, then publishes or returns the work. Restricted and exclusive artwork requires a written clearance reference. Only reviewed submissions populate the licence catalogue.
 3. **Buyer and client.** A buyer selects one finished design or up to three remix-permitted sources. Enter the intended use, territory, number of units, production method, repeat width and optional registered workshop. Share the buyer sheet with the client. It shows garment previews, dye colours, maker credits and the price. The person holding the approval link can sign one colourway. Signing creates an invoice and reserves any exclusive print. An unpaid sheet can be cancelled to release that reservation.
-4. **Payment and production.** Arrange payment externally. Once it clears, the operator enters the exact amount and payment reference. A restricted job also needs a clearance reference for that specific use. The buyer and assigned workshop can then download the approved repeat, PNG masks, SVG spot plates, manufacturing measurements and licence record. An unchanged finished print also includes the exact source file. The workshop can attach a JPEG or PNG strike-off, record acceptance, or request a revision.
+4. **Payment and production.** Arrange payment externally. Once it clears, the operator enters the exact amount and payment reference. A restricted job also needs a clearance reference for that specific use. The buyer and assigned workshop can then download the approved repeat, PNG masks, SVG spot plates, manufacturing measurements and licence record. An unchanged finished print includes the exact source file only if the artist separately opted in when listing it. The print-ready PNG still contains the full artwork. The workshop can attach a JPEG or PNG strike-off, record acceptance, or request a revision.
 5. **Artist earnings.** Settling an invoice credits each artist once. **My desk** shows the artwork, client project, licensed use, run, amount due and recorded transfers. After making a transfer outside the app, the operator enters the amount and reference. Reopening a sheet or downloading files again leaves the earnings intact.
 
 The default platform commission is **15%**. Set `BATIK_COMMISSION_BPS` before starting the API to choose the rate for new uploads. Each work retains the percentage the artist saw when uploading. Price and splits are frozen into every buyer sheet. For example, a RM 1,000 licence at 15% leaves RM 850 for contributors. Multi-source licences add the artist-set fees, and each source's contributors divide its own proceeds.
 
-PNG artwork retains its uploaded dimensions up to 4096 pixels per side. An SVG master remains vector in an original-print licence and is rasterised at up to 2048 pixels for print variants. Remixes use the studio's 512-pixel repeat engine. Public previews are watermarked and bounded to 240 pixels. The manufacturing record gives the raster and SVG plate resolutions for the workshop to check. The archive studies remain available for design experiments. The commercial catalogue starts empty.
+PNG artwork retains its uploaded dimensions up to 4096 pixels per side. When separately allowed, an SVG master remains vector in an original-print licence and is rasterised at up to 2048 pixels for print variants. Remixes use the studio's 512-pixel repeat engine. Public previews are watermarked and bounded to 240 pixels. The manufacturing record gives the raster and SVG plate resolutions for the workshop to check. The archive studies remain available for design experiments. The commercial catalogue starts empty.
 
 The private masters, signed sheets, samples and financial records live in `ledger.sqlite3` under `BATIK_DATA_DIR`. Use a persistent volume and back up the data directory. When serving the pilot over HTTPS, set `BATIK_COOKIE_SECURE=1`. Serve the frontend and `/api` on the same origin. State-changing market API calls require the `X-Batik-Action: 1` header. The browser interface supplies it automatically.
 
@@ -108,7 +130,7 @@ Project metadata, palettes, collections and export activity use local storage on
 2. Select up to three references. The first supplies the base field. Each selected reference contributes an extracted motif. Upload a PNG or self-contained SVG to supply your own context, region, and contributor shares. Uploaded artwork is normalized to a 512 px square.
 3. Choose **Batik Tulis**, **Batik Cap**, or **Digital Mill**. Select two to six dye channels and a repeat span of 20–150 mm. Here, motif scale is the physical span of one exported repeat. Changing the seed gives a new reproducible variation.
 4. Select **Generate repeat**. Inspect a single tile, a 4 × 4 bolt, isolated dye channels, or the Kemeja, Kebaya and resort tunic flats. Drag to pan, use the wheel or controls to zoom, and enable the seam grid to inspect joins. Keyboard controls include arrow keys to pan, plus/minus to zoom, and 0 to fit.
-5. Inspect **Design**, **Manufacturing**, **Provenance** or **Raw JSON** for the displayed proof. **Export bundle** downloads its repeat, dye layers, attribution and measured specification. Composition changes take effect on the next generation. If controls have pending changes, the export still uses the displayed proof.
+5. Inspect **Design**, **Workshop**, **Sources** or **File data** for the displayed proof. **Export bundle** downloads its repeat, dye layers, attribution and measured specification. Composition changes take effect on the next generation. If controls have pending changes, the export still uses the displayed proof.
 
 ### Editing a textile
 
@@ -176,7 +198,7 @@ The 512 px repeat spans approximately 650 dpi at 20 mm and 87 dpi at 150 mm. Che
 | `backend/schemas.py` | Strict Pydantic v2 contracts for constraints, provenance, probabilities, rewards and manufacturing files. |
 | `backend/vision_pipeline.py`, `backend/classifier.py` | CPU synthesis, classification, calibration, geometric tests and vector separation. |
 | `backend/database.py`, `backend/main.py` | SQLite ledger, generation history, immutable generation bundles, HTTP routes and atomic publication. |
-| `backend/assets/swatches/` | Catalogue with source URLs and the six original SVG/PNG pairs. |
+| `backend/assets/swatches/` | Catalogue with source URLs and twelve original SVG/PNG pairs. |
 | `backend/make_specimens.py` | Reproducible specimen drawings. Run it with the project Python to regenerate the bundled assets. |
 | `backend/adapters.py` | Optional HTTP adapter for a separately operated GPU renderer. |
 

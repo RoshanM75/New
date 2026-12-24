@@ -93,7 +93,7 @@ export function AssetLink({
                     .get("content-disposition")
                     ?.match(/filename="?([^";]+)/i)?.[1] ||
                   (href.endsWith("/bundle")
-                    ? "BatikFoundation-repeat.zip"
+                    ? "SEASIGN-repeat.zip"
                     : href.split("/").pop() || "artwork");
             document.body.append(a);
             a.click();

@@ -52,6 +52,7 @@ export function ArtworkEditor({
                 exclusive: data.has("exclusive"),
                 restricted: data.has("restricted"),
                 training: data.has("training"),
+                include_source: data.has("include_source"),
               },
               shares: [
                 { artist: member.handle, bps: own },
@@ -211,7 +212,17 @@ export function ArtworkEditor({
                 name="training"
                 defaultChecked={terms?.training}
               />
-              I separately opt this work into future model training
+              Allow this work to train AI models in the future
+            </label>
+            <label>
+              <input
+                type="checkbox"
+                name="include_source"
+                defaultChecked={terms?.include_source ?? false}
+              />
+              Also give the buyer and assigned workshop my original file after
+              payment for an unchanged design. The print file is included either
+              way.
             </label>
           </div>
           <h3>Contributor shares</h3>
@@ -321,8 +332,11 @@ export function WorkRecord({
         <p>
           Finished print{work.terms.recolour && " · Recolouring permitted"}
           {work.terms.remix && " · Remix permitted"} ·{" "}
-          {work.terms.exclusive ? "Exclusive artwork" : "Non-exclusive"} ·
-          Training {work.terms.training ? "opted in" : "off"}
+          {work.terms.exclusive ? "Exclusive artwork" : "Non-exclusive"} · AI
+          training {work.terms.training ? "allowed" : "off"} · Original file{" "}
+          {work.terms.include_source
+            ? "included for unchanged work"
+            : "kept private"}
         </p>
         <p>Rights declaration · {work.terms.rights_note}</p>
         <p>
@@ -343,7 +357,7 @@ export function WorkRecord({
             .join(", ")}
         </p>
         <small>
-          Original SHA-256 <code>{work.sha256}</code>
+          File reference <code>{work.sha256}</code>
         </small>
       </details>
       {work.review_note && <p className="market-note">{work.review_note}</p>}

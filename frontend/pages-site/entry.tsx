@@ -1,3 +1,4 @@
+import Seasign from "@/components/seasign/Seasign";
 import { createRoot } from "react-dom/client";
 import { useEffect, useState } from "react";
 import Archive from "@/components/Archive";
@@ -16,11 +17,13 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-800.css";
 import "@/app/globals.css";
 import "@/components/market/licensing.css";
 import "@/app/atelier.css";
 import "@/app/studio.css";
 import "@/app/collection.css";
+import "@/components/seasign/seasign.css";
 
 function App() {
   const [location, setLocation] = useState(window.location.href);
@@ -50,7 +53,12 @@ function App() {
             ? "Buyer approval sheet"
             : "The motif archive";
   useEffect(() => {
-    document.title = title + " · BatikFoundation";
+    if (
+      (!route && !url.searchParams.has("archive")) ||
+      (route === "studio" && !url.search)
+    )
+      return;
+    document.title = title + " · SEASIGN";
     if (url.hash) {
       const id = decodeURIComponent(url.hash.slice(1));
       requestAnimationFrame(() =>
@@ -61,7 +69,12 @@ function App() {
   let view;
   const kind = url.searchParams.get("kind") || "",
     id = url.searchParams.get("id") || "";
-  if (route === "studio") view = <StudioEntry key={url.search} />;
+  if (route === "studio")
+    view = url.search ? (
+      <StudioEntry key={url.search} />
+    ) : (
+      <Seasign start="studio" />
+    );
   else if (
     route === "licensing" &&
     kind === "orders" &&
@@ -74,7 +87,12 @@ function App() {
   else if (route === "licensing/review")
     view = <ApprovalSheet code={url.searchParams.get("code") || ""} />;
   else if (route === "dashboard") view = <Dashboard key={url.search} />;
-  else view = <Archive key={url.search} />;
+  else
+    view = url.searchParams.has("archive") ? (
+      <Archive key={url.search} />
+    ) : (
+      <Seasign />
+    );
   return (
     <>
       {view}

@@ -210,7 +210,13 @@ function QuoteForm({
   work,
   view,
   garment,
+  scale,
+  setScale,
+  setGarment,
 }: {
+  scale: string;
+  setScale: (scale: string) => void;
+  setGarment: (kind: "kemeja" | "kebaya" | "tunic") => void;
   work: Listing;
   view: string;
   garment: string;
@@ -338,13 +344,20 @@ function QuoteForm({
               type="number"
               min={20}
               max={150}
-              defaultValue={80}
+              value={scale}
+              onChange={(e) => setScale(e.target.value)}
               required
             />
           </label>
           <label>
             Garment for proof
-            <select key={garment} defaultValue={garment} name="garment">
+            <select
+              value={garment}
+              onChange={(e) =>
+                setGarment(e.target.value as "kemeja" | "kebaya" | "tunic")
+              }
+              name="garment"
+            >
               <option value="kemeja">Kemeja</option>
               <option value="kebaya">Kebaya</option>
               <option value="tunic">Resort tunic</option>
@@ -366,6 +379,8 @@ function Design({ work }: { work: Listing }) {
   const [garment, setGarment] = useState<"kemeja" | "kebaya" | "tunic">(
     "kemeja",
   );
+  const [scale, setScale] = useState("80");
+  const width = Math.min(150, Math.max(20, Number(scale) || 80));
   const [ratio, setRatio] = useState(1);
   const photos = [
     ...work.photos,
@@ -441,6 +456,12 @@ function Design({ work }: { work: Listing }) {
             <dd>{terms.exclusive ? "Exclusive" : "Non-exclusive"}</dd>
             <dt>Recolour</dt>
             <dd>{terms.recolour ? "Permitted" : "Original colours only"}</dd>
+            <dt>Original file</dt>
+            <dd>
+              {terms.include_source
+                ? "Included with an unchanged print after payment"
+                : "Print files only"}
+            </dd>
             <dt>Remix</dt>
             <dd>{terms.remix ? "Permitted" : "Finished design only"}</dd>
           </dl>
@@ -465,8 +486,8 @@ function Design({ work }: { work: Listing }) {
           <div className="eyebrow">Garment simulation</div>
           <h2>Try it on a garment</h2>
           <p>
-            The preview uses a watermarked 80 mm repeat. Choose the silhouette
-            for your proof.
+            The preview uses a watermarked {width} mm repeat. Choose the
+            silhouette for your proof.
           </p>
           <div className="market-tabs">
             {(["kemeja", "kebaya", "tunic"] as const).map((k) => (
@@ -487,13 +508,20 @@ function Design({ work }: { work: Listing }) {
         <div className="garment-study">
           <Garment
             kind={garment}
-            scaleMm={80}
+            scaleMm={width}
             heightRatio={ratio}
             texture={work.image}
           />
         </div>
       </section>
-      <QuoteForm work={work} view={viewId} garment={garment} />
+      <QuoteForm
+        scale={scale}
+        setScale={setScale}
+        setGarment={setGarment}
+        work={work}
+        view={viewId}
+        garment={garment}
+      />
     </>
   );
 }
@@ -523,8 +551,7 @@ export default function Showcase({
   }, [initial]);
   const record = catalog && publicRecord(catalog, kind, id);
   useEffect(() => {
-    if (pagesEdition && record)
-      document.title = record.title + " · BatikFoundation";
+    if (pagesEdition && record) document.title = record.title + " · SEASIGN";
   }, [record]);
   const story = record?.story;
   return (

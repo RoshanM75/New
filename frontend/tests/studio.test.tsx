@@ -169,7 +169,7 @@ describe("Archive and studio with the FastAPI ledger", () => {
         ).not.toBe(initial),
       { timeout: 18000 },
     );
-    fireEvent.click(screen.getByRole("button", { name: "Raw JSON" }));
+    fireEvent.click(screen.getByRole("button", { name: "File data" }));
     const spec = JSON.parse(
       document.querySelector(".json-panel pre")!.textContent!,
     );
@@ -274,8 +274,8 @@ describe("Archive and studio with the FastAPI ledger", () => {
       timeout: 10000,
     });
     fireEvent.click(screen.getByRole("button", { name: "Generate repeat" }));
-    await screen.findByText("Custodian review", {}, { timeout: 15000 });
-    fireEvent.click(screen.getByRole("button", { name: "Provenance" }));
+    await screen.findByText("Ask a local expert", {}, { timeout: 15000 });
+    fireEvent.click(screen.getByRole("button", { name: "Sources" }));
     expect(
       screen.getByText("Studio contributor", { exact: false }),
     ).toBeTruthy();

@@ -167,6 +167,12 @@ export default function ApprovalSheet({ code }: { code: string }) {
                         ? "Exclusive to the licensed artwork"
                         : "Non-exclusive licence"}{" "}
                       · Version {s.sha256.slice(0, 12)} · {money(s.fee_minor)}
+                      <br />
+                      {s.include_source &&
+                      sheet.brief.mode === "finished" &&
+                      chosen === 0
+                        ? "Includes the original file after payment."
+                        : "Includes print files only. The artist keeps the original."}
                     </small>
                   </p>
                 ))}

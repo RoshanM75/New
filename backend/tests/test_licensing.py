@@ -413,9 +413,16 @@ class Licensing(unittest.TestCase):
         self.assertEqual(len(self.co.get("desk").json()["earnings"]), 1)
 
     def test_exclusive_reservation_clearance_and_original(self):
+        self._exclusive_order(include_source=True)
+
+    def test_payment_alone_does_not_release_the_master(self):
+        self._exclusive_order()
+
+    def _exclusive_order(self, **permission):
         master = artwork(2)
         key = self.upload(
             [("Exclusive.png", master)],
+            **permission,
             exclusive=True,
             remix=False,
             restricted=True,
@@ -459,7 +466,11 @@ class Licensing(unittest.TestCase):
         with zipfile.ZipFile(
             io.BytesIO(self.buyer.get(order + "/bundle").content)
         ) as z:
-            self.assertEqual(z.read("artist-original.png"), master)
+            self.assertIn("repeat.png", z.namelist())
+            if permission:
+                self.assertEqual(z.read("artist-original.png"), master)
+            else:
+                self.assertNotIn("artist-original.png", z.namelist())
 
     def test_batch_remix_and_collaborator_consent(self):
         png = artwork()

@@ -405,7 +405,7 @@ export default function Archive({ initial }: { initial?: Catalogue } = {}) {
       <footer className="footer">
         <span>
           <Mark size={23} />
-          BatikFoundation
+          SEASIGN
         </span>
         <Link href="/licensing" className="textlink">
           Artist collections &amp; licensing
@@ -419,7 +419,7 @@ export default function Archive({ initial }: { initial?: Catalogue } = {}) {
             alt="Detail of indigo and copper floral design"
           />
           <p className="study-note">
-            An AI-generated textile study for BatikFoundation. The folds and
+            An AI-generated textile study for SEASIGN. The folds and
             fabric are simulated.
           </p>
         </Dialog>

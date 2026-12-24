@@ -6,18 +6,20 @@ import "@fontsource/ibm-plex-mono/latin-500.css";
 import "@fontsource/inter/latin-400.css";
 import "@fontsource/inter/latin-500.css";
 import "@fontsource/inter/latin-600.css";
+import "@fontsource/inter/latin-800.css";
 import "./globals.css";
 import "./atelier.css";
 import "./studio.css";
 import "./collection.css";
+import "@/components/seasign/seasign.css";
 
 export const metadata: Metadata = {
   title: {
-    default: "BatikFoundation — Original batik designs and textile studio",
-    template: "%s · BatikFoundation",
+    default: "SEASIGN — Textiles of Southeast Asia",
+    template: "%s · SEASIGN",
   },
   description:
-    "Explore original batik designs for your collection, request a production quote or try a heritage textile in the studio.",
+    "Explore Southeast Asian textiles, try patterns on clothes and learn how artists can earn from their work.",
 };
 export default function Layout({ children }: { children: React.ReactNode }) {
   return (

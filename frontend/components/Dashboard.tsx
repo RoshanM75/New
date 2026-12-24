@@ -64,7 +64,7 @@ function Empty({
       </div>
       <Link
         className="button outline"
-        href={studio ? "/studio?new=1" : "/#collection"}
+        href={studio ? "/studio?new=1" : "/?archive=1#collection"}
       >
         {studio ? "Start designing" : "Browse archive"}{" "}
         <ArrowUpRight size={16} />
@@ -332,7 +332,7 @@ export default function Dashboard() {
                 <Plus size={17} />
                 New project
               </Link>
-              <Link className="textlink" href="/#collection">
+              <Link className="textlink" href="/?archive=1#collection">
                 Explore archive <ArrowUpRight size={15} />
               </Link>
             </div>
@@ -455,7 +455,7 @@ export default function Dashboard() {
                 <div key={b.id}>
                   <h3 className="subhead">
                     {b.name}{" "}
-                    <Link className="textlink" href="/#collection">
+                    <Link className="textlink" href="/?archive=1#collection">
                       <Plus size={14} />
                       Add from archive
                     </Link>
